@@ -1,0 +1,28 @@
+/* AZ UI: B02 border fill, B10 press, B21 floating action, B04 icon bounce. */
+:is(.btn,.package-button,.az-copy,.az-switch button){transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s}
+:is(.btn.ghost,.package-button,.az-copy):is(:hover,:focus-visible){border-color:var(--lime);box-shadow:inset 0 0 0 2px var(--lime)}
+:is(.btn,.package-button,.az-copy,.az-switch button,.mobile-toggle):active:not(:disabled){transform:scale(.97)}
+.az-float{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));min-height:48px}
+.az-float:focus-visible{outline-offset:5px}
+.service:is(:hover,:focus-within) .num{animation:az-icon-bounce .45s ease}
+@keyframes az-icon-bounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}70%{transform:translateY(-2px)}}
+/* B26/A03/L04 only animate during a real pending clipboard operation. */
+.az-pending{display:inline-flex;align-items:center;gap:6px}
+.az-pending[hidden]{display:none}
+.az-dots{display:inline-flex;gap:3px;align-items:center}
+.az-dots i{width:4px;height:4px;background:currentColor;border-radius:50%;animation:az-dot .9s infinite}
+.az-dots i:nth-child(2){animation-delay:.12s}.az-dots i:nth-child(3){animation-delay:.24s}
+.az-pulse{width:12px;height:12px;border:2px solid currentColor;border-radius:50%;animation:az-pulse 1.2s ease-out infinite}
+@keyframes az-dot{0%,70%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}}
+@keyframes az-pulse{0%,100%{opacity:1;transform:scale(.75)}50%{opacity:.45;transform:scale(1)}}
+:is(.btn,.az-copy):disabled{cursor:wait;opacity:.8}
+/* B27/B28: text and symbols communicate outcomes alongside color. */
+.form-note[data-state]{border-left:3px solid var(--lime);padding:10px 12px;background:var(--bg)}
+.form-note[data-state=success]{animation:az-confirm .2s ease-out}
+.form-note[data-state=success]::before{content:'✓ ';color:var(--lime);font-weight:800}
+.form-note[data-state=error]{border-color:#ffb4ab}
+.form-note[data-state=error]::before{content:'! ';color:#ffb4ab;font-weight:800}
+.field [aria-invalid=true]{border-color:#ffb4ab}
+.az-field-error{display:block;color:#ffb4ab;font-size:.8rem;margin-top:6px}
+@keyframes az-confirm{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}:is(.btn,.package-button,.az-copy,.az-switch button,.service,.work-preview):is(:active,:hover){transform:none!important}}
