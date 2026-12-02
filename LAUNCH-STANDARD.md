@@ -1,0 +1,3 @@
+# AZ TechNova Website Optimization 3.0
+
+Existing SEO, sitemap, robots, canonical, social preview, favicon and GSC verification retained. GA4 requires a real measurement ID in site/az-analytics-config.js; opt-in only. Events measure clicks, draft preparation and copying, not confirmed leads. Configure conversions in GA4 after verifying events. Bing verification and sitemap submission require account access. Contact form uses mailto and clipboard, not a server endpoint; CAPTCHA requires a server-side verification endpoint and is not added to this local-only form. No obsolete URLs were identified; do not add speculative 301 redirects. Run mobile, Lighthouse and actual email-delivery tests after deployment. No perfect scores claimed.

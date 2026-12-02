@@ -31,6 +31,14 @@ jobs:
           grep -q 'name="google-site-verification"' site/index.html
           grep -q 'rel="canonical" href="https://aztechnova.pages.dev/"' site/index.html
 
+      - name: Launch standard checks
+        run: |
+          python3 tests/launch_checks.py
+          node --check site/az-analytics.js
+          node --check site/az-analytics-config.js
+          node --check site/az-ui.js
+          node --check site/az-pricing.js
+
       - name: Check existing Cloudflare Pages project
         id: project
         env:
