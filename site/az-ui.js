@@ -28,7 +28,7 @@
     if(!valid){announce('error','Please correct the highlighted fields before preparing or copying your enquiry.');fields.find(field=>!field.validity.valid).focus();}
     return valid;
   }
-  function enquiry(){const d=new FormData(form);return {subject:'AZ TechNova enquiry: '+d.get('service'),body:`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\nCurrency: ${window.azPricing?.currency||'LKR'}\nBudget: ${d.get('budget')||'Not specified'}\n${window.azPricing?.offer||''}\n\n${d.get('message')}`};}
+  function enquiry(){const d=new FormData(form);return {subject:'AZ TechNova enquiry: '+d.get('service'),body:`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\nCurrency: ${window.azPricing?.currency||'LKR'}\nBudget: ${d.get('budget')||'Not specified'}\n\n${d.get('message')}`};}
   const pending=document.createElement('span');pending.className='az-pending';pending.hidden=true;pending.setAttribute('aria-hidden','true');
   pending.innerHTML='<span class="az-pulse"></span><span class="az-dots"><i></i><i></i><i></i></span>';
   copy.append(pending);
