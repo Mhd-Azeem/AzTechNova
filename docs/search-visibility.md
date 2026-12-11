@@ -43,3 +43,9 @@ To request a relevant mention, share the website and the specific service guide 
 - [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots)
 - [Cloudflare verified bot reference](https://developers.cloudflare.com/ai-crawl-control/reference/bots/)
 - [Cloudflare Pages route behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+
+## Account checks on 11 December 2026
+
+- Google Search Console showed 3 web search clicks, 1 indexed page and no Core Web Vitals data in Overview. The existing sitemap row said “Couldn't fetch” with 0 discovered pages. The live XML loaded in the browser. Google confirmed receipt when the existing URL was resubmitted. Recheck the fetch result and discovered count after processing.
+- The [Facebook page](https://www.facebook.com/profile.php?id=61596580472028) lists the correct site and email. Its public phone differs from the approved +94 71 897 8193 and its bio advertises a broader service mix. The available Facebook identity did not offer AZ TechNova Page management. Use the profile copy above and the approved phone with an account that manages the page.
+- Cloudflare Workers & Pages did not list AZ TechNova under the two available accounts. The production project and Git linkage remain unverified.
