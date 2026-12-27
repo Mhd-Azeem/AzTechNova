@@ -128,7 +128,7 @@ function bindPage() {
       var need = form.elements.need.value.trim() || 'I need a website.';
       var type = form.elements.type.value;
       var msg = 'Hi AZ TechNova! ' + need + ' (' + type + ')';
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   });
 
@@ -169,14 +169,14 @@ function bindPage() {
       if (cf.elements.phone.value.trim()) lines.push('Phone: ' + cf.elements.phone.value.trim());
       lines.push('I need: ' + cf.elements.type.value);
       if (cf.elements.msg.value.trim()) lines.push(cf.elements.msg.value.trim());
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
   }
 
   // Rotating hero word
   clearInterval(rotateTimer);
   var rot = document.getElementById('rotator');
-  if (rot) {
+  if (rot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var words = ['portfolios','landing pages','ad sites','CRMs','school LMSs'];
     var i = 0;
     rotateTimer = setInterval(function() {
@@ -185,7 +185,7 @@ function bindPage() {
         i = (i + 1) % words.length;
         rot.textContent = words[i];
         rot.classList.remove('swap');
-      }, 300);
+      }, 150);
     }, 2200);
   }
 }

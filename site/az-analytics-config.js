@@ -1,1 +1,1 @@
-window.azAnalyticsConfig = { measurementId: '' }; // Insert your GA4 G- measurement ID.
+/* Retired: no analytics is configured for the current site. */
