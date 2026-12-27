@@ -1,6 +1,6 @@
 
 :root{
-  --lime:#B7F34C; --lime-soft:#F2F2F0; --lime-deep:#4D7C0F; --ink:#141414;
+  --lime:#B7F34C; --lime-soft:#F2F2F0; --lime-deep:#365314; --ink:#141414;
   --mut:#5F6368; --bg:#FFFFFF; --line:#E4E4E0; --card:#fff;
   --shadow:0 24px 60px rgba(0,0,0,.10);
   --header:#E9E9E9; --header-line:#D6D6D6;
@@ -62,12 +62,12 @@ header .cta:hover{background:#141414;color:var(--lime)}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--lime-soft);animation:pulse 1.6s infinite}
 .tag span{color:var(--lime-deep)}
 h1{font-size:clamp(3rem,8.5vw,6.8rem);line-height:.97;letter-spacing:-.055em;margin:22px 0 14px;font-weight:800;animation:fadeUp .35s both}
-h1 .hl{color:#65A30D}
+h1 .hl{color:#4D7C0F}
 @keyframes shine{to{background-position:200%}}
 @keyframes fadeUp{from{transform:translateY(10px)}}
 .sub{color:var(--mut);font-size:clamp(1rem,2vw,1.2rem);font-weight:600;margin:0 auto 32px;max-width:640px;animation:fadeUp .35s both}
-.rotator{display:inline-block;min-width:6.9em;text-align:left;color:var(--lime-deep);transition:opacity .15s,transform .15s}
-.rotator.swap{opacity:.25;transform:translateY(4px)}
+.rotator{display:inline-block;min-width:6.9em;text-align:left;color:var(--lime-deep);opacity:1;transition:transform .15s}
+.rotator.swap{opacity:1;transform:translateY(4px)}
 .shape{position:absolute;border:3px solid var(--lime);pointer-events:none;animation:float 5s ease-in-out infinite}
 .s1{width:54px;height:54px;border-radius:16px;left:2%;top:14%}
 .s2{width:38px;height:38px;border-radius:50%;right:4%;top:22%;animation-delay:1s}
@@ -147,9 +147,9 @@ h2.big .support-word:hover,h2.big .support-word.active{background:var(--lime);co
 .panel-toggle:hover{background:var(--lime)}
 .panel.active .panel-toggle{transform:rotate(45deg);background:var(--ink);color:var(--lime);border-color:var(--ink)}
 .panel-visual{flex:1;display:grid;place-items:center;padding:18px 0 8px;min-height:170px}
-.mock{width:min(330px,94%);opacity:.45;transform:scale(.82) rotate(-2deg);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
-/* Text-bearing mocks stay at .7 when inactive so small text keeps AA contrast */
-.mock-growth,.mock-chat{opacity:.7}
+.mock{width:min(330px,94%);opacity:1;transform:scale(.82) rotate(-2deg);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+/* Text-bearing mocks never fade: opacity 1 always so small text keeps full contrast */
+.mock-growth,.mock-chat{opacity:1}
 .panel.active .mock{opacity:1;transform:scale(1) rotate(0)}
 .mock-browser{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 22px 42px rgba(0,0,0,.13)}
 .mock-bar{display:flex;gap:6px;margin-bottom:12px}
@@ -190,7 +190,7 @@ h2.big .support-word:hover,h2.big .support-word.active{background:var(--lime);co
 .bubble.small{font-size:.88rem}
 .panel.active .bubble{animation:bubblePop .55s cubic-bezier(.2,.9,.3,1.4) both}
 .panel.active .bubble:nth-child(2){animation-delay:.14s}.panel.active .bubble:nth-child(3){animation-delay:.28s}
-@keyframes bubblePop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes bubblePop{from{transform:translateY(14px) scale(.92)}}
 .panel-copy{margin-top:auto}
 .panel-copy h3{margin:0 0 5px;font-size:clamp(1.3rem,2.2vw,1.85rem);letter-spacing:-.04em;white-space:nowrap}
 .panel-copy p{color:var(--mut);font-weight:600;margin:0}
