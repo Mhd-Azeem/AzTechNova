@@ -260,7 +260,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
   .g3{grid-template-columns:1fr 1fr}
   nav.main,.pillbar .cta{display:none}
   .burger{display:flex !important;margin-left:auto;position:relative;z-index:2}
-  .foot{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:repeat(3,1fr);gap:26px 22px}
+  .foot>div:first-child{grid-column:1/-1}
   .contact-cards{grid-template-columns:1fr}
 }
 @media(max-width:720px){
@@ -293,7 +294,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
   h1{font-size:clamp(2.85rem,14vw,4.4rem)}
   .hero{padding-top:6vh}
   .prose{padding:26px 22px}
-  .foot{grid-template-columns:1fr 1fr;gap:22px}
+  footer{padding:36px 0 112px;margin-top:24px}
+  .foot{grid-template-columns:1fr 1fr;gap:28px 22px;align-items:start}
+  .foot>div:first-child{grid-column:1/-1}
+  .foot>div:first-child .lede{margin:14px 0 8px}
+  .foot .copybtn{margin:6px 8px 0 0}
+  .foot>div:nth-child(4){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  .foot>div:nth-child(4) .foot-h{grid-column:1/-1}
+  .foot-base{flex-direction:column;gap:6px;margin-top:28px}
   .rotator{min-width:5.4em}
 }
 @media(prefers-reduced-motion:reduce){
