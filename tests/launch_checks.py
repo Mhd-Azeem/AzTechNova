@@ -16,6 +16,8 @@ assert '/privacy-policy/ /privacy/ 301' in (root/'_redirects').read_text()
 ET.parse(root/'sitemap.xml')
 forbidden=re.compile(r'azeem|automation|five revisions|5 revisions|LKR\s*[0-9]|Rs\.?\s*[0-9]|77 123 4567|ourWhatsApp',re.I)
 for page in root.rglob('*.html'):
+    if page.name.startswith('google') and page.parent==root:
+        continue  # Google verification file: no headings by design, preserved in repo only
     text=page.read_text()
     assert not forbidden.search(text), page
     assert '#/' not in text, page
