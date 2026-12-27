@@ -28,6 +28,8 @@ for page in root.rglob('*.html'):
             assert b<=a+1, (page,levels)
 css=(root/'assets/site.css').read_text()
 assert '--header:#E9E9E9' in css and '#25D366' not in css
+# Inactive text-bearing panel mocks must not fade below AA contrast (desktop a11y)
+assert '.mock-growth,.mock-chat{opacity:.7}' in css
 assert 'opacity:0;transform:translateY(28px)' not in css
 js=(root/'assets/site.js').read_text()
 assert "94718978193" in js and "'noopener'" in js

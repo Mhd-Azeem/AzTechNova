@@ -148,6 +148,8 @@ h2.big .support-word:hover,h2.big .support-word.active{background:var(--lime);co
 .panel.active .panel-toggle{transform:rotate(45deg);background:var(--ink);color:var(--lime);border-color:var(--ink)}
 .panel-visual{flex:1;display:grid;place-items:center;padding:18px 0 8px;min-height:170px}
 .mock{width:min(330px,94%);opacity:.45;transform:scale(.82) rotate(-2deg);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+/* Text-bearing mocks stay at .7 when inactive so small text keeps AA contrast */
+.mock-growth,.mock-chat{opacity:.7}
 .panel.active .mock{opacity:1;transform:scale(1) rotate(0)}
 .mock-browser{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 22px 42px rgba(0,0,0,.13)}
 .mock-bar{display:flex;gap:6px;margin-bottom:12px}
