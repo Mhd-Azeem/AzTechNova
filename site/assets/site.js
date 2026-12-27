@@ -40,6 +40,27 @@ function bindPage() {
   }, { threshold: 0.1 });
   app.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
+  // Trust stats count up once when scrolled into view
+  var counters = app.querySelectorAll('[data-count]');
+  if (counters.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var cio = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var target = parseInt(e.target.getAttribute('data-count'), 10);
+        var start = null;
+        function tick(ts) {
+          if (!start) start = ts;
+          var t = Math.min((ts - start) / 1100, 1);
+          e.target.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
   // Interactive Design / Build / Grow showcase
   clearInterval(showcaseTimer);
   var showcaseWrap = document.getElementById('showcaseWrap');

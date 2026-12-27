@@ -34,4 +34,6 @@ assert '.rotator.swap{opacity:1' in css and '--lime-deep:#365314' in css
 assert 'opacity:0;transform:translateY(28px)' not in css
 js=(root/'assets/site.js').read_text()
 assert "94718978193" in js and "'noopener'" in js
+assert '20</span>' in html and 'Projects worked on' in html and 'Finished &amp; working' in html and 'PageSpeed score' in html
+assert 'surprises</span>' not in html and 'clear quote' not in html
 print('Static launch checks passed')
