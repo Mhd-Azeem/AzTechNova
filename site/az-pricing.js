@@ -1,1 +1,1 @@
-/* Retired: pricing is quoted by scope. See /pricing/ */
+// Removed: no prices are shown on this website.

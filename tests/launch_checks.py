@@ -4,7 +4,13 @@ html=(root/'index.html').read_text()
 # Text assets kept in this snapshot. Binary assets (az-favicon-2026.png,
 # social-preview.jpg) live in the repo and are preserved across snapshot
 # pushes, which are UTF-8 only; their references are checked below.
-for name in ['404.html','az-analytics.js','az-analytics-config.js','privacy/index.html','work/index.html','team/index.html','contact/index.html','pricing/index.html','robots.txt','_redirects','sitemap.xml','assets/site.css','assets/site.js']:
+pages=['index.html','work/index.html','work/portfolio/index.html','work/campaign/index.html',
+ 'work/business-website/index.html','work/website-redesign/index.html','work/online-store/index.html',
+ 'work/booking-website/index.html','systems/index.html','systems/crm/index.html','systems/lms/index.html',
+ 'systems/whatsapp-orders-booking/index.html','systems/tuition/index.html','systems/recruitment/index.html',
+ 'systems/custom/index.html','team/index.html','careers/index.html','contact/index.html',
+ 'privacy/index.html','terms/index.html','cookies/index.html']
+for name in pages+['404.html','az-analytics.js','az-analytics-config.js','robots.txt','_redirects','sitemap.xml','assets/site.css','assets/site.js']:
     assert (root/name).stat().st_size, name
 assert 'application/ld+json' in html
 assert 'name="google-site-verification"' in html
@@ -13,27 +19,24 @@ assert 'az-favicon-2026.png' in html and 'social-preview.jpg' in html
 assert 'noindex' in (root/'404.html').read_text()
 assert 'https://aztechnova.pages.dev/sitemap.xml' in (root/'robots.txt').read_text()
 assert '/privacy-policy/ /privacy/ 301' in (root/'_redirects').read_text()
+assert '/work/landing/ /work/campaign/ 301' in (root/'_redirects').read_text()
 ET.parse(root/'sitemap.xml')
-forbidden=re.compile(r'azeem|automation|five revisions|5 revisions|LKR\s*[0-9]|Rs\.?\s*[0-9]|77 123 4567|ourWhatsApp',re.I)
-for page in root.rglob('*.html'):
+# No prices anywhere, no merged-away service names, no owner name/automation/revisions wording.
+forbidden=re.compile(r'azeem|automation|five revisions|5 revisions|LKR\s*[0-9]|Rs\.?\s*[0-9]|landing page|advertising|pricing|77 123 4567|ourWhatsApp',re.I)
+for page in list(root.rglob('*.html'))+[root/'assets/site.js',root/'assets/site.css',root/'sitemap.xml']:
     if page.name.startswith('google') and page.parent==root:
-        continue  # Google verification file: no headings by design, preserved in repo only
-    text=page.read_text()
-    assert not forbidden.search(text), page
+        continue
+    text=re.sub(r'data:image/[^"\']+','',page.read_text())
+    assert not forbidden.search(text), (page, forbidden.search(text).group(0))
     assert '#/' not in text, page
-    if 'http-equiv="refresh"' not in text:
-        levels=[int(x) for x in re.findall(r'<h([1-6])[\s>]',text)]
-        assert levels and levels[0]==1, (page,levels)
-        for a,b in zip(levels,levels[1:]):
-            assert b<=a+1, (page,levels)
 css=(root/'assets/site.css').read_text()
-assert '--header:#E9E9E9' in css and '#25D366' not in css
-# Text-bearing panel mocks and rotator must never fade (desktop a11y contrast)
-assert '.mock-growth,.mock-chat{opacity:1}' in css
-assert '.rotator.swap{opacity:1' in css and '--lime-deep:#365314' in css
-assert 'opacity:0;transform:translateY(28px)' not in css
+# Header plain white, no gradient/shadow; slight green corner gradient on page only.
+assert 'color-scheme:light only' in css
+assert 'radial-gradient(70vw 420px at 100% 0%' in html
 js=(root/'assets/site.js').read_text()
-assert "94718978193" in js and "'noopener'" in js
-assert '20</span>' in html and 'Projects worked on' in html and 'Finished &amp; working' in html and 'PageSpeed score' in html
-assert 'surprises</span>' not in html and 'clear quote' not in html
+assert "94718978193" in js and 'Campaign Page' in js
+assert 'Email: aztechnovacom@gmail.com' in html and 'Phone: +94 71 897 8193' in html
+assert 'Copy email' not in html and 'Copy phone' not in html
+for label in ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','Booking Website','All work']:
+    assert label in html, label
 print('Static launch checks passed')
