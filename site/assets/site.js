@@ -457,7 +457,7 @@ function bindPage() {
     var activePanel = 0;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var AUTO_MS = 4200;
+    var AUTO_MS = 7000;
 
     function restartProgress(panel) {
       var bar = panel.querySelector('.panel-progress');
@@ -630,6 +630,7 @@ function nyResize() {
 }
 function nyBurst(x, y, count) {
   if (!nyCtx || nyReduce) return;
+  nyStart();
   for (var i = 0; i < count; i++) {
     var angle = Math.random() * Math.PI * 2;
     var speed = 2 + Math.random() * 6.5;
@@ -644,9 +645,11 @@ function nyFall() {
       size:3 + Math.random()*4, color:NY_COLORS[Math.floor(Math.random()*NY_COLORS.length)], life:1, decay:0, rot:Math.random()*Math.PI, vr:-.03 + Math.random()*.06 });
   }
 }
-var nyLast=0;
+var nyLast=0, nyRaf=null, nyStopAt=Date.now()+10000;
+function nyStart(){ if(nyRaf||!nyCtx||nyReduce) return; nyStopAt=Date.now()+10000; nyRaf=requestAnimationFrame(nyTick); }
 function nyTick(now) {
-  requestAnimationFrame(nyTick);
+  if(Date.now()>nyStopAt && !nyParticles.some(function(p){return p.kind==='burst';})){ nyRaf=null; nyParticles=[]; if(nyCtx) nyCtx.clearRect(0,0,nyCanvas.width,nyCanvas.height); return; }
+  nyRaf=requestAnimationFrame(nyTick);
   if (!nyCtx || document.hidden || now-nyLast<33) return;
   nyLast=now;
   nyCtx.clearRect(0, 0, nyCanvas.width, nyCanvas.height);
@@ -668,7 +671,7 @@ function nyTick(now) {
 if (nyCtx && !nyReduce) {
   nyResize();
   window.addEventListener('resize', nyResize);
-  requestAnimationFrame(nyTick);
+  nyStart();
   setTimeout(function(){ nyBurst(window.innerWidth * .22, window.innerHeight * .3, 26); }, 450);
   setTimeout(function(){ nyBurst(window.innerWidth * .8, window.innerHeight * .24, 26); }, 850);
   setTimeout(function(){ nyBurst(window.innerWidth * .52, window.innerHeight * .18, 32); }, 1250);
@@ -697,7 +700,7 @@ function bindHeroFireworks() {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = [];
-    for (var i = 0; i < 36; i++) {
+    for (var i = 0; i < 18; i++) {
       stars.push({ x: Math.random() * W, y: Math.random() * H * .75,
         r: .6 + Math.random() * 1.3, p: Math.random() * Math.PI * 2 });
     }
@@ -707,7 +710,7 @@ function bindHeroFireworks() {
   resize();
 
   function explode(x, y, big) {
-    var count = big ? 44 : 30;
+    var count = big ? 24 : 16;
     var base = GOLD_FW[Math.floor(Math.random() * 3)];
     for (var i = 0; i < count; i++) {
       var a = (i / count) * Math.PI * 2 + Math.random() * .12;
@@ -717,7 +720,7 @@ function bindHeroFireworks() {
         color: Math.random() < .55 ? base : GOLD_FW[Math.floor(Math.random() * GOLD_FW.length)],
         w: 1.4 + Math.random() * 1.6 });
     }
-    if (particles.length > 260) particles.splice(0, particles.length - 260);
+    if (particles.length > 120) particles.splice(0, particles.length - 120);
   }
   function launch(x) {
     rockets.push({ x: x != null ? x : W * (.12 + Math.random() * .76), y: H + 6,
@@ -774,7 +777,7 @@ function bindHeroFireworks() {
     if (now - lastLaunch > nextGap) {
       launch();
       lastLaunch = now;
-      nextGap = 1900 + Math.random() * 1400;
+      nextGap = 2800 + Math.random() * 1800;
     }
     rockets = rockets.filter(function(rk) {
       rk.y += rk.vy;
