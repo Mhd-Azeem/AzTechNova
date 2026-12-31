@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
 .ny-big-year{display:block;font-size:clamp(6.4rem,23vw,13.5rem);line-height:.86;letter-spacing:-.05em;font-weight:800;
   background:linear-gradient(180deg,#FFF3C4 0%,#F6D365 42%,#E3B93E 70%,#B8912A 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 6px 26px rgba(212,175,55,.28))}
+  }
 .ny-hero-line{display:block;margin-top:20px;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.045em;color:#fff}
 .hero.ny-hero h1 .hl{color:var(--gold-light)}
 .hero.ny-hero .sub{color:#EDEDED}
@@ -385,3 +385,5 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
   .hero.ny-hero .tag .ny-tag-rest{display:none}
   .ny-actions .cta,.ny-celebrate{flex:1;justify-content:center;text-align:center}
 }
+
+.ny-hero-canvas,#nyCanvas{transform:translateZ(0)}

@@ -639,13 +639,16 @@ function nyBurst(x, y, count) {
 }
 function nyFall() {
   if (!nyCtx || nyReduce || document.hidden) return;
-  if (nyParticles.length < 60 && Math.random() < .16) {
+  if (nyParticles.length < 22 && Math.random() < .05) {
     nyParticles.push({ kind:'fall', x:Math.random()*window.innerWidth, y:-12, vx:-.4 + Math.random()*.8, vy:.7 + Math.random()*1.1,
       size:3 + Math.random()*4, color:NY_COLORS[Math.floor(Math.random()*NY_COLORS.length)], life:1, decay:0, rot:Math.random()*Math.PI, vr:-.03 + Math.random()*.06 });
   }
 }
-function nyTick() {
-  if (!nyCtx) return;
+var nyLast=0;
+function nyTick(now) {
+  requestAnimationFrame(nyTick);
+  if (!nyCtx || document.hidden || now-nyLast<33) return;
+  nyLast=now;
   nyCtx.clearRect(0, 0, nyCanvas.width, nyCanvas.height);
   nyFall();
   nyParticles = nyParticles.filter(function(pt) {
@@ -661,15 +664,14 @@ function nyTick() {
     nyCtx.restore();
     return true;
   });
-  requestAnimationFrame(nyTick);
 }
 if (nyCtx && !nyReduce) {
   nyResize();
   window.addEventListener('resize', nyResize);
   requestAnimationFrame(nyTick);
-  setTimeout(function(){ nyBurst(window.innerWidth * .22, window.innerHeight * .3, 55); }, 450);
-  setTimeout(function(){ nyBurst(window.innerWidth * .8, window.innerHeight * .24, 55); }, 850);
-  setTimeout(function(){ nyBurst(window.innerWidth * .52, window.innerHeight * .18, 70); }, 1250);
+  setTimeout(function(){ nyBurst(window.innerWidth * .22, window.innerHeight * .3, 26); }, 450);
+  setTimeout(function(){ nyBurst(window.innerWidth * .8, window.innerHeight * .24, 26); }, 850);
+  setTimeout(function(){ nyBurst(window.innerWidth * .52, window.innerHeight * .18, 32); }, 1250);
 }
 /* Black/gold fireworks inside the home hero */
 var nyHeroRaf = null;
@@ -684,17 +686,18 @@ function bindHeroFireworks() {
   if (!canvas) return;
   var heroEl = canvas.parentElement;
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, particles = [], rockets = [], stars = [], lastLaunch = 0, nextGap = 500;
+  var W = 0, H = 0, particles = [], rockets = [], stars = [], lastLaunch = 0, nextGap = 1600, heroVisible = true, lastFrame = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; }).observe(heroEl);
 
   function resize() {
     var r = heroEl.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = 1; /* perf: cap DPR for fireworks */
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = [];
-    for (var i = 0; i < 90; i++) {
+    for (var i = 0; i < 36; i++) {
       stars.push({ x: Math.random() * W, y: Math.random() * H * .75,
         r: .6 + Math.random() * 1.3, p: Math.random() * Math.PI * 2 });
     }
@@ -704,7 +707,7 @@ function bindHeroFireworks() {
   resize();
 
   function explode(x, y, big) {
-    var count = big ? 120 : 78;
+    var count = big ? 44 : 30;
     var base = GOLD_FW[Math.floor(Math.random() * 3)];
     for (var i = 0; i < count; i++) {
       var a = (i / count) * Math.PI * 2 + Math.random() * .12;
@@ -714,7 +717,7 @@ function bindHeroFireworks() {
         color: Math.random() < .55 ? base : GOLD_FW[Math.floor(Math.random() * GOLD_FW.length)],
         w: 1.4 + Math.random() * 1.6 });
     }
-    if (particles.length > 1100) particles.splice(0, particles.length - 1100);
+    if (particles.length > 260) particles.splice(0, particles.length - 260);
   }
   function launch(x) {
     rockets.push({ x: x != null ? x : W * (.12 + Math.random() * .76), y: H + 6,
@@ -756,9 +759,8 @@ function bindHeroFireworks() {
 
   function tick(now) {
     nyHeroRaf = requestAnimationFrame(tick);
-    if (document.hidden) return;
-    var rect = heroEl.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    if (document.hidden || !heroVisible || now - lastFrame < 33) return;
+    lastFrame = now;
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = 'rgba(0,0,0,.17)';
     ctx.fillRect(0, 0, W, H);
@@ -772,7 +774,7 @@ function bindHeroFireworks() {
     if (now - lastLaunch > nextGap) {
       launch();
       lastLaunch = now;
-      nextGap = 850 + Math.random() * 950;
+      nextGap = 1900 + Math.random() * 1400;
     }
     rockets = rockets.filter(function(rk) {
       rk.y += rk.vy;
@@ -812,9 +814,9 @@ function bindNewYear() {
   var btn = document.getElementById('celebrateBtn');
   if (btn) btn.addEventListener('click', function() {
     var r = btn.getBoundingClientRect();
-    nyBurst(r.left + r.width / 2, r.top, 90);
-    setTimeout(function(){ nyBurst(window.innerWidth * .25, window.innerHeight * .35, 60); }, 220);
-    setTimeout(function(){ nyBurst(window.innerWidth * .78, window.innerHeight * .3, 60); }, 420);
+    nyBurst(r.left + r.width / 2, r.top, 40);
+    setTimeout(function(){ nyBurst(window.innerWidth * .25, window.innerHeight * .35, 28); }, 220);
+    setTimeout(function(){ nyBurst(window.innerWidth * .78, window.innerHeight * .3, 28); }, 420);
     showToast('Happy New Year 2027! ✦');
   });
 }
