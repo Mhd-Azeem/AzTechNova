@@ -1,6 +1,6 @@
 :root{
   color-scheme:light only;
-  --lime:#B7F34C; --lime-soft:#F2F2F0; --lime-deep:#4D7C0F; --ink:#141414;
+  --gold:#D4AF37; --gold-light:#F2C94C; --gold-pale:#FFF3C4; --gold-deep:#9A7B1E; --lime:#B7F34C; --lime-soft:#F2F2F0; --lime-deep:#4D7C0F; --ink:#141414;
   --mut:#5F6368; --bg:#FFFFFF; --line:#E4E4E0; --card:#fff;
   --shadow:0 24px 60px rgba(0,0,0,.10);
   --header:#E9E9E9; --header-line:#D6D6D6;
@@ -312,4 +312,76 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
+}
+
+/* New Year 2027 theme — black & gold fireworks hero */
+#nyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+.ny-spark{position:absolute;color:var(--gold-light);pointer-events:none;animation:twinkle 2.2s ease-in-out infinite;line-height:1;z-index:1}
+.ny-spark.a{left:7%;top:8%;font-size:1.6rem}
+.ny-spark.b{right:8%;top:12%;font-size:2.1rem;animation-delay:.7s}
+.ny-spark.c{right:16%;bottom:16%;font-size:1.2rem;animation-delay:1.3s}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.8) rotate(20deg)}}
+/* Black/gold fireworks hero (home) */
+.hero.ny-hero{margin-top:16px;padding:clamp(46px,7vw,78px) clamp(20px,5vw,64px) clamp(50px,6vw,68px);
+  background:#050505 radial-gradient(120% 90% at 50% 0%,#1c1808 0%,#050505 58%);
+  border:1px solid rgba(212,175,55,.38);border-radius:38px;color:#fff;overflow:hidden;isolation:isolate;
+  box-shadow:0 34px 80px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,243,196,.06)}
+.ny-hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero.ny-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(62% 54% at 50% 46%,rgba(0,0,0,.62),rgba(0,0,0,0) 78%)}
+.hero.ny-hero>*:not(.ny-hero-canvas):not(.ny-spark):not(.shape):not(.ny-hero-hint){position:relative;z-index:2}
+.hero.ny-hero .shape{border-color:rgba(212,175,55,.5);z-index:1}
+.hero.ny-hero .tag{background:rgba(255,255,255,.07);border-color:rgba(212,175,55,.55);color:#fff}
+.hero.ny-hero .tag::before{background:var(--gold-light);box-shadow:0 0 0 4px rgba(212,175,55,.20)}
+.hero.ny-hero .tag span{color:var(--gold-light)}
+.hero.ny-hero .tag .ny-tag-rest{color:#fff}
+.hero.ny-hero h1{margin:26px 0 18px;text-shadow:0 4px 34px rgba(0,0,0,.65)}
+.ny-big-year{display:block;font-size:clamp(6.4rem,23vw,13.5rem);line-height:.86;letter-spacing:-.05em;font-weight:800;
+  background:linear-gradient(180deg,#FFF3C4 0%,#F6D365 42%,#E3B93E 70%,#B8912A 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(212,175,55,.28))}
+.ny-hero-line{display:block;margin-top:20px;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.045em;color:#fff}
+.hero.ny-hero h1 .hl{color:var(--gold-light)}
+.hero.ny-hero .sub{color:#EDEDED}
+.hero.ny-hero .rotator{color:var(--gold-light)}
+.hero.ny-hero .lead{border-color:rgba(212,175,55,.45);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.hero.ny-hero .lead:focus-within{border-color:var(--gold);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.hero.ny-hero .send{background:linear-gradient(180deg,#F2C94C,#D4AF37);color:#141414}
+.hero.ny-hero .send:hover{box-shadow:0 12px 26px rgba(212,175,55,.4)}
+.hero.ny-hero .chip{background:rgba(255,255,255,.06);border-color:rgba(212,175,55,.5);color:#fff}
+.hero.ny-hero .chip:hover,.hero.ny-hero .chip.picked{background:var(--gold-light);border-color:var(--gold-light);color:#141414}
+.hero.ny-hero .hero-note{color:#CFCFCF}
+.hero.ny-hero .hero-note b{color:var(--gold-light)}
+.ny-hero-hint{position:absolute;top:20px;right:24px;z-index:2;color:rgba(242,201,76,.85);
+  font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+/* New Year band + marquee accents in gold */
+.marquee b{color:var(--gold-deep)}
+.ny-band{position:relative;overflow:hidden;background:#0A0A0A;color:#fff;border:1px solid rgba(212,175,55,.35);border-radius:34px;padding:clamp(34px,6vw,64px);margin:2vh 0 0;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.ny-band::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:2px solid rgba(212,175,55,.32);right:-180px;top:-260px;pointer-events:none}
+.ny-band::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:2px dashed rgba(255,243,196,.24);right:-60px;top:-170px;pointer-events:none;animation:nySpin 40s linear infinite}
+@keyframes nySpin{to{transform:rotate(360deg)}}
+.ny-year{position:absolute;right:clamp(10px,4vw,54px);bottom:-.14em;font-size:clamp(7rem,20vw,15rem);font-weight:800;letter-spacing:-.06em;line-height:1;color:rgba(212,175,55,.14);-webkit-text-stroke:3px rgba(212,175,55,.6);pointer-events:none;user-select:none}
+.ny-band .kicker{color:var(--gold-light)}
+.ny-band h2.big{color:#fff;max-width:640px}
+.ny-band h2.big .hl{color:var(--gold-light)}
+.ny-band .lede{color:#D4D4D4}
+.ny-day{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:var(--gold-light);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.86rem;margin-bottom:20px;position:relative;z-index:1}
+.ny-list{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:12px;max-width:560px;position:relative;z-index:1}
+.ny-list li{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:1.02rem;line-height:1.45}
+.ny-list li i{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#F2C94C,#D4AF37);color:#141414;display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:800;margin-top:1px}
+.ny-list li span{color:#A3A3A3;font-weight:600}
+.ny-actions{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.ny-celebrate{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;transition:.25s;min-height:52px}
+.ny-celebrate:hover{border-color:var(--gold-light);color:var(--gold-light);transform:translateY(-2px)}
+.ny-band .cta{min-height:52px;padding:14px 24px;background:linear-gradient(180deg,#F2C94C,#D4AF37);color:#141414}
+.ny-band .cta:hover{background:#fff;color:#141414}
+@media (max-width:640px){
+  .hero.ny-hero{border-radius:28px;padding:40px 18px 44px;margin-top:12px}
+  .ny-hero-hint{display:none}
+  .ny-spark.a{left:2%}.ny-spark.b{right:3%}
+  .ny-year{opacity:.65;font-size:6.8rem;bottom:2px}
+  .ny-band{padding-bottom:96px}
+  .hero.ny-hero .tag{text-align:center;line-height:1.4}
+  .hero.ny-hero .tag .ny-tag-rest{display:none}
+  .ny-actions .cta,.ny-celebrate{flex:1;justify-content:center;text-align:center}
 }

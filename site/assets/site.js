@@ -40,9 +40,12 @@ function leadBox(selected) {
     '<p class="hero-note">Sends straight to our <b>WhatsApp</b> — no forms, no waiting.</p>';
 }
 
-function hero(tag, title, sub, selected, withLead) {
-  return '<section class="hero">' +
+function hero(tag, title, sub, selected, withLead, ny) {
+  return '<section class="hero' + (ny ? ' ny-hero' : '') + '">' +
+    (ny ? '<canvas class="ny-hero-canvas" id="nyHeroCanvas" aria-hidden="true"></canvas>' +
+          '<span class="ny-hero-hint" aria-hidden="true">Tap the sky ✦</span>' : '') +
     '<div class="shape s1" aria-hidden="true"></div><div class="shape s2" aria-hidden="true"></div><div class="shape s3" aria-hidden="true"></div>' +
+    '<span class="ny-spark a" aria-hidden="true">✦</span><span class="ny-spark b" aria-hidden="true">✦</span><span class="ny-spark c" aria-hidden="true">✦</span>' +
     '<span class="tag">' + tag + '</span>' +
     '<h1>' + title + '</h1>' +
     '<p class="sub">' + sub + '</p>' +
@@ -101,9 +104,26 @@ function serviceShowcase() {
 }
 
 function marquee() {
-  var items = ['PORTFOLIO','CAMPAIGN PAGE','CRM','LMS','BOOKING','TUITION','SYSTEMS','SUPPORT'];
+  var items = ['HAPPY NEW YEAR 2027','PORTFOLIO','CAMPAIGN PAGE','CRM','LMS','BOOKING','TUITION','SYSTEMS','SUPPORT'];
   var seq = items.map(function(t){ return '<span>' + t + ' <b>✦</b></span>'; }).join('');
   return '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + seq + seq + '</div></div>';
+}
+
+function newYearBand() {
+  return '<section class="block" style="padding-top:2vh"><div class="ny-band reveal">' +
+    '<div class="ny-year" aria-hidden="true">2027</div>' +
+    '<span class="ny-day" id="nyDay">✦ 2027 is here</span>' +
+    '<div><span class="kicker">Happy New Year</span>' +
+    '<h2 class="big">Start 2027<br><span class="hl">online.</span></h2>' +
+    '<p class="lede">Your customers search online first. This year, be the business they find — preview before launch, 0 surprises.</p></div>' +
+    '<ul class="ny-list">' +
+      '<li><i>✓</i><div>Be found <span>— a portfolio or business website that looks trusted.</span></div></li>' +
+      '<li><i>✓</i><div>Get enquiries <span>— a campaign page that turns clicks into WhatsApp chats.</span></div></li>' +
+      '<li><i>✓</i><div>Run smoother <span>— CRM, LMS and booking systems built around you.</span></div></li>' +
+    '</ul>' +
+    '<div class="ny-actions"><a class="cta" href="/contact/">Start my 2027 website ↗</a>' +
+    '<button type="button" class="ny-celebrate" id="celebrateBtn">✦ Celebrate 2027</button></div>' +
+    '</div></section>';
 }
 
 function detailPage(cfg) {
@@ -135,11 +155,12 @@ function legalPage(title, updated, sections) {
 
 var PAGES = {
   'home': function() {
-    return hero('<span>Portfolio</span> · Campaign Page · Systems',
-        'Your business.<br><span class="hl">Online. Fast.</span>',
-        'We build <span class="rotator" id="rotator">portfolios</span> that get enquiries.',
-        'Not sure yet') +
+    return hero('<span>✦ Happy New Year</span><span class="ny-tag-rest"> · Portfolio · Campaign · Systems</span>',
+        '<span class="ny-big-year">2027</span><span class="ny-hero-line">New year. <span class="hl">New website.</span></span>',
+        '2027 customers search online first. We build <span class="rotator" id="rotator">portfolios</span> that get enquiries.',
+        'Not sure yet', true, true) +
       marquee() +
+      newYearBand() +
       serviceShowcase() +
       '<section class="block"><span class="kicker">Work</span><h2 class="big">Built for<br>your industry.</h2>' +
       '<div class="grid g3">' +
@@ -560,6 +581,9 @@ function bindPage() {
     });
   }
 
+  bindNewYear();
+  bindHeroFireworks();
+
   // Rotating hero word
   clearInterval(rotateTimer);
   var rot = document.getElementById('rotator');
@@ -590,4 +614,210 @@ function render() {
   bindPage();
 }
 
+render();
+
+
+/* New Year fireworks & falling sparkles (brand colours, reduced-motion safe) */
+var nyParticles = [];
+var nyCanvas = document.getElementById('nyCanvas');
+var nyCtx = nyCanvas ? nyCanvas.getContext('2d') : null;
+var nyReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NY_COLORS = ['#F2C94C','#D4AF37','#FFF3C4','#FFFFFF','#E8B84B'];
+function nyResize() {
+  if (!nyCanvas) return;
+  nyCanvas.width = window.innerWidth;
+  nyCanvas.height = window.innerHeight;
+}
+function nyBurst(x, y, count) {
+  if (!nyCtx || nyReduce) return;
+  for (var i = 0; i < count; i++) {
+    var angle = Math.random() * Math.PI * 2;
+    var speed = 2 + Math.random() * 6.5;
+    nyParticles.push({ kind:'burst', x:x, y:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed - 2,
+      size:2 + Math.random()*3.5, color:NY_COLORS[i % NY_COLORS.length], life:1, decay:.008 + Math.random()*.012, rot:Math.random()*Math.PI });
+  }
+}
+function nyFall() {
+  if (!nyCtx || nyReduce || document.hidden) return;
+  if (nyParticles.length < 60 && Math.random() < .16) {
+    nyParticles.push({ kind:'fall', x:Math.random()*window.innerWidth, y:-12, vx:-.4 + Math.random()*.8, vy:.7 + Math.random()*1.1,
+      size:3 + Math.random()*4, color:NY_COLORS[Math.floor(Math.random()*NY_COLORS.length)], life:1, decay:0, rot:Math.random()*Math.PI, vr:-.03 + Math.random()*.06 });
+  }
+}
+function nyTick() {
+  if (!nyCtx) return;
+  nyCtx.clearRect(0, 0, nyCanvas.width, nyCanvas.height);
+  nyFall();
+  nyParticles = nyParticles.filter(function(pt) {
+    pt.x += pt.vx; pt.y += pt.vy; pt.rot += (pt.vr || .04);
+    if (pt.kind === 'burst') { pt.vy += .09; pt.vx *= .985; pt.life -= pt.decay; }
+    if (pt.life <= 0 || pt.y > window.innerHeight + 20) return false;
+    nyCtx.save();
+    nyCtx.globalAlpha = Math.max(pt.life, 0) * .95;
+    nyCtx.fillStyle = pt.color;
+    nyCtx.translate(pt.x, pt.y);
+    nyCtx.rotate(pt.rot);
+    nyCtx.fillRect(-pt.size/2, -pt.size/2, pt.size, pt.size * .62);
+    nyCtx.restore();
+    return true;
+  });
+  requestAnimationFrame(nyTick);
+}
+if (nyCtx && !nyReduce) {
+  nyResize();
+  window.addEventListener('resize', nyResize);
+  requestAnimationFrame(nyTick);
+  setTimeout(function(){ nyBurst(window.innerWidth * .22, window.innerHeight * .3, 55); }, 450);
+  setTimeout(function(){ nyBurst(window.innerWidth * .8, window.innerHeight * .24, 55); }, 850);
+  setTimeout(function(){ nyBurst(window.innerWidth * .52, window.innerHeight * .18, 70); }, 1250);
+}
+/* Black/gold fireworks inside the home hero */
+var nyHeroRaf = null;
+var nyHeroResize = null;
+var GOLD_FW = ['#FFF3C4','#F2C94C','#D4AF37','#FFFFFF','#E8B84B'];
+function bindHeroFireworks() {
+  if (nyHeroRaf) cancelAnimationFrame(nyHeroRaf);
+  nyHeroRaf = null;
+  if (nyHeroResize) window.removeEventListener('resize', nyHeroResize);
+  nyHeroResize = null;
+  var canvas = document.getElementById('nyHeroCanvas');
+  if (!canvas) return;
+  var heroEl = canvas.parentElement;
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, particles = [], rockets = [], stars = [], lastLaunch = 0, nextGap = 500;
+
+  function resize() {
+    var r = heroEl.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    for (var i = 0; i < 90; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H * .75,
+        r: .6 + Math.random() * 1.3, p: Math.random() * Math.PI * 2 });
+    }
+  }
+  nyHeroResize = resize;
+  window.addEventListener('resize', resize);
+  resize();
+
+  function explode(x, y, big) {
+    var count = big ? 120 : 78;
+    var base = GOLD_FW[Math.floor(Math.random() * 3)];
+    for (var i = 0; i < count; i++) {
+      var a = (i / count) * Math.PI * 2 + Math.random() * .12;
+      var sp = (1.4 + Math.random() * 3.6) * (big ? 1.25 : 1);
+      particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: .007 + Math.random() * .01,
+        color: Math.random() < .55 ? base : GOLD_FW[Math.floor(Math.random() * GOLD_FW.length)],
+        w: 1.4 + Math.random() * 1.6 });
+    }
+    if (particles.length > 1100) particles.splice(0, particles.length - 1100);
+  }
+  function launch(x) {
+    rockets.push({ x: x != null ? x : W * (.12 + Math.random() * .76), y: H + 6,
+      vy: -(H * .013 + 5 + Math.random() * 2.5),
+      targetY: H * (.14 + Math.random() * .3) });
+  }
+  function drawStatic() {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(function(st) {
+      ctx.globalAlpha = .75; ctx.fillStyle = '#FFF3C4';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+    });
+    [[.2,.26],[.8,.2],[.55,.14]].forEach(function(pos, k) {
+      var cx = W * pos[0], cy = H * pos[1];
+      for (var i = 0; i < 44; i++) {
+        var a = (i / 44) * Math.PI * 2;
+        var len = 34 + (i % 5) * 13;
+        ctx.globalAlpha = .9; ctx.strokeStyle = GOLD_FW[(i + k) % GOLD_FW.length];
+        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * len * .45, cy + Math.sin(a) * len * .45);
+        ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+  if (nyReduce) { drawStatic(); return; }
+
+  heroEl.addEventListener('click', function(e) {
+    if (e.target.closest('a,button,input,select,textarea,form')) return;
+    var r = heroEl.getBoundingClientRect();
+    explode(e.clientX - r.left, e.clientY - r.top, true);
+  });
+
+  explode(W * .2, H * .26, true);
+  setTimeout(function(){ if (canvas.isConnected) explode(W * .82, H * .2, true); }, 380);
+  setTimeout(function(){ if (canvas.isConnected) explode(W * .55, H * .13, false); }, 760);
+
+  function tick(now) {
+    nyHeroRaf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+    var rect = heroEl.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,.17)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.lineCap = 'round';
+    stars.forEach(function(st) {
+      ctx.globalAlpha = .35 + .45 * (0.5 + 0.5 * Math.sin(now / 900 + st.p));
+      ctx.fillStyle = '#FFF3C4';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+    });
+    if (now - lastLaunch > nextGap) {
+      launch();
+      lastLaunch = now;
+      nextGap = 850 + Math.random() * 950;
+    }
+    rockets = rockets.filter(function(rk) {
+      rk.y += rk.vy;
+      ctx.globalAlpha = .95; ctx.strokeStyle = '#F2C94C'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(rk.x, rk.y + 16); ctx.lineTo(rk.x, rk.y); ctx.stroke();
+      if (rk.y <= rk.targetY) { explode(rk.x, rk.y, Math.random() < .35); return false; }
+      return true;
+    });
+    particles = particles.filter(function(pt) {
+      pt.x += pt.vx; pt.y += pt.vy;
+      pt.vx *= .986; pt.vy = pt.vy * .986 + .035;
+      pt.life -= pt.decay;
+      if (pt.life <= 0) return false;
+      ctx.globalAlpha = Math.max(pt.life, 0);
+      ctx.strokeStyle = pt.color; ctx.lineWidth = pt.w;
+      ctx.beginPath();
+      ctx.moveTo(pt.x - pt.vx * 2.4, pt.y - pt.vy * 2.4);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      return true;
+    });
+    ctx.globalAlpha = 1;
+  }
+  nyHeroRaf = requestAnimationFrame(tick);
+}
+
+function bindNewYear() {
+  var day = document.getElementById('nyDay');
+  if (day) {
+    var now = new Date();
+    if (now.getFullYear() === 2027) {
+      var start = new Date(2027, 0, 0);
+      var n = Math.floor((now - start) / 86400000);
+      day.textContent = '✦ Day ' + n + ' of 2027 — make it count';
+    }
+  }
+  var btn = document.getElementById('celebrateBtn');
+  if (btn) btn.addEventListener('click', function() {
+    var r = btn.getBoundingClientRect();
+    nyBurst(r.left + r.width / 2, r.top, 90);
+    setTimeout(function(){ nyBurst(window.innerWidth * .25, window.innerHeight * .35, 60); }, 220);
+    setTimeout(function(){ nyBurst(window.innerWidth * .78, window.innerHeight * .3, 60); }, 420);
+    showToast('Happy New Year 2027! ✦');
+  });
+}
+
+window.addEventListener('hashchange', render);
 render();
