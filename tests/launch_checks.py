@@ -6,8 +6,8 @@ html=(root/'index.html').read_text()
 # pushes, which are UTF-8 only; their references are checked below.
 pages=['index.html','work/index.html','work/portfolio/index.html','work/campaign/index.html',
  'work/business-website/index.html','work/website-redesign/index.html','work/online-store/index.html',
- 'work/booking-website/index.html','systems/index.html','systems/crm/index.html','systems/lms/index.html',
- 'systems/whatsapp-orders-booking/index.html','systems/tuition/index.html','systems/recruitment/index.html',
+ 'systems/index.html','systems/crm/index.html','systems/lms/index.html',
+ 'systems/whatsapp-orders/index.html','systems/tuition/index.html','systems/recruitment/index.html',
  'systems/custom/index.html','team/index.html','careers/index.html','contact/index.html',
  'examples/index.html','privacy/index.html','terms/index.html','cookies/index.html']
 for name in pages+['404.html','az-analytics.js','az-analytics-config.js','robots.txt','_redirects','sitemap.xml','assets/site.css','assets/site.js']:
@@ -37,7 +37,7 @@ js=(root/'assets/site.js').read_text()
 assert "94718978193" in js and 'Campaign Page' in js
 assert 'Email: aztechnovacom@gmail.com' in html and 'Phone: +94 71 897 8193' in html
 assert 'Copy email' not in html and 'Copy phone' not in html
-for label in ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','Booking Website','All work']:
+for label in ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','All work']:
     assert label in html, label
 print('Static launch checks passed')
 
@@ -45,3 +45,6 @@ assert 'See example previews' in (root/'assets/site.js').read_text()
 assert 'Example preview' in (root/'assets/site.js').read_text()
 assert 'countdown' not in (root/'assets/site.js').read_text().lower()
 assert '/examples/' in (root/'sitemap.xml').read_text()
+
+assert 'booking' not in (root/'assets/site.js').read_text().lower()
+assert 'mx-dash' in (root/'assets/site.js').read_text()

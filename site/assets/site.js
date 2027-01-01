@@ -18,9 +18,9 @@ var CHIPS = [
   {label:'✦ Campaign Page', text:'I need a campaign page for my offer.', type:'Campaign Page'},
   {label:'✦ CRM', text:'I need a CRM for customers and leads.', type:'CRM'},
   {label:'✦ LMS', text:'I need an LMS for my classes.', type:'LMS'},
-  {label:'✦ WhatsApp orders', text:'I need a WhatsApp order and booking system.', type:'WhatsApp orders & booking'}
+  {label:'✦ WhatsApp orders', text:'I need a WhatsApp order system.', type:'WhatsApp orders'}
 ];
-var TYPES = ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','Booking Website','CRM','LMS','WhatsApp orders & booking','Tuition system','Recruitment system','Custom system','Not sure yet'];
+var TYPES = ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','CRM','LMS','WhatsApp orders','Tuition system','Recruitment system','Custom system','Not sure yet'];
 
 function leadBox(selected) {
   var opts = TYPES.map(function(t){
@@ -68,7 +68,7 @@ function serviceShowcase() {
       tags:['Portfolio','Campaign Page','Brand'],
       visual:'<div class="mock mock-browser"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-hero"></div><div class="mock-line w70"></div><div class="mock-line w45"></div><div class="mock-btn"></div></div>' },
     { icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="#141414" stroke-width="2.2"/><path d="M9 4v16" stroke="#141414" stroke-width="2.2"/><circle cx="6" cy="8" r="1.5" fill="#B7F34C"/><path d="M12.5 8.5H18M12.5 12.5H18M12.5 16.5h3.5" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/></svg>', title:'Systems', text:'Run smoother.', href:'/systems/',
-      tags:['CRM','LMS','Booking'],
+      tags:['CRM','LMS','Orders'],
       visual:'<div class="mock mock-dash"><div class="dash-side"><i></i><i></i><i></i><i></i></div><div class="dash-main">' +
         '<div class="dash-row"><span></span><b style="width:72%"></b></div>' +
         '<div class="dash-row"><span></span><b style="width:52%"></b></div>' +
@@ -105,7 +105,7 @@ function serviceShowcase() {
 }
 
 function marquee() {
-  var items = ['HAPPY NEW YEAR 2027','PORTFOLIO','CAMPAIGN PAGE','CRM','LMS','BOOKING','TUITION','SYSTEMS','SUPPORT'];
+  var items = ['HAPPY NEW YEAR 2027','PORTFOLIO','CAMPAIGN PAGE','CRM','LMS','ORDERS','TUITION','SYSTEMS','SUPPORT'];
   var seq = items.map(function(t){ return '<span>' + t + ' <b>✦</b></span>'; }).join('');
   return '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + seq + seq + '</div></div>';
 }
@@ -120,7 +120,7 @@ function newYearBand() {
     '<ul class="ny-list">' +
       '<li><i>✓</i><div>Be found <span>— a portfolio or business website that looks trusted.</span></div></li>' +
       '<li><i>✓</i><div>Get enquiries <span>— a campaign page that turns clicks into WhatsApp chats.</span></div></li>' +
-      '<li><i>✓</i><div>Run smoother <span>— CRM, LMS and booking systems built around you.</span></div></li>' +
+      '<li><i>✓</i><div>Run smoother <span>— CRM, LMS and order systems built around you.</span></div></li>' +
     '</ul>' +
     '<div class="ny-actions"><a class="cta" href="/contact/">Start my 2027 website ↗</a>' +
     '<button type="button" class="ny-celebrate" id="celebrateBtn">✦ Celebrate 2027</button></div>' +
@@ -155,32 +155,118 @@ function legalPage(title, updated, sections) {
 }
 
 
+function exNav(brand, links, cta, dark) {
+  return '<div class="mx-nav' + (dark?' mx-dark':'') + '"><b>' + brand + '</b><span class="mx-links">' +
+    links.map(function(l){return '<i>'+l+'</i>';}).join('') + '</span><span class="mx-btn">' + cta + '</span></div>';
+}
+function exStats(items) {
+  return '<div class="mx-stats">' + items.map(function(s){
+    return '<div><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>';
+}
+function exBars(vals, label) {
+  return '<div class="mx-chart"><small>' + label + '</small><div class="mx-bars">' +
+    vals.map(function(v){return '<i style="height:'+v+'%"></i>';}).join('') + '</div></div>';
+}
+function exRows(rows) {
+  return '<div class="mx-table">' + rows.map(function(r){
+    return '<div class="mx-tr"><span>' + r[0] + '</span><em class="mx-pill ' + (r[2]||'') + '">' + r[1] + '</em></div>'; }).join('') + '</div>';
+}
+function exCards(cards) {
+  return '<div class="mx-cards">' + cards.map(function(c){
+    return '<div class="mx-card"><div class="mx-thumb ' + c[2] + '">' + c[3] + '</div><b>' + c[0] + '</b><small>' + c[1] + '</small><span class="mx-add">' + c[4] + '</span></div>'; }).join('') + '</div>';
+}
+function exSide(active, items) {
+  return '<div class="mx-side"><b>◈ Dashboard</b>' + items.map(function(i){
+    return '<i class="' + (i===active?'on':'') + '">' + i + '</i>'; }).join('') + '</div>';
+}
+
 function examplePreviews() {
-  var items = [
-    { tab:'Restaurant', url:'your-restaurant.example', name:'Restaurant', head:'Fresh. Hot.<br>Book a table.', sub:'Menu, photos &amp; WhatsApp booking.', cta:'Book on WhatsApp', cls:'ex-rest', rows:['Today’s specials','Family packs','Open till late'] },
-    { tab:'Shop / Store', url:'your-shop.example', name:'Shop / Store', head:'New stock.<br>Order today.', sub:'Products, offers &amp; easy ordering.', cta:'Order on WhatsApp', cls:'ex-shop', rows:['New arrivals','Best sellers','Island delivery'] },
-    { tab:'Portfolio', url:'your-name.example', name:'Portfolio', head:'My work.<br>My story.', sub:'Projects, skills &amp; contact — one link.', cta:'Hire me', cls:'ex-port', rows:['Selected work','Services','About me'] },
-    { tab:'Booking', url:'your-booking.example', name:'Booking', head:'Pick a time.<br>We confirm.', sub:'Services, slots &amp; reminders.', cta:'Book a slot', cls:'ex-book', rows:['Morning slots','Evening slots','Instant confirm'] },
-    { tab:'CRM Dashboard', url:'your-crm.example', name:'CRM Dashboard', head:'Customers.<br>Never lost.', sub:'Leads, follow-ups &amp; reports.', cta:'See dashboard', cls:'ex-crm', rows:['New enquiries','Follow-ups due','This week'] }
+  var slides = [
+    { tab:'Restaurant', url:'your-restaurant.example', html:
+      exNav('🍽 Your Restaurant', ['Menu','Gallery','Reviews','Contact'], 'Order on WhatsApp') +
+      '<div class="mx-hero mx-rest-hero"><div><small>★ 4.9 · Open today till late</small><h3>Fresh. Hot.<br>Straight to you.</h3><p>Family packs, daily specials &amp; easy WhatsApp ordering.</p><span class="mx-btn big">See today’s menu</span></div><div class="mx-plate">🍛</div></div>' +
+      '<h4 class="mx-h">Today’s specials</h4>' +
+      exCards([['Chicken Biryani','Served hot · Family size','t1','🍗','Add +'],['Seafood Fried Rice','Chef’s special · Spicy','t2','🦐','Add +'],['Family Pack','Feeds the whole family','t3','🍱','Add +']]) +
+      '<div class="mx-strip"><span>🛵 Fast delivery</span><span>💬 Order by chat</span><span>⭐ Loved by customers</span></div>' },
+    { tab:'Shop / Store', url:'your-shop.example', html:
+      exNav('🛍 Your Shop', ['New','Best sellers','Offers','Contact'], '🛒 Cart · 2') +
+      '<div class="mx-hero mx-shop-hero"><div><small>New stock just arrived</small><h3>Shop online.<br>Delivered home.</h3><p>Browse, tap, order — confirmation on WhatsApp.</p><span class="mx-btn big">Shop best sellers</span></div><div class="mx-plate">👟</div></div>' +
+      '<h4 class="mx-h">Best sellers</h4>' +
+      exCards([['Running Shoes','Sizes available · New','t4','👟','Add to cart'],['Smart Watch','Fitness · Calls · Music','t5','⌚','Add to cart'],['Travel Backpack','Waterproof · Laptop sleeve','t6','🎒','Add to cart']]) +
+      '<div class="mx-strip"><span>🚚 Island-wide delivery</span><span>↩ Easy returns</span><span>💳 Pay on delivery</span></div>' },
+    { tab:'Portfolio', url:'your-name.example', html:
+      exNav('Your Name', ['Work','Services','About','Contact'], 'Hire me') +
+      '<div class="mx-hero mx-port-hero"><div class="mx-avatar">YN</div><div><small>Designer · Developer · Creator</small><h3>Hi, I build<br>things people love.</h3><p>Selected work, skills &amp; results — all in one link.</p><span class="mx-btn big">View my work</span> <span class="mx-btn ghost">Download CV</span></div></div>' +
+      '<h4 class="mx-h">Selected projects</h4>' +
+      exCards([['Brand Website','Design + build','t7','🌐','View case'],['Mobile App UI','Product design','t8','📱','View case'],['Social Campaign','Content + growth','t9','📣','View case']]) +
+      exStats([['40+','Projects done'],['5★','Client rating'],['3 yrs','Experience']]) },
+    { tab:'Campaign Page', url:'your-offer.example', html:
+      exNav('Your Offer', ['Benefits','Reviews','FAQ'], 'Claim offer') +
+      '<div class="mx-hero mx-camp-hero"><div><small>⏳ Limited-time offer</small><h3>One page.<br>More enquiries.</h3><p>Your ad brings them here. This page turns clicks into WhatsApp messages.</p><span class="mx-btn big">Message on WhatsApp</span></div><div class="mx-plate">🎯</div></div>' +
+      '<div class="mx-strip"><span>✓ Fast loading</span><span>✓ One clear offer</span><span>✓ WhatsApp button</span></div>' +
+      '<h4 class="mx-h">What customers see</h4>' +
+      exRows([['⭐⭐⭐⭐⭐ “Messaged in one tap”','Review','ok'],['Name + phone form','Lead form',''],['Offer ends soon — timer','Urgency','warn']]) +
+      exStats([['3×','More enquiries'],['1 tap','To WhatsApp'],['24/7','Always open']]) },
+    { tab:'CRM', url:'your-crm.example', html:
+      '<div class="mx-dash">' + exSide('Leads', ['Overview','Leads','Customers','Follow-ups','Reports']) +
+      '<div class="mx-main"><div class="mx-top"><b>Leads overview</b><span class="mx-search">Search customers…</span><span class="mx-btn">+ New lead</span></div>' +
+      exStats([['128','Total leads'],['24','New this week'],['9','Follow-ups due'],['61%','Converted']]) +
+      exBars([35,50,42,68,58,82,95], 'New leads — last 7 days') +
+      exRows([['Lead 01 · Website enquiry','New','ok'],['Lead 02 · WhatsApp message','Follow up today','warn'],['Lead 03 · Quotation sent','Waiting',''],['Lead 04 · Advance received','Won','ok']]) +
+      '</div></div>' },
+    { tab:'LMS', url:'your-lms.example', html:
+      '<div class="mx-dash">' + exSide('Courses', ['Overview','Courses','Students','Payments','Results']) +
+      '<div class="mx-main"><div class="mx-top"><b>Learning dashboard</b><span class="mx-search">Search students…</span><span class="mx-btn">+ Add course</span></div>' +
+      exStats([['342','Students'],['18','Courses live'],['92%','Attendance'],['76%','Avg. progress']]) +
+      '<h4 class="mx-h">Courses in progress</h4>' +
+      '<div class="mx-prog"><div><span>Mathematics — Grade 10</span><i><b style="width:82%"></b></i><small>82%</small></div><div><span>Science — Grade 11</span><i><b style="width:64%"></b></i><small>64%</small></div><div><span>English — Spoken</span><i><b style="width:47%"></b></i><small>47%</small></div></div>' +
+      exRows([['Student 01 · Fees paid','Paid','ok'],['Student 02 · Assignment due','Pending','warn'],['Live class · Today 6 PM','Scheduled','']]) +
+      '</div></div>' },
+    { tab:'WhatsApp Orders', url:'your-orders.example', html:
+      '<div class="mx-dash">' + exSide('Orders', ['Overview','Orders','Products','Customers','Reports']) +
+      '<div class="mx-main"><div class="mx-top"><b>WhatsApp orders</b><span class="mx-search">Search orders…</span><span class="mx-btn">● Live</span></div>' +
+      exStats([['46','Orders today'],['12','Preparing'],['5','Out for delivery'],['98%','Delivered']]) +
+      '<div class="mx-chat"><p class="in">Hi, I want 2 family packs please 🙏</p><p class="out">Done ✓ Your order is confirmed. Delivery in 40 mins.</p><p class="in">Thank you!</p></div>' +
+      exRows([['Order #1046 · 2 items','Preparing','warn'],['Order #1045 · 1 item','On the way',''],['Order #1044 · 3 items','Delivered','ok']]) +
+      '</div></div>' },
+    { tab:'Tuition', url:'your-tuition.example', html:
+      '<div class="mx-dash">' + exSide('Classes', ['Overview','Classes','Students','Fees','Attendance']) +
+      '<div class="mx-main"><div class="mx-top"><b>Tuition manager</b><span class="mx-search">Search students…</span><span class="mx-btn">+ New class</span></div>' +
+      exStats([['210','Students'],['14','Classes / week'],['94%','Attendance'],['8','Fees pending']]) +
+      '<h4 class="mx-h">Today’s classes</h4>' +
+      exRows([['Maths · Grade 10 · 4:00 PM','32 students',''],['Science · Grade 11 · 6:00 PM','28 students',''],['English · Grade 9 · 7:30 PM','Live now','ok']]) +
+      exBars([60,72,65,88,79,94,90], 'Attendance — this week') +
+      '</div></div>' },
+    { tab:'Recruitment', url:'your-recruitment.example', html:
+      '<div class="mx-dash">' + exSide('Candidates', ['Overview','Vacancies','Candidates','Interviews','Reports']) +
+      '<div class="mx-main"><div class="mx-top"><b>Recruitment pipeline</b><span class="mx-search">Search candidates…</span><span class="mx-btn">+ Post vacancy</span></div>' +
+      exStats([['6','Open vacancies'],['184','Applications'],['23','Shortlisted'],['7','Interviews']]) +
+      '<div class="mx-pipe"><div><small>Applied</small><b>184</b></div><span>→</span><div><small>Screened</small><b>96</b></div><span>→</span><div><small>Interview</small><b>23</b></div><span>→</span><div><small>Selected</small><b>7</b></div></div>' +
+      exRows([['Candidate 01 · Sales role','Interview','warn'],['Candidate 02 · Designer role','Shortlisted',''],['Candidate 03 · Support role','Selected','ok']]) +
+      '</div></div>' },
+    { tab:'Custom System', url:'your-system.example', html:
+      '<div class="mx-dash">' + exSide('Overview', ['Overview','Records','Team','Reports','Settings']) +
+      '<div class="mx-main"><div class="mx-top"><b>Your custom system</b><span class="mx-search">Search anything…</span><span class="mx-btn">+ Add record</span></div>' +
+      exStats([['1,240','Records'],['18','Team members'],['36','Tasks today'],['99%','On time']]) +
+      exBars([45,62,55,74,69,88,96], 'Activity — last 7 days') +
+      exRows([['Task 01 · Assigned to team','In progress','warn'],['Report · Weekly summary','Ready','ok'],['Approval · Manager review','Waiting','']]) +
+      '<p class="mx-note">Built around your workflow — stock, members, jobs, anything.</p>' +
+      '</div></div>' }
   ];
-  var tabs = items.map(function(it,i){
+  var tabs = slides.map(function(it,i){
     return '<button type="button" class="ex-tab' + (i===0?' active':'') + '" data-ex-tab="' + i + '" aria-pressed="' + (i===0) + '">' + it.tab + '</button>';
   }).join('');
-  var slides = items.map(function(it,i){
-    var rows = it.rows.map(function(r){ return '<li><i>✓</i>' + r + '</li>'; }).join('');
-    return '<article class="ex-slide ' + it.cls + (i===0?' active':'') + '" data-ex-slide aria-hidden="' + (i!==0) + '">' +
-      '<span class="ex-badge">Example preview</span>' +
-      '<div class="ex-copy"><span class="ex-name">' + it.name + '</span><h3>' + it.head + '</h3><p>' + it.sub + '</p>' +
-      '<span class="ex-cta">' + it.cta + ' ↗</span></div>' +
-      '<ul class="ex-rows">' + rows + '</ul></article>';
+  var body = slides.map(function(it,i){
+    return '<article class="ex-slide mx-slide' + (i===0?' active':'') + '" data-ex-slide aria-hidden="' + (i!==0) + '">' +
+      '<span class="ex-badge">Example preview</span>' + it.html + '</article>';
   }).join('');
-  var dots = items.map(function(it,i){
+  var dots = slides.map(function(it,i){
     return '<button type="button" class="ex-dot' + (i===0?' active':'') + '" data-ex-tab="' + i + '" aria-label="Show ' + it.tab + ' example"></button>';
   }).join('');
   return '<section class="block" style="padding-top:1vh"><div class="ex-wrap reveal" id="exWrap">' +
     '<div class="ex-tabs" role="group" aria-label="Example types">' + tabs + '</div>' +
-    '<div class="ex-browser"><div class="ex-bar"><i></i><i></i><i></i><span class="ex-url" id="exUrl">' + items[0].url + '</span></div>' +
-    '<div class="ex-stage">' + slides + '</div></div>' +
+    '<div class="ex-browser"><div class="ex-bar"><i></i><i></i><i></i><span class="ex-url" id="exUrl">' + slides[0].url + '</span></div>' +
+    '<div class="ex-stage">' + body + '</div></div>' +
     '<div class="ex-dots">' + dots + '</div>' +
     '<p class="ex-hint">Tap a type to see it. These are examples — yours is built around your business.</p>' +
     '</div></section>' +
@@ -208,7 +294,7 @@ var PAGES = {
         card('/work/campaign/','◎','Campaign Page','Your offer. Ads → enquiries.',['Campaigns','WhatsApp']) +
         card('/systems/crm/','🛍️','CRM','Customers &amp; follow-ups.',['Leads','Reports']) +
         card('/systems/lms/','🎓','LMS','Classes, students, payments.',['Courses','Portal']) +
-        card('/systems/whatsapp-orders-booking/','💬','Orders &amp; booking','WhatsApp orders &amp; slots.',['WhatsApp','Booking']) +
+        card('/systems/whatsapp-orders/','💬','WhatsApp Orders','Orders by chat, tracked.',['WhatsApp','Orders']) +
         card('/systems/','⬢','All systems','Tuition, recruitment &amp; custom.',['Systems']) +
       '</div></section>' +
       '<section class="block"><span class="kicker">Process</span><h2 class="big">Simple.</h2>' +
@@ -227,7 +313,7 @@ var PAGES = {
   },
 
   'examples': function() {
-    return hero('Example previews', 'See it<br><span class="hl">before you pay.</span>', 'Restaurant, shop, portfolio, booking &amp; CRM — example previews.', null, false) +
+    return hero('Example previews', 'See it<br><span class="hl">before you pay.</span>', 'Restaurant, shop, portfolio, campaign page &amp; every system dashboard — example previews.', null, false) +
       examplePreviews() + ctaBlock();
   },
 
@@ -239,10 +325,10 @@ var PAGES = {
         card('/work/business-website/','⌂','Business Website','Services, photos &amp; enquiries.',['Business','Mobile-first']) +
         card('/work/website-redesign/','↻','Website Redesign','Faster, cleaner, mobile-first.',['Refresh','Mobile-first']) +
         card('/work/online-store/','🛒','Online Store','Products &amp; orders, one place.',['Products','Orders']) +
-        card('/work/booking-website/','📅','Booking Website','Services &amp; slots, one place.',['Booking','Reminders']) +
+        
         card('/systems/crm/','🛍️','CRM','Customers &amp; follow-ups.',['Leads','Reports']) +
         card('/systems/lms/','🎓','LMS','Classes, students, payments.',['Courses','Portal']) +
-        card('/systems/whatsapp-orders-booking/','💬','Orders &amp; booking','WhatsApp orders &amp; slots.',['WhatsApp','Booking']) +
+        card('/systems/whatsapp-orders/','💬','WhatsApp Orders','Orders by chat, tracked.',['WhatsApp','Orders']) +
         card('/systems/tuition/','📚','Tuition','Students, classes, fees.',['Classes','Attendance']) +
         card('/systems/recruitment/','🧳','Recruitment','Candidates, documents, status.',['Candidates','Status']) +
         card('/systems/custom/','⚙️','Custom systems','Built around your workflow.',['Dashboards','Reports']) +
@@ -285,19 +371,13 @@ var PAGES = {
       features:[['Products','Clear photos &amp; details.'],['Orders','Every order saved.'],['WhatsApp','Chat with customers.']] });
   },
 
-  'work-booking': function() {
-    return detailPage({ name:'Booking Website', icon:'📅', type:'Booking Website',
-      title:'Bookings.<br><span class="hl">Without the calls.</span>',
-      sub:'Services, slots &amp; confirmations — one place.',
-      features:[['Slots','Clear &amp; simple.'],['Confirmations','Customers know instantly.'],['Reminders','Fewer missed bookings.']] });
-  },
 
   'systems': function() {
     return hero('Systems', 'Run it<br><span class="hl">smoother.</span>', 'CRM, LMS &amp; more — built around you.', 'Not sure yet') +
       '<section class="block"><div class="grid g3" style="margin-top:0">' +
         card('/systems/crm/','🛍️','CRM','Customers &amp; follow-ups.',['Leads','Reports']) +
         card('/systems/lms/','🎓','LMS','Classes, students, payments.',['Courses','Portal']) +
-        card('/systems/whatsapp-orders-booking/','💬','Orders &amp; booking','WhatsApp orders &amp; slots.',['WhatsApp','Booking']) +
+        card('/systems/whatsapp-orders/','💬','WhatsApp Orders','Orders by chat, tracked.',['WhatsApp','Orders']) +
         card('/systems/tuition/','📚','Tuition','Students, classes, fees.',['Classes','Attendance']) +
         card('/systems/recruitment/','🧳','Recruitment','Candidates, documents, status.',['Candidates','Status']) +
         card('/systems/custom/','⚙️','Custom systems','Built around your workflow.',['Dashboards','Reports']) +
@@ -321,11 +401,11 @@ var PAGES = {
   },
 
   'systems-orders': function() {
-    return detailPage({ name:'Orders &amp; booking', icon:'💬', type:'WhatsApp orders & booking',
+    return detailPage({ name:'WhatsApp Orders', icon:'💬', type:'WhatsApp orders',
       title:'Orders in.<br><span class="hl">Slots filled.</span>',
-      sub:'WhatsApp orders &amp; bookings — one place.',
+      sub:'WhatsApp orders — tracked in one place.',
       note:['Built around you','your menu, your slots'],
-      features:[['WhatsApp orders','Customers order by chat.'],['Booking','Slots, clear &amp; simple.'],['Reminders','No missed bookings.']] });
+      features:[['WhatsApp orders','Customers order by chat.'],['Order tracking','Every order, clear status.'],['Reminders','No missed orders.']] });
   },
 
   'systems-tuition': function() {
@@ -428,11 +508,10 @@ var TITLES = {
   'work-business':'Business Website — AZ TechNova',
   'work-redesign':'Website Redesign — AZ TechNova',
   'work-store':'Online Store — AZ TechNova',
-  'work-booking':'Booking Website — AZ TechNova',
   'systems':'Systems — AZ TechNova',
   'systems-crm':'CRM — AZ TechNova',
   'systems-lms':'LMS — AZ TechNova',
-  'systems-orders':'Orders & booking — AZ TechNova',
+  'systems-orders':'WhatsApp Orders — AZ TechNova',
   'systems-tuition':'Tuition system — AZ TechNova',
   'systems-recruitment':'Recruitment system — AZ TechNova',
   'systems-custom':'Custom systems — AZ TechNova',
@@ -634,7 +713,7 @@ function bindPage() {
   if (exWrap) {
     var exSlides = Array.prototype.slice.call(exWrap.querySelectorAll('[data-ex-slide]'));
     var exBtns = Array.prototype.slice.call(exWrap.querySelectorAll('[data-ex-tab]'));
-    var exUrls = ['your-restaurant.example','your-shop.example','your-name.example','your-booking.example','your-crm.example'];
+    var exUrls = ['your-restaurant.example','your-shop.example','your-name.example','your-offer.example','your-crm.example','your-lms.example','your-orders.example','your-tuition.example','your-recruitment.example','your-system.example'];
     var exUrl = document.getElementById('exUrl');
     var exActive = 0, exStopped = false;
     var exReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -668,7 +747,7 @@ function bindPage() {
   clearInterval(rotateTimer);
   var rot = document.getElementById('rotator');
   if (rot) {
-    var words = ['portfolios','campaign pages','CRMs','school LMSs','booking systems'];
+    var words = ['portfolios','campaign pages','CRMs','school LMSs','order systems'];
     var i = 0;
     rotateTimer = setInterval(function() {
       rot.classList.add('swap');
