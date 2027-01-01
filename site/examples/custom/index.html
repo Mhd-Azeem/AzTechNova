@@ -1,13 +1,855 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Custom System Preview example preview by AZ TechNova"><link rel="canonical" href="https://aztechnova.pages.dev/examples/custom/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/prototype.css?v=1"><title>Custom System Preview — Example Preview · AZ TechNova</title></head>
-<body data-theme="light"><header class="top"><a class="back" href="/examples/">← Back to examples</a><span class="badge">Example preview</span>
-<button class="toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">🌙</button></header>
-<main class="wrap"><span class="kicker">Custom System · Example preview</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Your custom system</h1><p class="lede">A real working dashboard preview — search, add records and switch light / dark. Yours is built around your workflow.</p><div class="dash" id="main"><aside class="side"><h3>⚙️ Custom System</h3><a class="on" href="#main">Overview</a><a class="" href="#main">Records</a><a class="" href="#main">Team</a><a class="" href="#main">Reports</a><a class="" href="#main">Settings</a></aside><div style="display:grid;gap:18px"><div class="stats"><div class="stat"><b>1,240</b><span>Records</span></div><div class="stat"><b>18</b><span>Team members</span></div><div class="stat"><b>36</b><span>Tasks today</span></div><div class="stat"><b>99%</b><span>On time</span></div></div><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="search" placeholder="Search records…" style="flex:1;min-width:180px"><button class="btn" id="addRow" type="button" style="margin:0">+ Add record</button></div></div><div class="card"><h3>Activity</h3><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:69%"></i><i style="height:88%"></i><i style="height:96%"></i></div><p class="mut">Last 7 days</p></div><div class="card"><h3>Recent activity</h3><table><thead><tr><th>Record</th><th>Status</th><th>When</th></tr></thead><tbody><tr><td><b>Task 01</b><br><span class="mut">Assigned to team</span></td><td><span class="pill warn">In progress</span></td><td>Today</td></tr><tr><td><b>Weekly report</b><br><span class="mut">Summary ready</span></td><td><span class="pill ok">Ready</span></td><td>Today</td></tr><tr><td><b>Approval</b><br><span class="mut">Manager review</span></td><td><span class="pill ">Waiting</span></td><td>Yesterday</td></tr><tr><td><b>Stock check</b><br><span class="mut">Monthly count</span></td><td><span class="pill ok">Done</span></td><td>Mon</td></tr></tbody></table></div></div></div>
-<div class="cta"><span class="kicker">Preview first</span><h2>Want one like this?</h2><p>Yours is built around your business — see your preview before you pay.</p>
-<a class="btn" href="https://wa.me/94718978193?text=Hi%20AZ%20TechNova%2C%20I%20saw%20the%20custom%20example%20preview" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
-<a class="btn ghost" href="/examples/">← All examples</a></div></main>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Custom System Prototype — Example Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#eef2ea;--surface:#ffffff;--surface2:#f6f8f3;--ink:#0b120b;--muted:#5c6a5c;--line:#dde5d8;
+  --lime:#84cc16;--lime-bright:#bef264;--lime-soft:#ecfccb;--black:#0a0f0a;
+  --amber:#b45309;--amber-bg:#fef3c7;--blue:#1d4ed8;--blue-bg:#dbeafe;--red:#b91c1c;--red-bg:#fee2e2;--green:#3f6212;--green-bg:#ecfccb;
+  --shadow:0 10px 30px rgba(20,40,10,.08);--radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#070a07;--surface:#111711;--surface2:#171f17;--ink:#f1f7ec;--muted:#a7b8a3;--line:#263326;
+  --lime:#a3e635;--lime-bright:#d9f99d;--lime-soft:#1e2f12;--black:#050705;
+  --amber:#fcd34d;--amber-bg:#3a2c08;--blue:#93c5fd;--blue-bg:#172c4d;--red:#fca5a5;--red-bg:#3d1515;--green:#bef264;--green-bg:#1e2f12;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s,color .25s}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
 
-<div class="toast" id="toast" role="status"></div><script src="/assets/prototype.js?v=1"></script></body></html>
+/* Preview banner — deliberately dark + bright so it reads instantly */
+.preview-bar{background:#050805;color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:11px 18px;text-align:center}
+.preview-bar .tag{background:var(--lime-bright);color:#0a1400;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.preview-bar p{margin:0;font-size:13.5px;color:#e7f2dc;font-weight:600}
+.preview-bar p b{color:var(--lime-bright)}
+
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 46px);max-width:1440px;margin:0 auto}
+
+/* Sidebar */
+aside{background:var(--black);color:#eef6e6;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+html[data-theme="dark"] aside{background:#0d130d;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;border-bottom:1px solid #263326;margin-bottom:14px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--lime-bright);color:#0a1400;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.brand h1{font-size:17px;margin:0;line-height:1.15}
+.brand small{color:#a9bfa0;font-size:12px;font-weight:600}
+.nav-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8aa37f;font-weight:800;padding:14px 10px 6px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:#dbe8d2;padding:11px 12px;border-radius:12px;font-weight:700;font-size:14.5px}
+.nav-btn svg{width:19px;height:19px;flex:none}
+.nav-btn:hover{background:#1a261a}
+.nav-btn.active{background:var(--lime-bright);color:#0a1400}
+.nav-btn .count{margin-left:auto;background:#263326;color:var(--lime-bright);font-size:11px;padding:2px 8px;border-radius:999px;font-family:"IBM Plex Mono",monospace}
+.nav-btn.active .count{background:#0a1400;color:var(--lime-bright)}
+.side-foot{margin-top:auto;background:#141d14;border:1px solid #263326;border-radius:14px;padding:14px}
+.side-foot b{font-size:13.5px}
+.side-foot p{margin:5px 0 0;font-size:12.5px;color:#a9bfa0;line-height:1.5}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime-bright);display:inline-block;margin-right:6px;box-shadow:0 0 0 4px rgba(190,242,100,.18)}
+
+/* Main */
+main{padding:22px 26px 48px;min-width:0}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px}
+.topbar h2{margin:0;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em}
+.topbar .sub{margin:3px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px}
+.search svg{width:17px;height:17px;color:var(--muted);flex:none}
+.search input{border:0;background:transparent;color:var(--ink);outline:none;width:170px;font-size:14px;min-height:42px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;position:relative}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn .ping{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--lime);border:2px solid var(--surface)}
+.theme-btn{display:flex;align-items:center;gap:9px;background:#0a0f0a;color:#fff;border:2px solid #0a0f0a;border-radius:999px;padding:0 18px 0 14px;font-weight:800;font-size:14px;min-height:46px}
+html[data-theme="dark"] .theme-btn{background:var(--lime-bright);color:#0a1400;border-color:var(--lime-bright)}
+.theme-btn svg{width:19px;height:19px}
+.primary{background:#0a0f0a;color:var(--lime-bright);border:2px solid #0a0f0a;border-radius:999px;padding:0 20px;font-weight:800;min-height:46px;font-size:14.5px}
+html[data-theme="dark"] .primary{background:var(--lime-bright);color:#0a1400;border-color:var(--lime-bright)}
+.primary:hover{filter:brightness(1.15)}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 18px;font-weight:700;min-height:44px}
+
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.active{animation:none}html{scroll-behavior:auto}}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.kpi{padding:18px}
+.kpi .label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.kpi .label svg{width:18px;height:18px;color:var(--lime)}
+.kpi .num{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+.kpi .delta{font-size:13px;font-weight:700;color:var(--green)}
+.kpi .delta.down{color:var(--red)}
+.kpi .delta span{color:var(--muted);font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-bottom:14px}
+.panel{padding:20px}
+.panel-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.panel-head h3{margin:0;font-size:17px}
+.panel-head p{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+.panel-head .spacer{margin-left:auto}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;min-height:36px}
+.seg button.active{background:#0a0f0a;color:var(--lime-bright)}
+html[data-theme="dark"] .seg button.active{background:var(--lime-bright);color:#0a1400}
+
+/* Chart */
+.chart-wrap{width:100%}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+
+/* Pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stage{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stage b{font-size:13px;display:block}
+.stage .n{font-size:26px;font-weight:800;margin:6px 0 8px}
+.bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.stage small{color:var(--muted);font-weight:600;font-size:12px}
+
+/* Table */
+.table-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px;font-weight:700;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.who{display:flex;align-items:center;gap:11px;font-weight:700}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--lime-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none;border:1px solid var(--line)}
+.who small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.done{background:var(--green-bg);color:var(--green)}
+.pill.progress{background:var(--blue-bg);color:var(--blue)}
+.pill.pending{background:var(--amber-bg);color:var(--amber)}
+.pill.review{background:var(--red-bg);color:var(--red)}
+.row-btn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 14px;font-weight:800;font-size:13px;min-height:38px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-weight:700;display:none}
+
+/* Tasks / feed / team */
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid var(--lime);background:transparent;flex:none;display:grid;place-items:center;color:#0a1400;margin-top:1px;padding:0;min-height:24px}
+.check svg{width:14px;height:14px;opacity:0}
+.task.done .check{background:var(--lime-bright)}
+.task.done .check svg{opacity:1}
+.task.done .t-title{text-decoration:line-through;color:var(--muted)}
+.t-title{font-weight:700;font-size:14px}
+.t-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.feed-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.feed-item:last-child{border-bottom:0}
+.feed-item p{margin:0;line-height:1.5}
+.feed-item time{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;margin-left:auto}
+.member{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.member:last-child{border-bottom:0}
+.member b{font-size:14px;display:block}
+.member small{color:var(--muted);font-weight:600;font-size:12.5px}
+.member .load{margin-left:auto;text-align:right;font-size:12px;font-weight:800;color:var(--muted)}
+.member .load b{color:var(--ink);font-size:15px}
+
+/* Modules */
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.module{padding:20px;text-align:left;width:100%;color:var(--ink)}
+.module:hover{border-color:var(--lime)}
+.module.selected{outline:2px solid var(--lime);outline-offset:-2px}
+.module .m-icon{width:46px;height:46px;border-radius:13px;background:#0a0f0a;color:var(--lime-bright);display:grid;place-items:center;margin-bottom:13px}
+html[data-theme="dark"] .module .m-icon{background:var(--lime-bright);color:#0a1400}
+.module .m-icon svg{width:22px;height:22px}
+.module h3{margin:0 0 6px;font-size:16.5px}
+.module p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;font-weight:600}
+.module .m-foot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800}
+.module .m-foot span:first-child{color:var(--green)}
+.detail{padding:22px;margin-bottom:14px;border:2px solid var(--lime)}
+.detail h3{margin:0 0 6px;font-size:20px}
+.detail p{margin:0;color:var(--muted);line-height:1.6;font-weight:600;max-width:760px}
+.detail ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:9px 22px}
+.detail li{font-weight:700;font-size:14px;display:flex;gap:9px;align-items:center}
+.detail li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+
+/* Reports / settings */
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.bars{display:grid;gap:13px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 44px;gap:12px;align-items:center;font-size:13.5px;font-weight:700}
+.bar-row .bar{height:11px}
+.switch-row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:0}
+.switch-row b{display:block;font-size:14.5px}
+.switch-row small{color:var(--muted);font-weight:600;font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.switch{margin-left:auto;width:54px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);position:relative;flex:none;padding:0;min-height:32px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch[aria-checked="true"]{background:var(--lime-bright);border-color:var(--lime)}
+.switch[aria-checked="true"]::after{left:25px;background:#0a1400}
+.health{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.health div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px}
+.health b{font-size:21px;display:block}
+.health small{color:var(--muted);font-weight:700;font-size:12.5px}
+
+/* Modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(5,10,5,.62);display:none;place-items:center;padding:18px;z-index:50}
+.overlay.open{display:grid}
+.modal{background:var(--surface);color:var(--ink);border-radius:22px;max-width:460px;width:100%;padding:26px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 4px;font-size:21px}
+.modal p{margin:0 0 18px;color:var(--muted);font-weight:600;font-size:13.5px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:0 14px;min-height:48px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#0a0f0a;color:#fff;border:2px solid var(--lime-bright);padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;z-index:60;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast b{color:var(--lime-bright)}
+.notif{display:none;margin-bottom:14px;padding:18px 20px}
+.notif.open{display:block}
+.notif h3{margin:0 0 10px;font-size:16px}
+.notif p{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
+.notif p:last-child{border:0}
+footer{color:var(--muted);font-size:13px;font-weight:600;text-align:center;padding:10px 0 0;line-height:1.6}
+
+/* ---------- Tablet ---------- */
+@media(max-width:1020px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2,.report-grid{grid-template-columns:1fr}
+  .modules{grid-template-columns:repeat(2,1fr)}
+  .pipe{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:208px minmax(0,1fr)}
+  main{padding:20px 18px 44px}
+  .search input{width:120px}
+}
+
+/* ---------- Phone: true mobile layout, no sideways scroll ---------- */
+@media(max-width:760px){
+  html,body{overflow-x:clip}
+  body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  img,svg{max-width:100%}
+  button{min-height:44px}
+  input,select{font-size:16px} /* stops iOS zooming in on focus */
+
+  .preview-bar{flex-direction:column;gap:7px;padding:12px 16px}
+  .preview-bar p{font-size:13px;line-height:1.45}
+
+  .layout{grid-template-columns:minmax(0,1fr);min-height:0}
+  aside{position:static;height:auto;padding:16px 14px 14px;min-width:0}
+  .brand{padding:2px 2px 13px;margin-bottom:12px}
+  .logo{width:40px;height:40px}
+  .nav-label,.side-foot{display:none}
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .nav-btn{width:100%;min-height:58px;flex-direction:column;white-space:normal;padding:9px 4px;justify-content:center;text-align:center;font-size:12.5px;gap:5px;line-height:1.15;overflow-wrap:anywhere}
+  .nav-btn svg{width:20px;height:20px}
+  .nav-btn .count{display:none}
+
+  main{padding:18px 14px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:0}
+  .topbar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}
+  .topbar h2{font-size:27px;line-height:1.15}
+  .topbar .sub{font-size:13.5px;line-height:1.5}
+  .top-actions{margin-left:0;width:100%;display:grid;grid-template-columns:46px auto minmax(0,1fr);gap:9px}
+  .search{grid-column:1/-1;min-width:0;min-height:48px}
+  .search input{width:100%;min-width:0;font-size:16px;min-height:46px}
+  .icon-btn{width:46px;height:46px}
+  .theme-btn{justify-content:center;padding:0 16px;min-height:46px}
+  .top-actions .primary{width:100%;padding:0 12px;white-space:nowrap}
+
+  .card{min-width:0}
+  .panel{padding:17px 16px}
+  .panel-head{gap:12px}
+  .panel-head .spacer{margin-left:0;width:100%}
+  .panel-head .spacer .ghost{width:100%}
+  .seg{width:100%}
+  .seg button{flex:1;min-height:42px}
+  .legend{gap:8px 14px;font-size:12px}
+  .legend span:last-child{flex-basis:100%}
+
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:15px 14px}
+  .kpi .label{font-size:10.5px;letter-spacing:.06em;gap:6px;align-items:flex-start;line-height:1.35}
+  .kpi .label svg{width:16px;height:16px;flex:none}
+  .kpi .num{font-size:27px}
+  .kpi .delta{font-size:12px;line-height:1.45}
+
+  .grid2,.report-grid{gap:12px}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stage{padding:13px 12px;min-width:0}
+  .stage .n{font-size:23px}
+  .stage small{line-height:1.4;display:block;margin-top:6px}
+
+  .modules{grid-template-columns:minmax(0,1fr);gap:11px}
+  .module{padding:17px 16px}
+  .detail{padding:19px 17px}
+  .detail ul{grid-template-columns:1fr}
+  .detail li{align-items:flex-start;line-height:1.45}
+  .detail li::before{margin-top:7px}
+
+  .table-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+  .table-tools select,.table-tools .primary{width:100%;min-width:0;padding:0 10px}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:14px;padding:9px 13px;margin-bottom:10px;background:var(--surface2)}
+  td{border:0;padding:8px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:right;overflow-wrap:anywhere}
+  td+td{border-top:1px solid var(--line)}
+  td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;flex:none}
+  td:first-child{text-align:left;padding-bottom:10px}
+  td:first-child::before{display:none}
+  .who{min-width:0}
+  .who>div:last-child{min-width:0;overflow-wrap:anywhere}
+  .row-btn{min-height:44px;padding:0 16px}
+
+  .task{gap:11px}
+  .check{width:28px;height:28px;min-height:28px}
+  .feed-item{gap:10px}
+  .feed-item p{min-width:0;overflow-wrap:anywhere}
+  .member{gap:10px}
+  .member>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+  .member .load{flex:none}
+
+  .bar-row{grid-template-columns:84px minmax(0,1fr) 40px;gap:10px;font-size:12.5px}
+  .health{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .health div{padding:13px 10px}
+  .health b{font-size:18px}
+  .health small{font-size:11.5px;line-height:1.4;display:block;margin-top:3px}
+  .switch-row{align-items:flex-start;gap:12px}
+  .switch{width:54px;min-height:32px;margin-top:2px}
+  #exportBtn{width:100%}
+
+  .notif{padding:16px}
+  footer{padding:6px 4px 0}
+
+  /* Modal becomes a bottom sheet */
+  .overlay{padding:0;place-items:end stretch}
+  .modal{max-width:none;border-radius:22px 22px 0 0;padding:24px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:92dvh;overflow-y:auto}
+  .field input,.field select{min-height:52px;font-size:16px}
+  .modal-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+  .modal-actions button{width:100%;min-height:50px}
+  .toast{width:calc(100vw - 28px);max-width:420px;border-radius:16px;line-height:1.45}
+}
+
+@media(max-width:400px){
+  main{padding-left:12px;padding-right:12px}
+  aside{padding-left:12px;padding-right:12px}
+  .topbar h2{font-size:25px}
+  .kpi .num{font-size:24px}
+  .bar-row{grid-template-columns:74px minmax(0,1fr) 38px}
+  .health b{font-size:16px}
+  .theme-btn{padding:0 13px}
+  .top-actions .primary{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-bar" role="note">
+  <span class="tag">Example Preview</span>
+  <p>Custom System prototype — <b>sample data only</b>, built to show how your system could look and work.</p>
+</div>
+
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">N</div>
+      <div><h1>NovaOps</h1><small>Custom Business System</small></div>
+    </div>
+    <nav aria-label="Dashboard sections">
+      <div class="nav-label">Menu</div>
+      <button class="nav-btn active" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button class="nav-btn" data-view="operations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Operations<span class="count">14</span></button>
+      <button class="nav-btn" data-view="modules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Modules</button>
+      <div class="nav-label">Manage</div>
+      <button class="nav-btn" data-view="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/></svg>People</button>
+      <button class="nav-btn" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports</button>
+      <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <b><span class="dot"></span>System online</b>
+      <p>All services running normally. Last backup completed today, 06:00.</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h2 id="pageTitle">Good morning, Admin</h2>
+        <p class="sub" id="pageSub">Here is what is happening across your business today.</p>
+      </div>
+      <div class="top-actions">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search records…" aria-label="Search records">
+        </label>
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="ping"></span></button>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch to dark theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="primary" id="newRecordBtn">+ New record</button>
+      </div>
+    </div>
+
+    <section class="card notif" id="notifPanel" aria-label="Notifications">
+      <h3>Notifications</h3>
+      <p>14 records are waiting for approval.</p>
+      <p>Weekly report is ready to view in Reports.</p>
+      <p>Backup completed successfully at 06:00.</p>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="kpis">
+        <article class="card kpi"><div class="label">Active users<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></div><div class="num mono">1,248</div><div class="delta">▲ 8.2% <span>vs last week</span></div></article>
+        <article class="card kpi"><div class="label">Tasks completed<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div><div class="num mono">86%</div><div class="delta">▲ 4.1% <span>vs last week</span></div></article>
+        <article class="card kpi"><div class="label">Pending approvals<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div class="num mono" id="kpiPending">14</div><div class="delta down">▲ 3 <span>since yesterday</span></div></article>
+        <article class="card kpi"><div class="label">System uptime<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></div><div class="num mono">99.9%</div><div class="delta">Stable <span>last 30 days</span></div></article>
+      </div>
+
+      <div class="grid2">
+        <article class="card panel">
+          <div class="panel-head">
+            <div><h3>Activity overview</h3><p>Records processed across all modules</p></div>
+            <div class="spacer seg" role="group" aria-label="Chart range">
+              <button class="active" data-range="week">Week</button>
+              <button data-range="month">Month</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWrap"></div>
+          <div class="legend"><span><i style="background:var(--lime)"></i>Completed</span><span><i style="background:#0a0f0a"></i>New records</span><span id="chartNote">Total this week: 1,486 records</span></div>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Today's tasks</h3><p id="taskSummary">2 of 5 done</p></div></div>
+          <div id="taskList"></div>
+        </article>
+      </div>
+
+      <article class="card panel" style="margin-bottom:14px">
+        <div class="panel-head"><div><h3>Workflow pipeline</h3><p>Where every record stands right now</p></div><div class="spacer"><button class="ghost" data-goto="operations">Open operations</button></div></div>
+        <div class="pipe">
+          <div class="stage"><b>New</b><div class="n mono">128</div><div class="bar"><i style="width:82%"></i></div><small>Waiting to be assigned</small></div>
+          <div class="stage"><b>In progress</b><div class="n mono">342</div><div class="bar"><i style="width:64%"></i></div><small>Being worked on</small></div>
+          <div class="stage"><b>In review</b><div class="n mono">57</div><div class="bar"><i style="width:38%"></i></div><small>Checking before approval</small></div>
+          <div class="stage"><b>Completed</b><div class="n mono">961</div><div class="bar"><i style="width:94%"></i></div><small>Finished this month</small></div>
+        </div>
+      </article>
+
+      <div class="grid2">
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Recent activity</h3><p>Latest changes by your team</p></div></div>
+          <div id="feed"></div>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Team workload</h3><p>Open records per person</p></div><div class="spacer"><button class="ghost" data-goto="people">View team</button></div></div>
+          <div id="teamMini"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OPERATIONS -->
+    <section class="view" id="view-operations">
+      <article class="card panel">
+        <div class="panel-head">
+          <div><h3>All records</h3><p id="recordCount"></p></div>
+          <div class="spacer table-tools">
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="In progress">In progress</option>
+              <option value="Pending">Pending</option>
+              <option value="In review">In review</option>
+            </select>
+            <button class="primary" id="newRecordBtn2">+ New record</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Record</th><th>Module</th><th>Owner</th><th>Updated</th><th>Status</th><th></th></tr></thead>
+          <tbody id="recordBody"></tbody>
+        </table>
+        <div class="empty" id="recordEmpty">No records match your search. Try a different word or status.</div>
+      </article>
+    </section>
+
+    <!-- MODULES -->
+    <section class="view" id="view-modules">
+      <div class="modules" id="moduleGrid"></div>
+      <article class="card detail" id="moduleDetail"></article>
+    </section>
+
+    <!-- PEOPLE -->
+    <section class="view" id="view-people">
+      <div class="grid2">
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Team members</h3><p>Roles and current workload</p></div></div>
+          <div id="teamFull"></div>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Access levels</h3><p>Who can see and change what</p></div></div>
+          <div class="bars">
+            <div class="bar-row"><span>Admin</span><div class="bar"><i style="width:100%"></i></div><span class="mono">3</span></div>
+            <div class="bar-row"><span>Manager</span><div class="bar"><i style="width:62%"></i></div><span class="mono">8</span></div>
+            <div class="bar-row"><span>Staff</span><div class="bar"><i style="width:88%"></i></div><span class="mono">24</span></div>
+            <div class="bar-row"><span>View only</span><div class="bar"><i style="width:40%"></i></div><span class="mono">11</span></div>
+          </div>
+          <p style="color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:18px 0 0">Every person signs in with their own account. Permissions are set per module, so staff only see the parts of the system they work with.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="view-reports">
+      <div class="report-grid">
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Records by module</h3><p>Share of activity this month</p></div></div>
+          <div class="bars">
+            <div class="bar-row"><span>Customers</span><div class="bar"><i style="width:92%"></i></div><span class="mono">92%</span></div>
+            <div class="bar-row"><span>Inventory</span><div class="bar"><i style="width:74%"></i></div><span class="mono">74%</span></div>
+            <div class="bar-row"><span>Staff</span><div class="bar"><i style="width:58%"></i></div><span class="mono">58%</span></div>
+            <div class="bar-row"><span>Documents</span><div class="bar"><i style="width:45%"></i></div><span class="mono">45%</span></div>
+            <div class="bar-row"><span>Reports</span><div class="bar"><i style="width:33%"></i></div><span class="mono">33%</span></div>
+          </div>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>System health</h3><p>Live status of the platform</p></div></div>
+          <div class="health">
+            <div><b class="mono">99.9%</b><small>Uptime, 30 days</small></div>
+            <div><b class="mono">0.4s</b><small>Average page load</small></div>
+            <div><b class="mono">Daily</b><small>Automatic backups</small></div>
+          </div>
+          <p style="color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:16px 0 0">Built to stay fast as your team grows — separate database, cached pages, and room to upgrade the server when you need it.</p>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Completion trend</h3><p>Tasks finished on time, by week</p></div></div>
+          <div class="bars">
+            <div class="bar-row"><span>Week 1</span><div class="bar"><i style="width:71%"></i></div><span class="mono">71%</span></div>
+            <div class="bar-row"><span>Week 2</span><div class="bar"><i style="width:78%"></i></div><span class="mono">78%</span></div>
+            <div class="bar-row"><span>Week 3</span><div class="bar"><i style="width:82%"></i></div><span class="mono">82%</span></div>
+            <div class="bar-row"><span>Week 4</span><div class="bar"><i style="width:86%"></i></div><span class="mono">86%</span></div>
+          </div>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Export a report</h3><p>Download a summary of this preview</p></div></div>
+          <p style="color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:0 0 16px">In the real system, reports export to PDF or spreadsheet on a schedule. Try it here with the sample data.</p>
+          <button class="primary" id="exportBtn">Download summary (.txt)</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="grid2">
+        <article class="card panel">
+          <div class="panel-head"><div><h3>System settings</h3><p>Controls an admin can change anytime</p></div></div>
+          <div id="settingList"></div>
+        </article>
+        <article class="card panel">
+          <div class="panel-head"><div><h3>Security</h3><p>How the system protects your data</p></div></div>
+          <div class="feed-item"><p><b>Login protection</b><br>Repeated wrong passwords are slowed down automatically, so accounts cannot be guessed.</p></div>
+          <div class="feed-item"><p><b>Role-based access</b><br>Each person only opens the modules their role allows.</p></div>
+          <div class="feed-item"><p><b>Activity log</b><br>Every change records who did it and when.</p></div>
+          <div class="feed-item"><p><b>Daily backups</b><br>Data is backed up every day and can be restored.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Example preview by AZ TechNova — a custom system is designed around your exact workflow, modules, and team.</footer>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">New record</h3>
+    <p>Add a sample record — it appears in Operations straight away.</p>
+    <form id="recordForm">
+      <div class="field"><label for="fTitle">Record title</label><input id="fTitle" required placeholder="e.g. Stock check — main store" maxlength="60"></div>
+      <div class="field"><label for="fModule">Module</label>
+        <select id="fModule"><option>Customers</option><option>Inventory</option><option>Staff</option><option>Documents</option><option>Approvals</option></select>
+      </div>
+      <div class="field"><label for="fOwner">Owner</label>
+        <select id="fOwner"><option>Nimal Perera</option><option>Sara Fernando</option><option>Kasun Silva</option><option>Amaya Rao</option></select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="primary">Add record</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* ---------- Theme toggle (light default) ---------- */
+var moon = '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/>';
+var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>';
+$('#themeBtn').addEventListener('click', function(){
+  var html = document.documentElement;
+  var dark = html.getAttribute('data-theme') !== 'dark';
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('#themeIcon').innerHTML = dark ? sun : moon;
+  $('#themeLabel').textContent = dark ? 'Light' : 'Dark';
+  this.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  drawChart(currentRange);
+});
+
+/* ---------- View switching ---------- */
+var titles = {
+  overview:['Good morning, Admin','Here is what is happening across your business today.'],
+  operations:['Operations','Every record in one place — search, filter, and update.'],
+  modules:['Modules','Pick a module to see what it does. Your system includes only what you need.'],
+  people:['People','Your team, their roles, and what each person can access.'],
+  reports:['Reports','Clear summaries, ready whenever you need them.'],
+  settings:['Settings','Admin controls and security, built in from day one.']
+};
+function showView(name){
+  $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
+  $$('.nav-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.view === name); });
+  $('#pageTitle').textContent = titles[name][0];
+  $('#pageSub').textContent = titles[name][1];
+  if (name === 'overview' && typeof drawChart === 'function') drawChart(currentRange);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$$('.nav-btn').forEach(function(b){ b.addEventListener('click', function(){ showView(b.dataset.view); }); });
+$$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.dataset.goto); }); });
+
+/* ---------- Chart ---------- */
+var chartData = {
+  week:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], done:[142,168,155,190,214,96,64], fresh:[98,121,110,132,148,70,45], note:'Total this week: 1,486 records'},
+  month:{labels:['Wk 1','Wk 2','Wk 3','Wk 4'], done:[812,904,968,1029], fresh:[640,701,733,790], note:'Total this month: 6,577 records'}
+};
+var currentRange = 'week';
+function drawChart(range){
+  currentRange = range;
+  var d = chartData[range];
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  /* Draw at the real container width so labels stay readable on phones
+     instead of a 640-wide chart being shrunk down. */
+  var wrapW = $('#chartWrap').clientWidth || 640;
+  var W = Math.max(280, Math.min(640, wrapW)), H = W < 480 ? 228 : 250, padL = 8, padB = 30, padT = 16;
+  var labelSize = W < 480 ? 13 : 12.5;
+  var max = Math.max.apply(null, d.done.concat(d.fresh)) * 1.15;
+  var slot = (W - padL * 2) / d.labels.length;
+  var bw = Math.min(34, slot * 0.32);
+  var grid = '', bars = '', labels = '';
+  for (var g = 0; g <= 3; g++){
+    var y = padT + (H - padT - padB) * g / 3;
+    grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padL) + '" y2="' + y + '" stroke="' + (dark ? '#263326' : '#e3ead9') + '" stroke-width="1"/>';
+  }
+  d.labels.forEach(function(lab, i){
+    var cx = padL + slot * i + slot / 2;
+    var h1 = (H - padT - padB) * d.done[i] / max;
+    var h2 = (H - padT - padB) * d.fresh[i] / max;
+    var base = H - padB;
+    bars += '<rect x="' + (cx - bw - 3) + '" y="' + (base - h1) + '" width="' + bw + '" height="' + h1 + '" rx="6" fill="' + (dark ? '#a3e635' : '#84cc16') + '"><title>' + lab + ' completed: ' + d.done[i] + '</title></rect>';
+    bars += '<rect x="' + (cx + 3) + '" y="' + (base - h2) + '" width="' + bw + '" height="' + h2 + '" rx="6" fill="' + (dark ? '#e7f2dc' : '#0a0f0a') + '"><title>' + lab + ' new: ' + d.fresh[i] + '</title></rect>';
+    labels += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="' + labelSize + '" font-weight="700" fill="' + (dark ? '#a7b8a3' : '#5c6a5c') + '">' + lab + '</text>';
+  });
+  $('#chartWrap').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart of completed and new records">' + grid + bars + labels + '</svg>';
+  $('#chartNote').textContent = d.note;
+}
+$$('.seg button').forEach(function(b){
+  b.addEventListener('click', function(){
+    $$('.seg button').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    drawChart(b.dataset.range);
+  });
+});
+drawChart('week');
+var chartResizeTimer;
+window.addEventListener('resize', function(){
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(function(){ drawChart(currentRange); }, 150);
+});
+
+/* ---------- Tasks ---------- */
+var tasks = [
+  {t:'Approve pending records', m:'Approvals · Due 11:00', done:true},
+  {t:'Review new customer sign-ups', m:'Customers · Due 12:30', done:true},
+  {t:'Check low-stock items', m:'Inventory · Due 14:00', done:false},
+  {t:'Confirm staff roster for next week', m:'Staff · Due 16:00', done:false},
+  {t:'Send weekly summary to managers', m:'Reports · Due 17:30', done:false}
+];
+function renderTasks(){
+  $('#taskList').innerHTML = tasks.map(function(t, i){
+    return '<div class="task' + (t.done ? ' done' : '') + '"><button class="check" data-task="' + i + '" aria-label="Mark task ' + (t.done ? 'not done' : 'done') + ': ' + t.t + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></button><div><div class="t-title">' + t.t + '</div><div class="t-meta">' + t.m + '</div></div></div>';
+  }).join('');
+  var done = tasks.filter(function(t){ return t.done; }).length;
+  $('#taskSummary').textContent = done + ' of ' + tasks.length + ' done';
+  $$('[data-task]').forEach(function(b){
+    b.addEventListener('click', function(){
+      tasks[+b.dataset.task].done = !tasks[+b.dataset.task].done;
+      renderTasks();
+    });
+  });
+}
+renderTasks();
+
+/* ---------- Team + feed ---------- */
+var team = [
+  {n:'Nimal Perera', r:'Operations Manager', load:18},
+  {n:'Sara Fernando', r:'Customer Support Lead', load:14},
+  {n:'Kasun Silva', r:'Inventory Officer', load:11},
+  {n:'Amaya Rao', r:'Finance Assistant', load:9},
+  {n:'Dinuka Bandara', r:'Staff Coordinator', load:7}
+];
+function initials(n){ return n.split(' ').map(function(w){ return w[0]; }).join(''); }
+function memberHTML(m){
+  return '<div class="member"><div class="avatar">' + initials(m.n) + '</div><div><b>' + m.n + '</b><small>' + m.r + '</small></div><div class="load"><b class="mono">' + m.load + '</b>open</div></div>';
+}
+$('#teamMini').innerHTML = team.slice(0,4).map(memberHTML).join('');
+$('#teamFull').innerHTML = team.map(memberHTML).join('');
+
+var feed = [
+  ['<b>Sara Fernando</b> approved 6 customer records.', '09:42'],
+  ['<b>Kasun Silva</b> updated stock levels for 23 items.', '09:15'],
+  ['<b>Nimal Perera</b> assigned 12 new records to the team.', '08:50'],
+  ['<b>Amaya Rao</b> uploaded the monthly documents pack.', '08:20'],
+  ['<b>System</b> completed the daily backup.', '06:00']
+];
+$('#feed').innerHTML = feed.map(function(f){
+  return '<div class="feed-item"><div class="avatar">✓</div><p>' + f[0] + '</p><time>' + f[1] + '</time></div>';
+}).join('');
+
+/* ---------- Records ---------- */
+var records = [
+  {t:'New customer onboarding — City Mart', mod:'Customers', owner:'Sara Fernando', when:'Today, 09:42', status:'In progress'},
+  {t:'Stock count — main warehouse', mod:'Inventory', owner:'Kasun Silva', when:'Today, 09:10', status:'In review'},
+  {t:'Staff roster approval — next week', mod:'Staff', owner:'Dinuka Bandara', when:'Today, 08:35', status:'Pending'},
+  {t:'Supplier documents update', mod:'Documents', owner:'Amaya Rao', when:'Yesterday', status:'Completed'},
+  {t:'Customer follow-up list — 48 contacts', mod:'Customers', owner:'Sara Fernando', when:'Yesterday', status:'Completed'},
+  {t:'Low-stock reorder request', mod:'Inventory', owner:'Kasun Silva', when:'Yesterday', status:'Pending'},
+  {t:'New staff account setup', mod:'Staff', owner:'Nimal Perera', when:'Mon', status:'Completed'},
+  {t:'Monthly summary sign-off', mod:'Approvals', owner:'Nimal Perera', when:'Mon', status:'In review'}
+];
+var pillClass = {'Completed':'done','In progress':'progress','Pending':'pending','In review':'review'};
+function renderRecords(){
+  var q = $('#globalSearch').value.trim().toLowerCase();
+  var f = $('#statusFilter').value;
+  var rows = records.filter(function(r){
+    return (f === 'all' || r.status === f) &&
+      (!q || (r.t + ' ' + r.mod + ' ' + r.owner).toLowerCase().indexOf(q) !== -1);
+  });
+  $('#recordBody').innerHTML = rows.map(function(r){
+    var idx = records.indexOf(r);
+    var action = r.status === 'Completed'
+      ? '<span class="pill done">Done</span>'
+      : '<button class="row-btn" data-advance="' + idx + '">' + (r.status === 'Pending' ? 'Start' : r.status === 'In progress' ? 'Send to review' : 'Approve') + '</button>';
+    return '<tr><td data-label="Record"><div class="who"><div class="avatar">' + initials(r.owner) + '</div><div>' + r.t + '<small>REC-' + (1040 + idx) + '</small></div></div></td>' +
+      '<td data-label="Module">' + r.mod + '</td><td data-label="Owner">' + r.owner + '</td>' +
+      '<td data-label="Updated">' + r.when + '</td>' +
+      '<td data-label="Status"><span class="pill ' + pillClass[r.status] + '">' + r.status + '</span></td>' +
+      '<td data-label="Action">' + action + '</td></tr>';
+  }).join('');
+  $('#recordEmpty').style.display = rows.length ? 'none' : 'block';
+  $('#recordCount').textContent = 'Showing ' + rows.length + ' of ' + records.length + ' records';
+  $$('[data-advance]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var r = records[+b.dataset.advance];
+      r.status = r.status === 'Pending' ? 'In progress' : r.status === 'In progress' ? 'In review' : 'Completed';
+      r.when = 'Just now';
+      renderRecords();
+      toast('<b>Updated:</b> ' + r.t + ' → ' + r.status);
+    });
+  });
+}
+$('#statusFilter').addEventListener('change', renderRecords);
+$('#globalSearch').addEventListener('input', function(){
+  renderRecords();
+  if (this.value.trim()) showView('operations');
+});
+renderRecords();
+
+/* ---------- Modules ---------- */
+var modules = [
+  {name:'Customers', icon:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/>', desc:'Every customer, their history, and follow-ups in one searchable place.', stat:'1,248 active', points:['Customer profiles and history','Follow-up reminders','Search by name, phone, or area','Notes shared with your team']},
+  {name:'Inventory', icon:'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>', desc:'Stock levels that update as items move, with low-stock alerts.', stat:'3,860 items', points:['Live stock levels','Low-stock alerts','Supplier records','Stock movement history']},
+  {name:'Staff', icon:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', desc:'Rosters, attendance, and staff records without spreadsheets.', stat:'46 staff', points:['Weekly rosters','Attendance tracking','Leave requests','Staff documents']},
+  {name:'Approvals', icon:'<path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>', desc:'Requests move to the right person, with a clear approve step.', stat:'14 waiting', points:['One-tap approve or return','Automatic routing by type','Full decision history','Reminders for waiting items']},
+  {name:'Documents', icon:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>', desc:'Files stored safely against the right record, easy to find.', stat:'5,210 files', points:['Attach files to any record','Version history','Access by role','Fast search']},
+  {name:'Reports', icon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>', desc:'Summaries your managers can read in a minute, any time.', stat:'Updated live', points:['Daily and weekly summaries','Export to PDF or spreadsheet','Filter by team or module','Scheduled email reports']}
+];
+var selectedModule = 0;
+function renderModules(){
+  $('#moduleGrid').innerHTML = modules.map(function(m, i){
+    return '<button class="card module' + (i === selectedModule ? ' selected' : '') + '" data-module="' + i + '"><div class="m-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + m.icon + '</svg></div><h3>' + m.name + '</h3><p>' + m.desc + '</p><div class="m-foot"><span>' + m.stat + '</span><span>View details →</span></div></button>';
+  }).join('');
+  var m = modules[selectedModule];
+  $('#moduleDetail').innerHTML = '<h3>' + m.name + ' module</h3><p>' + m.desc + ' In your real system this module is shaped around exactly how your team already works — fields, steps, and reports included.</p><ul>' + m.points.map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>';
+  $$('[data-module]').forEach(function(b){
+    b.addEventListener('click', function(){ selectedModule = +b.dataset.module; renderModules(); });
+  });
+}
+renderModules();
+
+/* ---------- Settings switches ---------- */
+var settings = [
+  {t:'Email notifications', d:'Send a summary when records need attention.', on:true},
+  {t:'Approval reminders', d:'Remind managers about records waiting over a day.', on:true},
+  {t:'Two-step sign-in', d:'Extra code at sign-in for admin accounts.', on:false},
+  {t:'Automatic weekly report', d:'Email the weekly summary every Monday morning.', on:true}
+];
+function renderSettings(){
+  $('#settingList').innerHTML = settings.map(function(s, i){
+    return '<div class="switch-row"><div><b>' + s.t + '</b><small>' + s.d + '</small></div><button class="switch" role="switch" aria-checked="' + s.on + '" data-setting="' + i + '" aria-label="' + s.t + '"></button></div>';
+  }).join('');
+  $$('[data-setting]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = settings[+b.dataset.setting];
+      s.on = !s.on;
+      renderSettings();
+      toast('<b>' + s.t + '</b> turned ' + (s.on ? 'on' : 'off'));
+    });
+  });
+}
+renderSettings();
+
+/* ---------- Modal, toast, misc ---------- */
+var toastTimer;
+function toast(html){
+  var t = $('#toast');
+  t.innerHTML = html;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+}
+function openModal(){ $('#overlay').classList.add('open'); $('#fTitle').focus(); }
+function closeModal(){ $('#overlay').classList.remove('open'); }
+$('#newRecordBtn').addEventListener('click', openModal);
+$('#newRecordBtn2').addEventListener('click', openModal);
+$('#cancelBtn').addEventListener('click', closeModal);
+$('#overlay').addEventListener('click', function(e){ if (e.target === this) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+$('#recordForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  records.unshift({t:$('#fTitle').value.trim(), mod:$('#fModule').value, owner:$('#fOwner').value, when:'Just now', status:'Pending'});
+  $('#fTitle').value = '';
+  closeModal();
+  renderRecords();
+  showView('operations');
+  toast('<b>Record added</b> — it is now at the top of Operations.');
+});
+$('#bellBtn').addEventListener('click', function(){ $('#notifPanel').classList.toggle('open'); });
+$('#exportBtn').addEventListener('click', function(){
+  var lines = ['NovaOps — Custom System (Example Preview)', 'Sample summary generated from the prototype', '',
+    'Active users: 1,248', 'Tasks completed: 86%', 'Pending approvals: 14', 'System uptime: 99.9%', '',
+    'Records (' + records.length + '):'];
+  records.forEach(function(r){ lines.push('- ' + r.t + ' | ' + r.mod + ' | ' + r.owner + ' | ' + r.status); });
+  var blob = new Blob([lines.join('\n')], {type:'text/plain'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'custom-system-summary.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('<b>Summary downloaded</b> — check your downloads.');
+});
+</script>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a></body>
+</html>

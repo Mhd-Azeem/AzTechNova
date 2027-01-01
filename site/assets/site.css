@@ -390,8 +390,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
 
 /* Example previews */
 .hero-examples{margin:20px 0 0;position:relative;z-index:3}
-.examples-btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(242,201,76,.75);color:#FFF3C4;font-weight:800;font-size:1.02rem;text-decoration:none;transition:.25s}
-.examples-btn:hover{background:#F2C94C;color:#141414;transform:translateY(-2px)}
+.examples-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:16px 32px;border-radius:999px;background:#0A0A0A;border:2.5px solid #B7F34C;color:#FFFFFF;font-weight:900;font-size:1.12rem;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.38);transition:.25s}
+.examples-btn:hover,.examples-btn:focus-visible{background:#B7F34C;color:#0A0A0A;border-color:#0A0A0A;transform:translateY(-2px);outline:none}
 .ex-wrap{max-width:920px;margin:auto}
 .ex-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
 .ex-tab{min-height:46px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#141414}

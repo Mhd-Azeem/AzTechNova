@@ -1,13 +1,810 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portfolio Preview example preview by AZ TechNova"><link rel="canonical" href="https://aztechnova.pages.dev/examples/portfolio/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/prototype.css?v=1"><title>Portfolio Preview — Example Preview · AZ TechNova</title></head>
-<body data-theme="light"><header class="top"><a class="back" href="/examples/">← Back to examples</a><span class="badge">Example preview</span>
-<button class="toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">🌙</button></header>
-<main class="wrap"><div class="hero"><div><span class="kicker">Portfolio · Example preview</span><h1>Hi, I build<br>things people love.</h1><p class="lede">Selected work, services, skills and reviews — your whole story in one link customers can trust.</p><a class="btn" href="#main">View my work →</a><a class="btn ghost" href="/examples/">All examples</a></div><div class="visual">🧑‍🎨<small>Your photo, your work, your results — front and centre.</small></div></div><section><h2>Selected projects</h2><div class="filters"><button class="filter active" data-filter="all" type="button">All</button><button class="filter" data-filter="websites" type="button">Websites</button><button class="filter" data-filter="branding" type="button">Branding</button><button class="filter" data-filter="social" type="button">Social</button></div><div class="grid" id="main"><article class="card" data-cat="websites"><div class="thumb">🌐</div><h3>Brand Website</h3><p>Design + build for a growing business.</p><div class="tags"><span class="tag">Design</span><span class="tag">Build</span></div><button class="btn" type="button" data-add="Brand Website">View case</button></article><article class="card" data-cat="branding"><div class="thumb">🎨</div><h3>Logo & Brand Kit</h3><p>Logo, colours and social templates.</p><div class="tags"><span class="tag">Logo</span><span class="tag">Brand</span></div><button class="btn" type="button" data-add="Logo & Brand Kit">View case</button></article><article class="card" data-cat="social"><div class="thumb">📣</div><h3>Social Campaign</h3><p>Content that brings enquiries.</p><div class="tags"><span class="tag">Content</span><span class="tag">Growth</span></div><button class="btn" type="button" data-add="Social Campaign">View case</button></article><article class="card" data-cat="websites"><div class="thumb">🛍️</div><h3>Online Store</h3><p>Products, cart and WhatsApp orders.</p><div class="tags"><span class="tag">Store</span><span class="tag">Orders</span></div><button class="btn" type="button" data-add="Online Store">View case</button></article><article class="card" data-cat="branding"><div class="thumb">📦</div><h3>Packaging Design</h3><p>Labels and boxes that stand out.</p><div class="tags"><span class="tag">Print</span><span class="tag">Packaging</span></div><button class="btn" type="button" data-add="Packaging Design">View case</button></article><article class="card" data-cat="social"><div class="thumb">🎬</div><h3>Reels & Video</h3><p>Short videos people share.</p><div class="tags"><span class="tag">Video</span><span class="tag">Reels</span></div><button class="btn" type="button" data-add="Reels & Video">View case</button></article></div></section><section><div class="stats"><div class="stat"><b>40+</b><span>Projects done</span></div><div class="stat"><b>5★</b><span>Client rating</span></div><div class="stat"><b>3 yrs</b><span>Experience</span></div><div class="stat"><b>24h</b><span>Reply time</span></div></div></section><section><h2>Services</h2><div class="grid"><article class="card"><h3>Websites</h3><p>Fast, mobile-first sites that bring enquiries.</p></article><article class="card"><h3>Branding</h3><p>Logos and identity people remember.</p></article><article class="card"><h3>Social media</h3><p>Posts and reels with a plan.</p></article></div></section><section><h2>What people say</h2><div class="grid"><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Messaged in one tap. So easy.”</p><b>Customer review</b><p class="mut">Example</p></article><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Fast, clear and mobile friendly.”</p><b>Client review</b><p class="mut">Example</p></article><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Saw the preview first, then launched.”</p><b>Business owner</b><p class="mut">Example</p></article></div></section><section><h2>Questions</h2><details><summary>How do we start?</summary><p class="mut">One message. You see a preview before you pay.</p></details><details><summary>Can I update it myself?</summary><p class="mut">Yes — simple sections, or we update for you.</p></details></section><section><h2>Start a project</h2><form class="card" id="orderForm" data-demo="Enquiry ready ✓ In the real site this opens WhatsApp."><label>Your name<input required placeholder="Name"></label><label>WhatsApp number<input required placeholder="07X XXX XXXX"></label><label>Message<textarea rows="3" placeholder="Tell us what you need"></textarea></label><button class="btn" type="submit">Send enquiry</button></form></section>
-<div class="cta"><span class="kicker">Preview first</span><h2>Want one like this?</h2><p>Yours is built around your business — see your preview before you pay.</p>
-<a class="btn" href="https://wa.me/94718978193?text=Hi%20AZ%20TechNova%2C%20I%20saw%20the%20portfolio%20example%20preview" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
-<a class="btn ghost" href="/examples/">← All examples</a></div></main>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light" id="themeMeta">
+<link rel="icon" href="data:,">
+<title>Portfolio Preview — Kavindu Fernando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --radius:22px;
+  /* light theme (default) */
+  --bg:#f6f8f2; --panel:#ffffff; --panel2:#eef2e6; --line:#dde4d2;
+  --lime:#4e7d00; --lime-bg:#b8f135; --lime-hover:#a5e02a; --on-accent:#16210a;
+  --ink:#161c11; --silver:#414c3a; --muted:#68745d;
+  --header-bg:rgba(255,255,255,.88); --ghost-border:#c3cfb4; --hover-border:#a9c47e;
+  --accent-soft:#ecf8cf; --accent-soft-border:#c9e48f;
+  --glow:rgba(184,241,53,.5); --glow2:rgba(184,241,53,.28);
+  --browser-bg:#ffffff; --browser-bar:#eef2e6; --url-bg:#ffffff;
+  --site-grad:linear-gradient(160deg,#f0f9d8,#ffffff 60%);
+  --site-card-bg:rgba(255,255,255,.75);
+  --float-bg:#ffffff; --float-border:#d5dfc6;
+  --section-alt:#eef2e6; --marquee-text:#5d6b52;
+  --portrait-grad:linear-gradient(155deg,#dff0ba,#f8fbf2 65%); --portrait-border:#cfdfae;
+  --portrait-mark:rgba(90,140,0,.15); --meter-bg:#e0e8d2; --dot-track:#c9d4ba;
+  --contact-grad:linear-gradient(160deg,#eef9d2,#ffffff 62%); --contact-border:#c9e48f;
+  --input-bg:#ffffff; --input-border:#c3cfb4;
+  --sheet-bg:#ffffff;
+  --shadow:0 20px 44px rgba(45,70,15,.16); --shadow-lg:0 34px 80px rgba(45,70,15,.2);
+}
+[data-theme="dark"]{
+  --bg:#070807; --panel:#101210; --panel2:#161916; --line:#262b26;
+  --lime:#b8f135; --lime-bg:#b8f135; --lime-hover:#c9ff55; --on-accent:#0c1200;
+  --ink:#f7f8f4; --silver:#b9beb6; --muted:#8b9187;
+  --header-bg:rgba(7,8,7,.88); --ghost-border:#3a4038; --hover-border:#3d4a33;
+  --accent-soft:#1e2a0c; --accent-soft-border:#3a4a1e;
+  --glow:rgba(184,241,53,.16); --glow2:rgba(184,241,53,.07);
+  --browser-bg:#0d0f0d; --browser-bar:#141714; --url-bg:#0a0c0a;
+  --site-grad:linear-gradient(160deg,#181c15,#0c0e0b 60%);
+  --site-card-bg:rgba(255,255,255,.045);
+  --float-bg:#141714; --float-border:#30382d;
+  --section-alt:#0a0c0a; --marquee-text:#5f665c;
+  --portrait-grad:linear-gradient(155deg,#232a1c,#0e110c 65%); --portrait-border:#30382d;
+  --portrait-mark:rgba(184,241,53,.13); --meter-bg:#1c201b; --dot-track:#333a31;
+  --contact-grad:linear-gradient(160deg,#1a2113,#0e110c 60%); --contact-border:#33402a;
+  --input-bg:#0a0c0a; --input-border:#333a31;
+  --sheet-bg:#111411;
+  --shadow:0 20px 44px rgba(0,0,0,.5); --shadow-lg:0 34px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+section[id],div[id]{scroll-margin-top:84px}
+body{margin:0;background:var(--bg);transition:background-color .3s ease,color .3s ease;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.mono{font-family:"JetBrains Mono",monospace}
 
-<div class="toast" id="toast" role="status"></div><script src="/assets/prototype.js?v=1"></script></body></html>
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--lime-bg);color:var(--on-accent);display:grid;place-items:center;font-weight:800}
+.logo small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.example-pill{margin-left:4px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid var(--accent-soft-border);background:var(--accent-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:10px 14px;border-radius:999px;color:var(--silver);font-weight:600;font-size:14.5px}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;border:1px solid transparent;transition:transform .18s ease,background .18s ease}
+.btn-lime{background:var(--lime-bg);color:var(--on-accent)}
+.btn-lime:hover{background:var(--lime-hover);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ghost-border)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.theme-btn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;padding:0}
+.theme-btn:hover{border-color:var(--lime);color:var(--lime)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .icon-sun{display:none}
+[data-theme="dark"] .theme-btn .icon-sun{display:block}
+[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.menu-btn{display:none;margin-left:auto;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:44px;padding:0;font-size:19px}
+
+/* hero */
+.hero{position:relative;padding:64px 0 70px;background:
+  radial-gradient(560px 380px at 88% -6%,var(--glow),transparent 65%),
+  radial-gradient(480px 340px at -8% 30%,var(--glow2),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--silver)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime-bg);box-shadow:0 0 0 5px rgba(184,241,53,.16);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(184,241,53,.05)}}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 18px}
+h1 .hl{color:var(--lime)}
+.lede{color:var(--silver);font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:560px;margin:0}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:560px}
+.stat{border-top:1px solid var(--line);padding-top:14px}
+.stat b{font-size:27px;letter-spacing:-.02em}
+.stat b span{color:var(--lime)}
+.stat p{margin:3px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.4}
+
+/* browser mockup */
+.mock-wrap{position:relative}
+.browser{background:var(--browser-bg);border:1px solid var(--float-border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:var(--browser-bar);border-bottom:1px solid var(--line)}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:var(--dot-track);display:block}
+.browser-bar i:first-child{background:#ff5f57}.browser-bar i:nth-child(2){background:#febc2e}.browser-bar i:nth-child(3){background:#28c840}
+.url{margin-left:10px;flex:1;background:var(--url-bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{padding:26px;background:var(--site-grad)}
+.site-nav{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
+.site-nav span{color:var(--lime)}
+.site-nav em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px}
+.site h3{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.03em;margin:26px 0 10px;max-width:340px}
+.site h3 span{color:var(--lime)}
+.site p{color:var(--silver);font-size:14px;line-height:1.6;max-width:330px;margin:0}
+.site-btn{display:inline-block;margin-top:18px;background:var(--lime-bg);color:var(--on-accent);font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:999px}
+.site-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.site-cards div{background:var(--site-card-bg);border:1px solid var(--line);border-radius:14px;padding:13px}
+.site-cards b{font-size:17px}.site-cards p{font-size:11.5px;color:var(--muted);margin-top:2px}
+.float-card{position:absolute;background:var(--float-bg);border:1px solid var(--float-border);border-radius:16px;padding:13px 16px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center}
+.float-card .ic{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--lime);display:grid;place-items:center;font-size:17px;flex:none}
+.float-card b{font-size:14px;display:block}
+.float-card small{color:var(--muted);font-size:12px;font-weight:600}
+.fc1{top:-22px;right:-8px;animation:float 5s ease-in-out infinite}
+.fc2{bottom:-22px;left:-14px;animation:float 6s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--section-alt)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-weight:800;letter-spacing:-.01em;color:var(--marquee-text);white-space:nowrap}
+.marquee-track span b{color:var(--lime);font-weight:800}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:78px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 12px}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.03em;line-height:1.08;margin:0}
+.sec-head p{color:var(--muted);max-width:420px;line-height:1.65;margin:0;font-size:15.5px}
+
+/* work */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filter{background:var(--panel);border:1px solid var(--line);color:var(--silver);border-radius:999px;padding:11px 19px;font-weight:700;font-size:14px}
+.filter.active{background:var(--lime-bg);color:var(--on-accent);border-color:var(--lime)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;color:var(--ink);padding:0;width:100%;transition:transform .2s ease,border-color .2s ease}
+.project:hover{transform:translateY(-4px);border-color:var(--hover-border)}
+.project.hide{display:none}
+.thumb{height:196px;padding:18px;position:relative;overflow:hidden;color:#fff}
+.thumb .mini{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);border-radius:14px;height:100%;padding:16px;backdrop-filter:blur(2px)}
+.thumb .mini .bar{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.thumb .mini h4{font-size:23px;line-height:1.12;letter-spacing:-.02em;margin:20px 0 8px;max-width:210px}
+.thumb .mini p{font-size:12px;opacity:.85;margin:0;max-width:220px;line-height:1.5}
+.thumb .pill{display:inline-block;margin-top:14px;background:#fff;color:#111;font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px}
+.t1{background:linear-gradient(140deg,#f59e0b,#b45309)}
+.t2{background:linear-gradient(140deg,#ec4899,#7e22ce)}
+.t3{background:linear-gradient(140deg,#2563eb,#0e7490)}
+.t4{background:linear-gradient(140deg,#0f766e,#134e4a)}
+.t5{background:linear-gradient(140deg,#e11d48,#881337)}
+.t6{background:linear-gradient(140deg,#334155,#0f172a)}
+.proj-body{padding:19px 20px 21px}
+.proj-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.proj-body h3{margin:0;font-size:18.5px;letter-spacing:-.015em}
+.year{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:12px}
+.proj-body .cat{color:var(--lime);font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:8px 0 0}
+.proj-body .res{color:var(--silver);font-size:14px;line-height:1.55;margin:9px 0 0}
+.view-link{display:inline-flex;gap:7px;margin-top:15px;font-weight:800;font-size:14px;color:var(--ink)}
+.view-link span{color:var(--lime)}
+
+/* services */
+#services{background:var(--section-alt);border-block:1px solid var(--line)}
+.svc-list{border-top:1px solid var(--line)}
+.svc{border-bottom:1px solid var(--line)}
+.svc-btn{width:100%;background:none;border:0;color:var(--ink);display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;text-align:left;padding:26px 6px}
+.svc-num{font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:14px}
+.svc-btn h3{margin:0;font-size:clamp(20px,3vw,28px);letter-spacing:-.02em}
+.svc-btn p{margin:5px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:620px}
+.svc-plus{width:42px;height:42px;border-radius:50%;border:1px solid var(--ghost-border);display:grid;place-items:center;font-size:20px;transition:transform .25s ease,background .25s ease}
+.svc.open .svc-plus{transform:rotate(45deg);background:var(--lime-bg);color:var(--on-accent);border-color:var(--lime)}
+.svc-panel{display:none;padding:0 6px 28px 80px}
+.svc.open .svc-panel{display:block}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--silver)}
+
+/* process + about */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step .n{font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:13px}
+.step h3{margin:34px 0 8px;font-size:19px}
+.step p{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.portrait{border-radius:26px;background:var(--portrait-grad);border:1px solid var(--portrait-border);aspect-ratio:4/4.6;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;position:relative;overflow:hidden}
+.portrait::before{content:"KF";position:absolute;top:6px;right:14px;font-size:170px;font-weight:800;letter-spacing:-.06em;color:var(--portrait-mark)}
+.portrait b{font-size:26px;letter-spacing:-.02em;position:relative}
+.portrait p{color:var(--silver);margin:6px 0 0;position:relative;line-height:1.55}
+.about-copy p{color:var(--silver);line-height:1.75;font-size:16.5px}
+.skill{margin-top:20px}
+.skill-head{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.skill-head span{color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:13px}
+.meter{height:8px;background:var(--meter-bg);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--lime-bg);border-radius:99px;width:0;transition:width 1.1s ease}
+
+/* testimonials */
+#reviews{background:var(--section-alt);border-block:1px solid var(--line)}
+.quote-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,44px)}
+.stars{color:var(--lime);letter-spacing:4px;font-size:17px}
+blockquote{margin:18px 0 0;font-size:clamp(20px,3vw,28px);line-height:1.45;letter-spacing:-.015em;font-weight:600}
+.quote-who{display:flex;align-items:center;gap:13px;margin-top:26px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--lime);display:grid;place-items:center;font-weight:800;flex:none}
+.quote-who b{display:block}.quote-who small{color:var(--muted);font-weight:600}
+.quote-nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.qbtn{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:17px}
+.qbtn:hover{border-color:var(--lime);color:var(--lime)}
+.qdots{display:flex;gap:7px;margin-left:8px}
+.qdots i{width:8px;height:8px;border-radius:99px;background:var(--dot-track);display:block;transition:all .25s}
+.qdots i.on{width:26px;background:var(--lime-bg)}
+
+/* faq + contact */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.faq-item{border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.faq-btn{width:100%;background:none;border:0;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;padding:19px 20px;font-weight:800;font-size:15.5px}
+.faq-btn span{color:var(--lime);font-size:19px;flex:none}
+.faq-panel{display:none;padding:0 20px 20px;color:var(--silver);line-height:1.65;font-size:14.5px}
+.faq-item.open .faq-panel{display:block}
+.contact-card{background:var(--contact-grad);border:1px solid var(--contact-border);border-radius:26px;padding:clamp(24px,3.5vw,36px)}
+.contact-card h3{font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
+.contact-card>p{color:var(--silver);line-height:1.65;margin:0 0 22px;font-size:15px}
+label{display:block;font-weight:700;font-size:13.5px;margin:16px 0 8px}
+input,select,textarea{width:100%;background:var(--input-bg);border:1px solid var(--input-border);border-radius:13px;color:var(--ink);padding:14px 15px;font:inherit;font-size:15px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+.form-btn{width:100%;margin-top:22px}
+.form-note{color:var(--muted);font-size:13px;line-height:1.55;margin:13px 0 0;text-align:center}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot b{color:var(--ink)}
+.foot a{padding:8px 4px;font-weight:700}
+.foot a:hover{color:var(--lime)}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--sheet-bg);border:1px solid var(--float-border);border-radius:26px 26px 0 0;width:min(680px,100%);max-height:88vh;overflow:auto;padding:28px}
+.sheet .thumb{border-radius:18px;height:220px;margin-bottom:22px}
+.sheet h3{font-size:28px;letter-spacing:-.02em;margin:0}
+.sheet .cat{color:var(--lime);font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin:9px 0 0}
+.sheet p.desc{color:var(--silver);line-height:1.7;margin:14px 0 0}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.sheet-grid div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sheet-grid small{color:var(--muted);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.sheet-grid b{display:block;margin-top:6px;line-height:1.45}
+.close-btn{float:right;width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:17px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--lime-bg);color:var(--on-accent);font-weight:800;padding:14px 20px;border-radius:999px;z-index:100;transition:transform .3s ease;box-shadow:var(--shadow);max-width:92%;text-align:center;font-size:14.5px}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .hero-grid,.about-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:48px}
+  .about-grid{gap:32px}
+  .faq-grid{gap:40px}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mock-wrap{max-width:560px;width:100%;margin:14px auto 10px}
+  .nav{gap:12px}
+  .logo{min-width:0}
+  .logo>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 4% calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 16px;font-size:16px}
+  .nav-cta{display:none}
+  .theme-btn{margin-left:auto;order:2}
+  .menu-btn{display:block;margin-left:0;order:3;flex:none}
+  .example-pill{display:none}
+  .sec-head{gap:14px}
+  .sec-head p{max-width:100%}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:54px 0}
+  .hero{padding:40px 0 58px}
+  .hero-grid{gap:46px}
+  h1{font-size:clamp(34px,10.5vw,44px)}
+  .lede{font-size:16px}
+  .avail{font-size:12.5px;max-width:100%}
+  .hero-ctas{flex-direction:column;align-items:stretch;margin-top:24px}
+  .hero-ctas .btn{width:100%;min-height:52px}
+  .stats{gap:10px;margin-top:32px}
+  .stat b{font-size:21px}
+  .stat p{font-size:12px}
+  /* browser mockup stays inside the screen */
+  .mock-wrap{margin-top:16px;margin-bottom:16px}
+  .site{padding:20px 18px}
+  .site-nav em{display:none}
+  .site h3{font-size:27px;margin-top:20px}
+  .site-cards{gap:8px}
+  .site-cards div{padding:10px 9px;border-radius:12px}
+  .site-cards b{font-size:14px}
+  .site-cards p{font-size:10.5px;line-height:1.35}
+  .url{font-size:11px}
+  .fc1{right:6px;top:-20px}
+  .fc2{left:6px;bottom:-20px}
+  .float-card{padding:9px 12px;gap:9px;max-width:calc(100% - 12px)}
+  .float-card .ic{width:32px;height:32px;border-radius:9px;font-size:15px}
+  .float-card b{font-size:12.5px;white-space:nowrap}
+  .float-card small{font-size:11px;white-space:nowrap}
+  .marquee{padding:14px 0}
+  .marquee-track{gap:30px;font-size:14.5px}
+  .filters{gap:8px}
+  .filter{padding:12px 16px;min-height:44px}
+  .work-grid{grid-template-columns:minmax(0,1fr)}
+  .thumb{height:184px;padding:14px}
+  .thumb .mini h4{font-size:21px;margin-top:16px}
+  .proj-body{padding:17px 18px 19px}
+  .svc-btn{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:22px 2px}
+  .svc-plus{width:38px;height:38px}
+  .svc-panel{padding:0 2px 24px 44px}
+  .process{grid-template-columns:minmax(0,1fr)}
+  .step{padding:20px}
+  .step h3{margin-top:18px}
+  .portrait{aspect-ratio:4/3.4;padding:22px}
+  .portrait::before{font-size:118px}
+  .portrait b{font-size:23px}
+  .about-copy p{font-size:15.5px}
+  blockquote{font-size:20px}
+  .quote-nav{flex-wrap:wrap}
+  .faq-btn{padding:17px 16px;font-size:15px}
+  .faq-panel{padding:0 16px 18px}
+  .contact-card{padding:22px 18px}
+  /* 16px inputs stop iOS zooming in on focus */
+  input,select,textarea{font-size:16px}
+  .foot{flex-direction:column;align-items:flex-start;gap:10px}
+  .foot a{display:inline-block;padding:10px 2px}
+  .sheet{padding:22px 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:92dvh;border-radius:22px 22px 0 0}
+  .sheet .thumb{height:190px}
+  .sheet h3{font-size:24px}
+  .sheet-grid{grid-template-columns:minmax(0,1fr)}
+  .toast{width:calc(100% - 32px)}
+}
+@media(max-width:400px){
+  .wrap{width:calc(100% - 28px)}
+  .nav{padding:11px 0;gap:9px}
+  .logo{gap:9px;font-size:15px}
+  .logo-mark{width:36px;height:36px;border-radius:10px}
+  .logo small{font-size:9.5px}
+  .theme-btn{width:42px;height:42px}
+  .menu-btn{width:42px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat b{font-size:19px}
+  .site-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .float-card small{display:none}
+  .svc-btn h3{font-size:19px}
+  .chip{font-size:12.5px;padding:8px 12px}
+}
+@media(min-width:700px){.modal{align-items:center;padding:24px}.sheet{border-radius:26px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Kavindu Fernando home">
+      <span class="logo-mark">K</span>
+      <span>Kavindu Fernando<small>Web &amp; Brand Designer</small></span>
+    </a>
+    <span class="example-pill">Example preview</span>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-lime nav-cta" href="#contact" style="padding:11px 19px">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="avail"><span class="dot"></span> Available for new projects</span>
+        <h1>I design websites that turn visitors into <span class="hl">customers.</span></h1>
+        <p class="lede">I'm Kavindu, a web and brand designer helping small businesses look professional online — fast, mobile-friendly websites with a clear message and an easy way to contact you.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#work">View my work ↓</a>
+          <a class="btn btn-ghost" href="#contact">Chat on WhatsApp</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>40<span>+</span></b><p>Projects delivered</p></div>
+          <div class="stat"><b>5<span> yrs</span></b><p>Design experience</p></div>
+          <div class="stat"><b>98<span>%</span></b><p>Happy clients</p></div>
+        </div>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="float-card fc1"><span class="ic">✉</span><span><b>New enquiry</b><small>Just now · Website form</small></span></div>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">yourbusiness.lk</span></div>
+          <div class="site">
+            <div class="site-nav"><span>◆ YOUR BRAND</span><em>Home&nbsp;&nbsp;Services&nbsp;&nbsp;About&nbsp;&nbsp;Contact</em></div>
+            <h3>Your business, <span>looking its best</span> online.</h3>
+            <p>A clear headline, your best work up front, and one tap to message you.</p>
+            <span class="site-btn">Message us →</span>
+            <div class="site-cards">
+              <div><b>Fast</b><p>Loads in seconds</p></div>
+              <div><b>Mobile</b><p>Perfect on phones</p></div>
+              <div><b>Google</b><p>Ready to be found</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc2"><span class="ic">↗</span><span><b>+128% enquiries</b><small>After website launch</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="kicker">Selected work</p><h2>Recent projects,<br>real results.</h2></div>
+        <p>Every project starts with one question: what should a visitor do next? Tap any project to see what was delivered.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter active" data-filter="all">All work</button>
+        <button class="filter" data-filter="website">Websites</button>
+        <button class="filter" data-filter="branding">Branding</button>
+        <button class="filter" data-filter="social">Social media</button>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="kicker">Services</p><h2>Everything your business<br>needs to look the part.</h2></div>
+        <p>Pick one service or combine them. Tap a service to see exactly what's included.</p>
+      </div>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="kicker">How it works</p><h2>From first chat<br>to launch day.</h2></div>
+        <p>A simple, clear process — you always know what's happening and what comes next.</p>
+      </div>
+      <div class="process">
+        <div class="step reveal"><span class="n">01</span><h3>Discover</h3><p>We talk about your business, your customers and what the website must achieve.</p></div>
+        <div class="step reveal"><span class="n">02</span><h3>Design</h3><p>You see a real preview of your homepage first — colours, layout and wording.</p></div>
+        <div class="step reveal"><span class="n">03</span><h3>Build</h3><p>The full site is built mobile-first, fast on any connection, ready for Google.</p></div>
+        <div class="step reveal"><span class="n">04</span><h3>Launch</h3><p>We go live together, connect your WhatsApp, and I show you how everything works.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding-top:0">
+    <div class="wrap about-grid">
+      <div class="portrait reveal">
+        <b>Kavindu Fernando</b>
+        <p>Web &amp; brand designer based in Sri Lanka, working with clients everywhere.</p>
+      </div>
+      <div class="about-copy reveal">
+        <p class="kicker">About me</p>
+        <h2>Design that works<br>as hard as you do.</h2>
+        <p>For the past five years I've helped restaurants, shops, tuition classes and service businesses win customers online. My style is simple: clean layouts, honest wording, and websites that load fast and make contacting you effortless.</p>
+        <p>No confusing jargon, no endless waiting — you get a preview before launch and support after it.</p>
+        <div class="skill"><div class="skill-head">Website design <span>95%</span></div><div class="meter"><i data-w="95"></i></div></div>
+        <div class="skill"><div class="skill-head">Brand identity <span>90%</span></div><div class="meter"><i data-w="90"></i></div></div>
+        <div class="skill"><div class="skill-head">Social media design <span>88%</span></div><div class="meter"><i data-w="88"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="kicker">Client reviews</p><h2>What clients say.</h2></div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="stars" aria-label="5 star rating">★★★★★</div>
+        <blockquote id="quoteText"></blockquote>
+        <div class="quote-who">
+          <span class="avatar" id="quoteAvatar"></span>
+          <span><b id="quoteName"></b><small id="quoteRole"></small></span>
+        </div>
+        <div class="quote-nav">
+          <button class="qbtn" id="qPrev" aria-label="Previous review">←</button>
+          <button class="qbtn" id="qNext" aria-label="Next review">→</button>
+          <span class="qdots" id="qDots"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + CONTACT -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">Questions</p>
+        <h2 style="margin-bottom:28px">Before you ask…</h2>
+        <div id="faqList"></div>
+      </div>
+      <div class="contact-card" id="contact">
+        <h3>Start your project</h3>
+        <p>Tell me a little about what you need. This builds a ready-to-send message for you.</p>
+        <label for="fName">Your name</label>
+        <input id="fName" type="text" placeholder="e.g. Nimal Perera" autocomplete="name">
+        <label for="fType">What do you need?</label>
+        <select id="fType">
+          <option>Portfolio website</option>
+          <option>Business website</option>
+          <option>Campaign / campaign page</option>
+          <option>Logo &amp; branding</option>
+          <option>Social media designs</option>
+          <option>Something else</option>
+        </select>
+        <label for="fMsg">About your project</label>
+        <textarea id="fMsg" placeholder="e.g. I run a salon and need a website with my services and prices…"></textarea>
+        <button class="btn btn-lime form-btn" id="copyBtn">Copy my message</button>
+        <p class="form-note">Paste it into WhatsApp or email — replies usually within one working day.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>Kavindu Fernando</b> · Web &amp; Brand Designer</span>
+    <span>
+      <a href="#work">Work</a> · <a href="#services">Services</a> · <a href="#contact">Contact</a>
+    </span>
+    <span>Example portfolio preview by <b>AZ TechNova</b></span>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="close-btn" id="modalClose" aria-label="Close">✕</button>
+    <div class="thumb" id="mThumb"></div>
+    <h3 id="mTitle"></h3>
+    <p class="cat" id="mCat"></p>
+    <p class="desc" id="mDesc"></p>
+    <div class="sheet-grid">
+      <div><small>Delivered</small><b id="mDelivered"></b></div>
+      <div><small>Result</small><b id="mResult"></b></div>
+    </div>
+    <a class="btn btn-lime" href="#contact" id="mCta" style="margin-top:24px;width:100%">I want something like this →</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* theme toggle — light by default, tap the moon/sun in the header */
+var themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', function(){
+  var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.setAttribute('aria-pressed', dark);
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  document.getElementById('themeMeta').setAttribute('content', dark ? 'dark' : 'light');
+});
+var projects = [
+  {title:"Spice Route Restaurant", cat:"website", catLabel:"Website · Restaurant", year:"2026", cls:"t1",
+   head:"Taste the island, one plate at a time.", sub:"Menu, gallery & WhatsApp ordering",
+   res:"Online orders doubled in the first month after launch.",
+   desc:"A warm, appetite-first website for a family restaurant — full menu with photos, daily specials, and a WhatsApp order button on every page so hungry visitors never have to search for how to order.",
+   delivered:"5-page website, digital menu, WhatsApp ordering, Google Maps & reviews",
+   result:"2× online orders in month one"},
+  {title:"Velvet Thread Fashion", cat:"website", catLabel:"Website · Fashion shop", year:"2026", cls:"t2",
+   head:"New season. New you.", sub:"Collections, sizes & island-wide delivery",
+   res:"Instagram shoppers now buy through the website catalogue.",
+   desc:"A boutique fashion storefront with seasonal collections, size guides and a simple order flow. Designed to feel premium on a phone, where most of their customers shop.",
+   delivered:"Product catalogue, collection pages, size guide, order form",
+   result:"Catalogue orders every week from Instagram traffic"},
+  {title:"BrightMinds Tuition", cat:"website", catLabel:"Website · Education", year:"2025", cls:"t3",
+   head:"Classes that build real confidence.", sub:"Subjects, timetables & enrolment",
+   res:"Enrolment enquiries tripled before the new term.",
+   desc:"A clear, parent-friendly site for a tuition institute — subjects and timetables up front, teacher profiles for trust, and a one-tap enrolment enquiry that goes straight to WhatsApp.",
+   delivered:"Class pages, timetables, teacher profiles, enrolment form",
+   result:"3× enrolment enquiries before term start"},
+  {title:"Harbour View Realty", cat:"branding", catLabel:"Branding · Real estate", year:"2025", cls:"t4",
+   head:"Homes with a view worth waking to.", sub:"Logo, colours & property cards",
+   res:"A premium identity that lifted listing enquiries.",
+   desc:"A complete brand refresh for a property agency — new logo, deep-teal identity, and a property-card system for listings that stays consistent across the website, flyers and social media.",
+   delivered:"Logo suite, brand colours, listing templates, signage artwork",
+   result:"Noticeably more enquiries per listing"},
+  {title:"Glow Studio Salon", cat:"social", catLabel:"Social media · Salon", year:"2026", cls:"t5",
+   head:"Look good. Feel unstoppable.", sub:"Monthly posts, offers & price lists",
+   res:"Fully booked weekends within six weeks.",
+   desc:"A monthly social media design pack for a beauty salon — offer posts, price-list graphics and before/after templates in one recognisable style, so every post looks like it belongs to the same brand.",
+   delivered:"12 post designs / month, story templates, price-list graphics",
+   result:"Weekends fully booked in 6 weeks"},
+  {title:"SwiftHire Recruitment", cat:"branding", catLabel:"Branding · Recruitment", year:"2025", cls:"t6",
+   head:"Your next job starts here.", sub:"Identity & vacancy poster system",
+   res:"Vacancy posts now get shared across job groups.",
+   desc:"A bold identity and vacancy-poster system for a recruitment agency. Every job post follows the same clean layout, making roles easy to scan and easy to share.",
+   delivered:"Logo, vacancy poster templates, social kit, letterhead",
+   result:"Posts regularly shared in job groups"}
+];
+
+var grid = document.getElementById('workGrid');
+projects.forEach(function(p, i){
+  var b = document.createElement('button');
+  b.className = 'project reveal';
+  b.dataset.cat = p.cat;
+  b.setAttribute('aria-label', 'View ' + p.title + ' project');
+  b.innerHTML =
+    '<div class="thumb ' + p.cls + '"><div class="mini">' +
+      '<div class="bar"><span>' + p.title.split(' ')[0] + '</span><span>● ● ●</span></div>' +
+      '<h4>' + p.head + '</h4><p>' + p.sub + '</p><span class="pill">View →</span>' +
+    '</div></div>' +
+    '<div class="proj-body"><div class="proj-top"><h3>' + p.title + '</h3><span class="year">' + p.year + '</span></div>' +
+    '<p class="cat">' + p.catLabel + '</p><p class="res">' + p.res + '</p>' +
+    '<span class="view-link">View project <span>→</span></span></div>';
+  b.addEventListener('click', function(){ openProject(i); });
+  grid.appendChild(b);
+});
+
+/* filters */
+document.querySelectorAll('.filter').forEach(function(f){
+  f.addEventListener('click', function(){
+    document.querySelectorAll('.filter').forEach(function(x){ x.classList.remove('active'); });
+    f.classList.add('active');
+    var v = f.dataset.filter;
+    document.querySelectorAll('.project').forEach(function(card){
+      card.classList.toggle('hide', v !== 'all' && card.dataset.cat !== v);
+    });
+  });
+});
+
+/* modal */
+var modal = document.getElementById('modal');
+function openProject(i){
+  var p = projects[i];
+  var th = document.getElementById('mThumb');
+  th.className = 'thumb ' + p.cls;
+  th.innerHTML = '<div class="mini"><div class="bar"><span>' + p.title + '</span><span>● ● ●</span></div>' +
+    '<h4>' + p.head + '</h4><p>' + p.sub + '</p><span class="pill">View →</span></div>';
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mCat').textContent = p.catLabel + ' · ' + p.year;
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mDelivered').textContent = p.delivered;
+  document.getElementById('mResult').textContent = p.result;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalClose').focus();
+}
+function closeModal(){ modal.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('mCta').addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+/* services */
+var services = [
+  {n:"01", t:"Portfolio & business websites", d:"A professional home for your work — services, gallery, reviews and one-tap contact.",
+   chips:["Mobile-first design","WhatsApp contact button","Gallery & services pages","Google-ready setup","Preview before launch"]},
+  {n:"02", t:"Campaign & campaign pages", d:"One focused page for one offer — built to turn ad clicks and shares into enquiries.",
+   chips:["Single clear offer","Fast loading","Enquiry form","Share-ready link","Campaign tracking ready"]},
+  {n:"03", t:"Logo & brand identity", d:"A look customers remember — logo, colours and templates that match everywhere.",
+   chips:["Logo suite","Brand colours & fonts","Social media kit","Print-ready files"]},
+  {n:"04", t:"Social media design", d:"Scroll-stopping posts in your brand style, delivered monthly and ready to publish.",
+   chips:["Monthly post pack","Offer & price graphics","Story templates","Captions included"]}
+];
+var svcList = document.getElementById('svcList');
+services.forEach(function(s, i){
+  var div = document.createElement('div');
+  div.className = 'svc' + (i === 0 ? ' open' : '');
+  div.innerHTML =
+    '<button class="svc-btn" aria-expanded="' + (i === 0) + '">' +
+      '<span class="svc-num">' + s.n + '</span>' +
+      '<span><h3>' + s.t + '</h3><p>' + s.d + '</p></span>' +
+      '<span class="svc-plus">+</span></button>' +
+    '<div class="svc-panel"><div class="chips">' +
+      s.chips.map(function(c){ return '<span class="chip">✓ ' + c + '</span>'; }).join('') +
+    '</div></div>';
+  div.querySelector('.svc-btn').addEventListener('click', function(){
+    var open = div.classList.toggle('open');
+    this.setAttribute('aria-expanded', open);
+  });
+  svcList.appendChild(div);
+});
+
+/* testimonials */
+var quotes = [
+  {q:"“Kavindu rebuilt our restaurant website and online orders doubled within a month. Customers say ordering on WhatsApp is effortless now.”",
+   n:"Sanduni Perera", r:"Owner, Spice Route Restaurant", a:"SP"},
+  {q:"“He showed me a preview before building anything, so there were zero surprises. The final site looks exactly like the preview — only better.”",
+   n:"Mohamed Rizwan", r:"Director, BrightMinds Tuition", a:"MR"},
+  {q:"“Our Instagram finally looks like one brand. Weekend appointments filled up, and I don't spend my evenings designing posts anymore.”",
+   n:"Tharushi Fernando", r:"Owner, Glow Studio Salon", a:"TF"}
+];
+var qi = 0, qTimer;
+var dots = document.getElementById('qDots');
+quotes.forEach(function(_, i){ var d = document.createElement('i'); if(i===0) d.className='on'; dots.appendChild(d); });
+function showQuote(i){
+  qi = (i + quotes.length) % quotes.length;
+  document.getElementById('quoteText').textContent = quotes[qi].q;
+  document.getElementById('quoteName').textContent = quotes[qi].n;
+  document.getElementById('quoteRole').textContent = quotes[qi].r;
+  document.getElementById('quoteAvatar').textContent = quotes[qi].a;
+  dots.querySelectorAll('i').forEach(function(d, j){ d.classList.toggle('on', j === qi); });
+}
+function autoQuote(){ clearInterval(qTimer); qTimer = setInterval(function(){ showQuote(qi + 1); }, 6000); }
+document.getElementById('qNext').addEventListener('click', function(){ showQuote(qi + 1); autoQuote(); });
+document.getElementById('qPrev').addEventListener('click', function(){ showQuote(qi - 1); autoQuote(); });
+showQuote(0); autoQuote();
+
+/* faq */
+var faqs = [
+  {q:"How long does a website take?", a:"Most portfolio and business websites are ready within 5–7 days once I have your photos and wording. You'll see a homepage preview first, so you can approve the look before the full build."},
+  {q:"What do you need from me to start?", a:"Just your business name, logo if you have one, a few photos, and your services or products. No logo or photos yet? I can design the logo and guide you on photos too."},
+  {q:"Can customers contact me on WhatsApp from the site?", a:"Yes — every website includes a WhatsApp button, so a visitor can message you in one tap. Enquiries can also arrive through a contact form."},
+  {q:"Will it work well on phones?", a:"Every design is mobile-first: fast loading, easy to read, and simple to tap — because most of your customers will visit from a phone."},
+  {q:"What if I want changes after launch?", a:"Small text and photo updates are easy. You'll also get a short walkthrough so you know how everything works, plus support after launch."}
+];
+var faqList = document.getElementById('faqList');
+faqs.forEach(function(f){
+  var div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = '<button class="faq-btn" aria-expanded="false">' + f.q + '<span>+</span></button>' +
+                  '<div class="faq-panel">' + f.a + '</div>';
+  div.querySelector('.faq-btn').addEventListener('click', function(){
+    var open = div.classList.toggle('open');
+    this.setAttribute('aria-expanded', open);
+    this.querySelector('span').textContent = open ? '−' : '+';
+  });
+  faqList.appendChild(div);
+});
+
+/* marquee */
+var words = ["Portfolio Websites","Campaign Pages","Logo & Branding","Social Media Design","WhatsApp Enquiries","Fast & Mobile-First"];
+var track = document.getElementById('marqueeTrack');
+var seq = words.map(function(w){ return '<span>' + w + ' <b>✦</b></span>'; }).join('');
+track.innerHTML = seq + seq;
+
+/* contact copy */
+var toast = document.getElementById('toast');
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+}
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var name = document.getElementById('fName').value.trim();
+  var type = document.getElementById('fType').value;
+  var msg = document.getElementById('fMsg').value.trim();
+  if(!name){ showToast('Please add your name first.'); document.getElementById('fName').focus(); return; }
+  var text = "Hi Kavindu, I'm " + name + ".\nI need: " + type + "." + (msg ? "\nAbout my project: " + msg : "");
+  function done(){ showToast('Message copied — paste it into WhatsApp or email.'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ showToast('Copy failed — please copy your message manually.'); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* mobile menu */
+var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', function(){
+  var open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ navLinks.classList.remove('open'); menuBtn.textContent = '☰'; });
+});
+
+/* reveal + skill meters */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.meter i').forEach(function(m){ m.style.width = m.dataset.w + '%'; });
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+setTimeout(function(){ document.querySelectorAll('.meter i').forEach(function(m){ m.style.width = m.dataset.w + '%'; }); }, 900);
+</script>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a></body>
+</html>

@@ -1,13 +1,825 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Campaign Page Preview example preview by AZ TechNova"><link rel="canonical" href="https://aztechnova.pages.dev/examples/campaign/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/prototype.css?v=1"><title>Campaign Page Preview — Example Preview · AZ TechNova</title></head>
-<body data-theme="light"><header class="top"><a class="back" href="/examples/">← Back to examples</a><span class="badge">Example preview</span>
-<button class="toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">🌙</button></header>
-<main class="wrap"><div class="hero"><div><span class="kicker">Campaign Page · Example preview</span><h1>One page.<br>More enquiries.</h1><p class="lede">Your ad brings people here. One clear offer, one tap to WhatsApp — clicks become customers.</p><a class="btn" href="#main">Claim the offer →</a><a class="btn ghost" href="/examples/">All examples</a></div><div class="visual">🎯<small>Offer, proof and WhatsApp button — nothing distracting.</small></div></div><section><div class="stats"><div class="stat"><b>3×</b><span>More enquiries</span></div><div class="stat"><b>1 tap</b><span>To WhatsApp</span></div><div class="stat"><b>24/7</b><span>Always open</span></div><div class="stat"><b>Fast</b><span>Mobile loading</span></div></div></section><section><h2>Why it works</h2><div class="grid"><article class="card"><h3>One clear offer</h3><p>Visitors know exactly what to do next.</p></article><article class="card"><h3>Proof first</h3><p>Reviews and results before the form.</p></article><article class="card"><h3>WhatsApp ready</h3><p>Name and number arrive in your chat.</p></article></div></section><section><h2>What people say</h2><div class="grid"><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Messaged in one tap. So easy.”</p><b>Customer review</b><p class="mut">Example</p></article><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Fast, clear and mobile friendly.”</p><b>Client review</b><p class="mut">Example</p></article><article class="card"><p>⭐⭐⭐⭐⭐</p><p>“Saw the preview first, then launched.”</p><b>Business owner</b><p class="mut">Example</p></article></div></section><section><h2>Questions</h2><details><summary>Does it work with ads?</summary><p class="mut">Yes — made for Facebook, Instagram and TikTok traffic.</p></details><details><summary>Can the offer change?</summary><p class="mut">Any time. New offer, same page.</p></details></section><section><h2>Claim this offer</h2><form class="card" id="orderForm" data-demo="Lead ready ✓ In the real page this opens WhatsApp."><label>Your name<input required placeholder="Name"></label><label>WhatsApp number<input required placeholder="07X XXX XXXX"></label><label>Message<textarea rows="3" placeholder="Tell us what you need"></textarea></label><button class="btn" type="submit">Message on WhatsApp</button></form></section>
-<div class="cta"><span class="kicker">Preview first</span><h2>Want one like this?</h2><p>Yours is built around your business — see your preview before you pay.</p>
-<a class="btn" href="https://wa.me/94718978193?text=Hi%20AZ%20TechNova%2C%20I%20saw%20the%20campaign%20example%20preview" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
-<a class="btn ghost" href="/examples/">← All examples</a></div></main>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Campaign Page Prototype — Example Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --lime:#8ee000;--lime-bright:#b8ff2e;--lime-dark:#4d7c00;
+  --radius:20px;
+}
+html[data-theme="light"]{
+  --bg:#f7f9f2;--bg2:#ffffff;--surface:#ffffff;--surface2:#eef5e2;--ink:#10160b;--muted:#5a6650;
+  --line:#dde6cf;--header:rgba(255,255,255,.92);--shadow:0 18px 45px rgba(60,90,20,.13);
+  --chip:#e9f7d2;--input:#ffffff;--phone:#10160b;
+}
+html[data-theme="dark"]{
+  --bg:#070a05;--bg2:#0c1108;--surface:#12190d;--surface2:#182211;--ink:#f2f7e9;--muted:#a9b79a;
+  --line:#26331b;--header:rgba(9,13,6,.92);--shadow:0 18px 45px rgba(0,0,0,.5);
+  --chip:#1d2c11;--input:#0d1309;--phone:#000;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .3s,color .3s}
+h1,h2,h3,.sora{font-family:"Sora",sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-dark);background:var(--chip);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+html[data-theme="dark"] .eyebrow{color:var(--lime-bright)}
+.lead{color:var(--muted);font-size:17px;max-width:640px}
+.sec-head{max-width:720px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(28px,4.5vw,42px);margin:14px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--lime-bright);color:#0d1403;font-weight:800;border:2px solid #0d1403;border-radius:14px;padding:13px 22px;box-shadow:0 4px 0 #0d1403;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #0d1403}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0d1403}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.dark{background:#10160b;color:#fff;border-color:#10160b;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+html[data-theme="dark"] .btn.dark{background:#fff;color:#10160b;border-color:#fff}
 
-<div class="toast" id="toast" role="status"></div><script src="/assets/prototype.js?v=1"></script></body></html>
+/* Example preview bar — deliberately dark & bright so it cannot be missed */
+.preview-bar{background:#060806;color:#fff;padding:10px 0;position:relative;z-index:60}
+.preview-bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.preview-pill{background:var(--lime-bright);color:#060806;font-weight:900;letter-spacing:.1em;font-size:12px;padding:7px 14px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.preview-bar p{font-size:13.5px;color:#d7e2c8;flex:1;min-width:200px}
+.preview-bar p b{color:#fff}
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:9px;background:#161c11;color:#fff;border:1.5px solid #3d4d2a;border-radius:999px;padding:8px 16px 8px 10px;font-weight:700;font-size:14px}
+.theme-toggle .track{width:44px;height:24px;border-radius:999px;background:#2a371d;position:relative;flex:none}
+.theme-toggle .knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--lime-bright);transition:left .25s;display:grid;place-items:center;font-size:11px}
+html[data-theme="dark"] .theme-toggle .knob{left:23px}
+
+/* Business header */
+header.site{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:26px;padding-top:13px;padding-bottom:13px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Sora";font-weight:800;font-size:20px}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:#10160b;display:grid;place-items:center;flex:none}
+nav.main{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+nav.main a{padding:8px 2px}
+nav.main a:hover{color:var(--ink)}
+header .btn{padding:10px 18px}
+@media(max-width:820px){header.site .wrap{gap:10px 12px;flex-wrap:wrap;padding-top:11px;padding-bottom:9px}header .btn{margin-left:auto;padding:9px 15px}nav.main{order:3;width:100%;margin-left:0;gap:4px;justify-content:space-between;font-size:13.5px;border-top:1px solid var(--line);padding-top:7px}nav.main a{padding:7px 3px;white-space:nowrap}}
+
+/* Hero */
+.hero{padding:56px 0 64px;background:radial-gradient(720px 420px at 88% -10%,color-mix(in srgb,var(--lime) 26%,transparent),transparent 65%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;margin:18px 0 16px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--lime-bright) 62%);padding:0 4px}
+html[data-theme="dark"] .hero h1 .hl{background:linear-gradient(transparent 62%,#3f6212 62%)}
+.hero .lead{font-size:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 20px}
+.ticks{list-style:none;display:grid;gap:9px;font-weight:600;font-size:15px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.tick{width:22px;height:22px;flex:none;border-radius:50%;background:var(--lime-bright);border:1.5px solid #0d1403;display:grid;place-items:center;margin-top:1px}
+.trust-row{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.trust-row b{font-family:"Sora";font-size:21px;display:block}
+.trust-row span{font-size:13px;color:var(--muted);font-weight:600}
+.stars{color:#e8a400;letter-spacing:2px;font-size:15px}
+
+/* Phone + ad creative visual */
+.visual{position:relative;min-height:520px}
+.phone{width:min(320px,84vw);margin:0 34px 0 auto;background:var(--phone);border-radius:42px;padding:12px;box-shadow:var(--shadow);position:relative;z-index:2}
+.phone-screen{background:var(--bg2);border-radius:32px;overflow:hidden}
+.phone-notch{width:96px;height:22px;background:var(--phone);border-radius:0 0 14px 14px;margin:0 auto}
+.ad-creative{background:linear-gradient(150deg,#16240c,#2c4a10 60%,#4d7c00);color:#fff;padding:22px 20px 18px;position:relative;overflow:hidden}
+.ad-creative::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(184,255,46,.55),transparent 70%);right:-60px;top:-60px}
+.ad-creative small{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:10.5px;color:var(--lime-bright)}
+.ad-creative h3{font-size:25px;margin:8px 0 6px;position:relative;z-index:1}
+.ad-creative p{font-size:13.5px;color:#e3efcf;position:relative;z-index:1}
+.meal-art{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
+.meal-art div{flex:1;height:64px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.phone-body{padding:18px 20px 22px}
+.phone-body .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding:9px 0;border-bottom:1px dashed var(--line)}
+.phone-body .row span{color:var(--muted);font-weight:600}
+.phone-cta{margin-top:16px;width:100%}
+.float-card{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 16px;display:flex;gap:11px;align-items:center;font-size:13.5px;max-width:250px}
+.float-card b{display:block;font-size:14.5px}
+.float-card span{color:var(--muted)}
+.float-card .ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--chip);display:grid;place-items:center}
+.fc1{left:0;top:96px}.fc2{right:0;bottom:-14px}
+@media(max-width:900px){.phone{margin:0 auto}}
+@media(max-width:560px){.visual{min-height:0}.fc1{top:-14px}.fc2{bottom:-16px}.float-card{max-width:205px;padding:10px 12px}}
+
+/* Countdown strip */
+.count-strip{background:#10160b;color:#fff;border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.count-strip h3{font-size:19px}
+.count-strip p{color:#c4d3ae;font-size:14px}
+.count{display:flex;gap:9px;margin-left:auto}
+.count div{background:#1c2812;border:1px solid #35481f;border-radius:13px;min-width:64px;text-align:center;padding:9px 6px}
+.count b{font-family:"Sora";font-size:24px;display:block;color:var(--lime-bright);font-variant-numeric:tabular-nums}
+.count span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a9bd8f;font-weight:700}
+@media(max-width:700px){.count{margin-left:0;width:100%}.count div{flex:1}}
+
+/* Cards / grids */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(60,90,20,.05)}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--chip);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.step-num{font-family:"Sora";font-size:13px;font-weight:800;color:var(--lime-dark);letter-spacing:.12em}
+html[data-theme="dark"] .step-num{color:var(--lime-bright)}
+
+/* Goal selector */
+.goal-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.goal-tab{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 20px;font-weight:700}
+.goal-tab[aria-selected="true"]{background:#10160b;color:var(--lime-bright);border-color:#10160b}
+html[data-theme="dark"] .goal-tab[aria-selected="true"]{background:var(--lime-bright);color:#0d1403;border-color:var(--lime-bright)}
+.goal-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:800px){.goal-panel{grid-template-columns:1fr}}
+.goal-panel .gp-text{padding:32px}
+.goal-panel h3{font-size:25px;margin-bottom:10px}
+.goal-panel p{color:var(--muted)}
+.goal-panel .ticks{margin-top:18px}
+.gp-side{background:linear-gradient(160deg,#1a2b0e,#3d6212);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gp-side small{letter-spacing:.13em;text-transform:uppercase;font-weight:800;font-size:11px;color:var(--lime-bright)}
+.gp-side .big{font-family:"Sora";font-size:30px;font-weight:800;line-height:1.15}
+.gp-side p{color:#dbe9c4;font-size:14.5px}
+
+/* Menu week */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:900px){.week{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.week{grid-template-columns:1fr}}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.day small{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--lime-dark)}
+html[data-theme="dark"] .day small{color:var(--lime-bright)}
+.day h3{font-size:16.5px;margin:8px 0 6px}
+.day p{font-size:13.5px;color:var(--muted)}
+.day .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;background:var(--chip);border-radius:999px;padding:4px 10px}
+
+/* Ad preview tabs */
+.ad-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.ad-stage{display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:center}
+@media(max-width:880px){.ad-stage{grid-template-columns:1fr}}
+.ad-mock{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;max-width:440px;width:100%;margin:0 auto}
+.ad-mock-head{display:flex;gap:11px;align-items:center;padding:15px 17px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#10160b;display:grid;place-items:center;flex:none}
+.ad-mock-head b{display:block;font-size:14.5px}
+.ad-mock-head span{font-size:12.5px;color:var(--muted)}
+.sponsored{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.ad-mock .copy{padding:0 17px 14px;font-size:14.5px}
+.ad-mock .creative{background:linear-gradient(140deg,#16240c,#40660f);color:#fff;padding:30px 24px}
+.ad-mock .creative h3{font-size:27px;margin:8px 0}
+.ad-mock .creative small{color:var(--lime-bright);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:10.5px}
+.ad-mock .creative p{color:#e0edca;font-size:14px}
+.ad-mock-foot{display:flex;align-items:center;gap:12px;padding:14px 17px;background:var(--surface2)}
+.ad-mock-foot div{flex:1;min-width:0}
+.ad-mock-foot b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-mock-foot span{font-size:12.5px;color:var(--muted)}
+.ad-mock-foot .btn{padding:9px 16px;font-size:14px}
+.search-mock{padding:20px}
+.search-bar{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px;background:var(--input)}
+.search-result{padding:18px 4px 4px}
+.search-result small{color:var(--muted);font-size:12.5px}
+.search-result h3{color:#1a56db;font-size:19px;margin:3px 0 5px;font-family:"Public Sans";font-weight:600;letter-spacing:0}
+html[data-theme="dark"] .search-result h3{color:#8ab4ff}
+.search-result p{font-size:14px;color:var(--muted)}
+.ad-points{list-style:none;display:grid;gap:16px}
+.ad-points li{display:flex;gap:13px}
+.ad-points .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--chip);display:grid;place-items:center}
+.ad-points b{display:block}
+.ad-points span{color:var(--muted);font-size:14.5px}
+[hidden]{display:none!important}
+
+/* Reviews */
+.review p{font-size:15.5px;color:var(--ink)}
+.review .who{display:flex;gap:11px;align-items:center;margin-top:18px}
+.review .who .avatar{color:var(--lime-bright);font-family:"Sora";font-weight:800}
+.review .who b{display:block;font-size:14.5px}
+.review .who span{font-size:13px;color:var(--muted)}
+
+/* Lead form */
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:880px){.lead-grid{grid-template-columns:1fr}}
+form.lead-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+form.lead-form h3{font-size:22px;margin-bottom:6px}
+form.lead-form>p{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2.5px solid var(--lime);outline-offset:1px;border-color:transparent}
+.field .err{display:none;color:#c62828;font-size:13px;font-weight:600;margin-top:6px}
+.field.invalid input{border-color:#c62828}
+.field.invalid .err{display:block}
+form .btn{width:100%;font-size:16px}
+.form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:13px}
+.success{text-align:center;padding:26px 6px}
+.success .ring{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--chip);display:grid;place-items:center}
+.success h3{font-size:23px;margin-bottom:8px}
+.success p{color:var(--muted);font-size:15px;max-width:380px;margin:0 auto 20px}
+
+/* FAQ */
+.faq{max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:19px 22px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Sora";font-size:22px;color:var(--lime-dark);flex:none}
+html[data-theme="dark"] summary::after{color:var(--lime-bright)}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 22px 20px;color:var(--muted);font-size:15px}
+
+/* Final CTA + footer */
+.final{background:linear-gradient(150deg,#101b07,#2c4a10 65%,#4d7c00);color:#fff;border-radius:28px;padding:52px 40px;text-align:center;position:relative;overflow:hidden}
+.final::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(184,255,46,.35),transparent 70%);top:-200px;right:-120px}
+.final h2{font-size:clamp(28px,4.5vw,42px);max-width:640px;margin:0 auto 14px;position:relative;z-index:1}
+.final p{color:#dcebc6;max-width:520px;margin:0 auto 28px;position:relative;z-index:1}
+.final .btn{position:relative;z-index:1}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .disc{max-width:620px}
+
+/* Sticky mobile CTA */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--header);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px 16px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;gap:11px;align-items:center}
+.sticky-cta .txt{flex:1;min-width:0}
+.sticky-cta .txt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-cta .txt span{font-size:12.5px;color:var(--muted)}
+@media(max-width:720px){.sticky-cta{display:flex}section{padding:52px 0}.hero{padding-top:38px}}
+
+/* Mobile layout — every section reflows to a single, touch-friendly column */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+section[id],#claim,#top{scroll-margin-top:118px}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:44px 0}
+  .lead{font-size:16px}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{font-size:29px}
+  .btn{min-height:50px;padding:13px 18px;text-align:center}
+  /* Preview bar: pill + toggle on one row, description full width below */
+  .preview-bar{padding:10px 0 12px}
+  .preview-bar .wrap{gap:9px 10px}
+  .preview-pill{font-size:11px;padding:6px 11px}
+  .preview-bar p{order:3;flex:1 1 100%;min-width:0;font-size:13px;line-height:1.45}
+  .theme-toggle{margin-left:auto;padding:6px 12px 6px 7px;font-size:13px;min-height:44px}
+  /* Header */
+  .logo{font-size:18px;gap:8px}
+  .logo-mark{width:34px;height:34px}
+  header .btn{min-height:44px;font-size:14px}
+  /* Hero */
+  .hero{padding:32px 0 48px}
+  .hero h1{font-size:34px;margin:14px 0 12px}
+  .hero .lead{font-size:16.5px}
+  .hero-ctas{flex-direction:column;align-items:stretch;margin:22px 0 18px}
+  .hero-ctas .btn{width:100%}
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .trust-row b{font-size:17px}
+  .trust-row span{font-size:12px;line-height:1.35;display:block}
+  .stars{font-size:12px;letter-spacing:1px}
+  /* Phone visual: floating cards move into the flow instead of overlapping */
+  .visual{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0}
+  .float-card{position:static;max-width:100%;width:auto;padding:11px 14px}
+  .fc1{align-self:flex-start}
+  .fc2{align-self:flex-end}
+  .phone{width:min(330px,100%);margin:0}
+  /* Countdown */
+  .count-strip{padding:20px 16px;gap:16px}
+  .count{gap:7px}
+  .count div{min-width:0;padding:8px 2px}
+  .count b{font-size:21px}
+  /* Cards & panels */
+  .card{padding:21px 19px}
+  .goal-panel .gp-text,.gp-side{padding:24px 20px}
+  .goal-panel h3{font-size:22px}
+  .gp-side .big{font-size:26px}
+  .gp-side .btn{width:100%}
+  .goal-tabs,.ad-tabs{gap:8px}
+  .goal-tab{flex:1 1 auto;padding:11px 13px;font-size:14.5px;min-height:48px}
+  .day{padding:18px}
+  /* Ad mocks */
+  .ad-mock{max-width:100%}
+  .ad-mock .creative{padding:26px 20px}
+  .ad-mock .creative h3{font-size:24px}
+  .ad-mock-foot{flex-wrap:wrap}
+  .ad-mock-foot .btn{min-height:44px}
+  .search-mock{padding:16px}
+  .search-bar{font-size:14px;padding:11px 15px}
+  .ad-points{gap:14px}
+  /* Lead form: 16px inputs stop iOS focus zoom */
+  .lead-grid{gap:28px}
+  form.lead-form{padding:24px 18px;border-radius:20px}
+  .field input,.field select,.field textarea{font-size:16px;padding:13px 12px}
+  #waBtn{width:100%}
+  /* FAQ & final CTA */
+  summary{padding:17px 16px}
+  details .ans{padding:0 16px 18px}
+  .final{padding:40px 20px;border-radius:22px}
+  .final .btn{width:100%}
+  footer{padding-bottom:118px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:12px}
+  .sticky-cta{padding-left:14px;padding-right:14px}
+  .sticky-cta .btn{flex:none;min-height:48px;padding:11px 16px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 14px}
+  .hero h1{font-size:31px}
+  nav.main{font-size:12.5px}
+  .trust-row{grid-template-columns:1fr 1fr}
+  .theme-toggle .track{width:38px}
+  html[data-theme="dark"] .theme-toggle .knob{left:17px}
+  .count span{font-size:9.5px}
+  .sticky-cta .txt span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- EXAMPLE PREVIEW label -->
+<div class="preview-bar">
+  <div class="wrap">
+    <span class="preview-pill">★ Example Preview</span>
+    <p><b>Campaign Page prototype</b> — sample business, sample content. This is how a real campaign page looks and works.</p>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme" aria-pressed="false">
+      <span class="track"><span class="knob" id="themeKnob">☀</span></span>
+      <span id="themeLabel">Light</span>
+    </button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FreshBox home">
+      <span class="logo-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-4.5-1.6-7-5-7-9.5V5.2C5 4.5 5.6 4 6.3 4.1 10 4.4 12 6 12 6s2-1.6 5.7-1.9c.7-.1 1.3.4 1.3 1.1v6.3c0 4.5-2.5 7.9-7 9.5Z" fill="#b8ff2e"/><path d="M8.5 12.2 11 14.7l4.5-4.9" stroke="#10160b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      FreshBox
+    </a>
+    <nav class="main" aria-label="Page sections">
+      <a href="#benefits">Benefits</a>
+      <a href="#menu">This week</a>
+      <a href="#ads">The ads</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#claim">Claim offer</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO / LANDING -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Limited launch campaign</span>
+      <h1>Healthy lunch, delivered. <span class="hl">Zero cooking,</span> zero guesswork.</h1>
+      <p class="lead">FreshBox plans, cooks and delivers your weekday lunches — balanced meals matched to your goal, at your office or home, ready when you are.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#claim">Claim the launch offer
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="ticks">
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Meals planned around your goal — not a fixed menu for everyone</li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pause or skip any week from a single WhatsApp message</li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No long contract — start with one trial week</li>
+      </ul>
+      <div class="trust-row">
+        <div><b><span class="stars">★★★★★</span> 4.9</b><span>Sample customer rating</span></div>
+        <div><b>2,400+</b><span>Sample meals delivered</span></div>
+        <div><b>Mon–Fri</b><span>Fresh delivery days</span></div>
+      </div>
+    </div>
+
+    <div class="visual" aria-label="Preview of the campaign on a phone">
+      <div class="float-card fc1">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Ad clicked</b><span>From Facebook / Instagram</span></div>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="ad-creative">
+            <small>FreshBox · Launch campaign</small>
+            <h3>Your lunch, sorted all week.</h3>
+            <p>Balanced meals, delivered fresh. Claim the launch offer before it closes.</p>
+            <div class="meal-art" aria-hidden="true">
+              <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 13h16a8 8 0 0 1-16 0Z" fill="#b8ff2e"/><path d="M7 10c1.5-2.5 4-4 7-4M12 6c.5-1.5 2-2.5 3.5-2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#b8ff2e" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg></div>
+              <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 20c-4-1.4-6.2-4.4-6.2-8.4V6.4C5.8 5.8 6.3 5.3 6.9 5.4 10 5.6 12 7 12 7s2-1.4 5.1-1.6c.6-.1 1.1.4 1.1 1v5.2c0 4-2.2 7-6.2 8.4Z" fill="#b8ff2e"/></svg></div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="row">Goal-matched plan <span>Included</span></div>
+            <div class="row">Weekday delivery <span>Mon–Fri</span></div>
+            <div class="row">Pause anytime <span>WhatsApp</span></div>
+            <a class="btn phone-cta" href="#claim">Claim offer</a>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc2">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3.2-6.6L21 4l-1 3.4A8.96 8.96 0 0 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><b>Lead received</b><span>Straight to WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:44px">
+    <div class="count-strip">
+      <div>
+        <h3>Launch offer closes soon</h3>
+        <p>Sample countdown — a real campaign sets its own closing date.</p>
+      </div>
+      <div class="count" role="timer" aria-label="Time left to claim the sample offer">
+        <div><b id="cdD">02</b><span>Days</span></div>
+        <div><b id="cdH">00</b><span>Hours</span></div>
+        <div><b id="cdM">00</b><span>Mins</span></div>
+        <div><b id="cdS">00</b><span>Secs</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why FreshBox</span>
+      <h2>Built for busy weeks, not perfect ones</h2>
+      <p class="lead">A campaign page answers the visitor's real questions fast — what do I get, is it for me, and what happens next.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>Save the lunch hour</h3>
+        <p>No shopping, cooking or queueing. Your meal arrives ready to eat, so the break is actually a break.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-1.6-7-5-7-9.5V5.2C5 4.5 5.6 4 6.3 4.1 10 4.4 12 6 12 6s2-1.6 5.7-1.9c.7-.1 1.3.4 1.3 1.1v6.3c0 4.5-2.5 7.9-7 9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12.2 2.5 2.5 4.5-4.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Balanced by design</h3>
+        <p>Every box is portioned with protein, fibre and colour — planned with a nutritionist, cooked fresh each morning.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 7h13M13 3.5 17 7l-4 3.5M20 17H7m4-3.5L7 17l4 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Flexible, always</h3>
+        <p>Travelling or working from home? Pause, skip or change your delivery address with one message.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL SELECTOR -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pick your goal</span>
+      <h2>One offer, matched to you</h2>
+      <p class="lead">Tap a goal — the page adjusts the plan it recommends. Interactive sections like this keep ad visitors engaged instead of bouncing.</p>
+    </div>
+    <div class="goal-tabs" role="tablist" aria-label="Choose your goal">
+      <button class="goal-tab" role="tab" aria-selected="true" data-goal="0">Lose weight</button>
+      <button class="goal-tab" role="tab" aria-selected="false" data-goal="1">Build muscle</button>
+      <button class="goal-tab" role="tab" aria-selected="false" data-goal="2">Just eat better</button>
+    </div>
+    <div class="goal-panel">
+      <div class="gp-text">
+        <h3 id="goalTitle">The Light &amp; Full plan</h3>
+        <p id="goalDesc">High-protein, high-fibre lunches that keep you full through the afternoon — without the heavy, sleepy feeling after eating.</p>
+        <ul class="ticks" id="goalTicks"></ul>
+      </div>
+      <div class="gp-side">
+        <small>Your recommended start</small>
+        <div class="big" id="goalBig">Trial week, Light plan</div>
+        <p id="goalSide">Five weekday lunches, delivered fresh. Pause or switch plans anytime from WhatsApp.</p>
+        <div style="margin-top:16px"><a class="btn" href="#claim">Claim this plan</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Sample week</span>
+      <h2>What a week looks like</h2>
+      <p class="lead">Showing the real product removes doubt. A live campaign swaps in the business's actual menu, photos and details.</p>
+    </div>
+    <div class="week">
+      <article class="day"><small>Monday</small><h3>Grilled chicken &amp; quinoa bowl</h3><p>Charred peppers, herb dressing, crunchy slaw.</p><span class="tag">High protein</span></article>
+      <article class="day"><small>Tuesday</small><h3>Salmon &amp; greens plate</h3><p>Miso salmon, brown rice, steamed greens, sesame.</p><span class="tag">Omega-3</span></article>
+      <article class="day"><small>Wednesday</small><h3>Spiced lentil &amp; veg curry</h3><p>Coconut lentils, roasted vegetables, flatbread.</p><span class="tag">Plant-based</span></article>
+      <article class="day"><small>Thursday</small><h3>Turkey &amp; avocado wrap box</h3><p>Wholegrain wrap, soup of the day, fruit cup.</p><span class="tag">Light &amp; fresh</span></article>
+      <article class="day"><small>Friday</small><h3>Chef's special bento</h3><p>A rotating favourite — the week's most-loved dish, boxed.</p><span class="tag">Most loved</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From ad click to first delivery</h2>
+      <p class="lead">Three clear steps. Visitors who understand the next step are far more likely to enquire.</p>
+    </div>
+    <div class="grid3">
+      <article class="card"><span class="step-num">STEP 01</span><h3 style="margin-top:10px">Claim the offer</h3><p>Fill the short form below or tap WhatsApp. It takes under a minute — no account, no payment on this page.</p></article>
+      <article class="card"><span class="step-num">STEP 02</span><h3 style="margin-top:10px">We confirm on WhatsApp</h3><p>The team confirms your goal, delivery area and start day in a normal chat, and answers any questions.</p></article>
+      <article class="card"><span class="step-num">STEP 03</span><h3 style="margin-top:10px">Lunch arrives fresh</h3><p>Your first box lands on your chosen day. Pause, skip or switch plans anytime with one message.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN SIDE -->
+<section id="ads" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Landing + campaign</span>
+      <h2>The ads that feed this page</h2>
+      <p class="lead">A Campaign Page is built as one system: the ad makes the promise, this page keeps it. Same words, same offer, same look — so visitors trust what they clicked.</p>
+    </div>
+    <div class="ad-tabs" role="tablist" aria-label="Preview ad formats">
+      <button class="goal-tab" role="tab" aria-selected="true" data-ad="fb">Facebook ad</button>
+      <button class="goal-tab" role="tab" aria-selected="false" data-ad="ig">Instagram ad</button>
+      <button class="goal-tab" role="tab" aria-selected="false" data-ad="google">Google search ad</button>
+    </div>
+    <div class="ad-stage">
+      <div>
+        <!-- Facebook -->
+        <div class="ad-mock" data-adpanel="fb">
+          <div class="ad-mock-head">
+            <span class="avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-1.6-7-5-7-9.5V5.2C5 4.5 5.6 4 6.3 4.1 10 4.4 12 6 12 6s2-1.6 5.7-1.9c.7-.1 1.3.4 1.3 1.1v6.3c0 4.5-2.5 7.9-7 9.5Z" fill="#b8ff2e"/></svg></span>
+            <div><b>FreshBox</b><span>Sample business page</span></div>
+            <span class="sponsored">Sponsored</span>
+          </div>
+          <p class="copy">Still skipping lunch or grabbing whatever's nearby? FreshBox delivers balanced weekday lunches matched to your goal. Launch offer now open.</p>
+          <div class="creative"><small>FreshBox · Launch campaign</small><h3>Your lunch, sorted all week.</h3><p>Balanced meals, delivered fresh, Monday to Friday.</p></div>
+          <div class="ad-mock-foot"><div><b>Healthy lunch, delivered</b><span>freshbox.example</span></div><a class="btn" href="#claim">Learn more</a></div>
+        </div>
+        <!-- Instagram -->
+        <div class="ad-mock" data-adpanel="ig" hidden>
+          <div class="ad-mock-head">
+            <span class="avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-1.6-7-5-7-9.5V5.2C5 4.5 5.6 4 6.3 4.1 10 4.4 12 6 12 6s2-1.6 5.7-1.9c.7-.1 1.3.4 1.3 1.1v6.3c0 4.5-2.5 7.9-7 9.5Z" fill="#b8ff2e"/></svg></span>
+            <div><b>freshbox.example</b><span>Original audio</span></div>
+            <span class="sponsored">Sponsored</span>
+          </div>
+          <div class="creative" style="padding:52px 26px"><small>FreshBox · Launch campaign</small><h3 style="font-size:32px">Zero cooking.<br>Zero guesswork.</h3><p>Weekday lunches matched to your goal, delivered fresh.</p></div>
+          <div class="ad-mock-foot"><div><b>Claim the launch offer</b><span>Swipe up / tap to open this page</span></div><a class="btn" href="#claim">Open</a></div>
+          <p class="copy" style="padding-top:14px"><b>freshbox.example</b> Lunch, handled. Launch offer open for a limited time — link in bio.</p>
+        </div>
+        <!-- Google -->
+        <div class="ad-mock" data-adpanel="google" hidden>
+          <div class="search-mock">
+            <div class="search-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>healthy lunch delivery near me</div>
+            <div class="search-result">
+              <small><b>Sponsored</b> · freshbox.example</small>
+              <h3>FreshBox — Healthy Lunch, Delivered Weekdays</h3>
+              <p>Balanced meals matched to your goal. Pause anytime on WhatsApp. Claim the limited launch offer today.</p>
+            </div>
+            <div class="search-result" style="opacity:.55">
+              <small>example-directory.example</small>
+              <h3>10 Meal Delivery Services Compared</h3>
+              <p>A general directory listing — this is what your ad appears above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="ad-points">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h10M4 19h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><b>One message, everywhere</b><span>The ad headline matches this page's headline word for word, so the click feels like the right door.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><div><b>Targeted to the right people</b><span>Ads can aim by area, age and interests — so the budget reaches likely customers, not everyone.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><b>Every lead tracked</b><span>Form and WhatsApp enquiries can be counted per ad, so you see exactly which advert brought each customer.</span></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3.2-6.6L21 4l-1 3.4A8.96 8.96 0 0 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Straight into WhatsApp</b><span>Enquiries land where the business already replies — no new inbox to learn or check.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Sample reviews</span>
+      <h2>What customers say</h2>
+      <p class="lead">Real campaigns use the business's genuine reviews. These are sample quotes showing the layout.</p>
+    </div>
+    <div class="grid3">
+      <article class="card review"><span class="stars">★★★★★</span><p style="margin-top:10px">"I stopped thinking about lunch completely. The box arrives, I eat well, and my afternoons feel lighter."</p><div class="who"><span class="avatar">N</span><div><b>Nimal P.</b><span>Office worker · sample review</span></div></div></article>
+      <article class="card review"><span class="stars">★★★★★</span><p style="margin-top:10px">"Pausing for a work trip took one message. That flexibility is why I stayed after the trial week."</p><div class="who"><span class="avatar">S</span><div><b>Sanduni R.</b><span>Designer · sample review</span></div></div></article>
+      <article class="card review"><span class="stars">★★★★★</span><p style="margin-top:10px">"Portions actually match my training. High protein, never boring — Friday's bento is the highlight."</p><div class="who"><span class="avatar">K</span><div><b>Kasun D.</b><span>Gym member · sample review</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CLAIM / LEAD FORM -->
+<section id="claim" style="padding-top:0">
+  <div class="wrap lead-grid">
+    <div>
+      <span class="eyebrow">Claim the offer</span>
+      <h2 style="font-size:clamp(28px,4.5vw,42px);margin:14px 0 12px">Send your enquiry in under a minute</h2>
+      <p class="lead" style="margin-bottom:24px">This short form is the whole point of a campaign page: turn an ad click into a named enquiry the business can follow up.</p>
+      <ul class="ticks">
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Only the details needed to reply — nothing more</li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>In the live version, this arrives on WhatsApp or in a CRM</li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Prefer chatting? A WhatsApp button sits beside the form</li>
+      </ul>
+      <div style="margin-top:26px"><button class="btn dark" id="waBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3.2-6.6L21 4l-1 3.4A8.96 8.96 0 0 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Chat on WhatsApp instead</button>
+        <p id="waNote" class="form-note" style="text-align:left;margin-top:10px" hidden>Example preview — in the live version this opens the business's WhatsApp chat.</p>
+      </div>
+    </div>
+
+    <form class="lead-form" id="leadForm" novalidate>
+      <div id="formFields">
+        <h3>Claim the launch offer</h3>
+        <p>Tell us where to reply. Sample form — nothing is sent from this preview.</p>
+        <div class="field" id="fName">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Amal Perera">
+          <span class="err">Please enter your name.</span>
+        </div>
+        <div class="field" id="fPhone">
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 071 897 8193">
+          <span class="err">Please enter a valid phone number.</span>
+        </div>
+        <div class="field">
+          <label for="goal">Your goal</label>
+          <select id="goal" name="goal">
+            <option>Lose weight</option>
+            <option>Build muscle</option>
+            <option>Just eat better</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="area">Delivery area</label>
+          <input id="area" name="area" type="text" placeholder="Town / office area">
+        </div>
+        <button class="btn" type="submit">Send my enquiry</button>
+        <p class="form-note">Example preview form. A live campaign sends this to the business instantly.</p>
+      </div>
+      <div class="success" id="formSuccess" hidden>
+        <span class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 id="successTitle">Enquiry ready!</h3>
+        <p id="successText">In the live version, the business receives this on WhatsApp right away and replies to confirm your trial week.</p>
+        <button class="btn ghost" type="button" id="againBtn">Fill it again</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Before you claim</h2>
+      <p class="lead">Handling objections on the page means fewer lost visitors and fewer repetitive chats.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Do I pay anything on this page?</summary><p class="ans">No. This page only collects your enquiry. The business confirms your plan and payment details with you directly on WhatsApp.</p></details>
+      <details><summary>Can I pause or skip a week?</summary><p class="ans">Yes — one WhatsApp message pauses, skips or changes your delivery. There is no long contract locking you in.</p></details>
+      <details><summary>What if I have allergies or food I avoid?</summary><p class="ans">Tell the team when they confirm your enquiry. Plans are adjusted around allergies and preferences before your first delivery.</p></details>
+      <details><summary>Which areas do you deliver to?</summary><p class="ans">Delivery areas are confirmed in the chat after your enquiry, so you always get an accurate answer for your location.</p></details>
+      <details><summary>How fast will I hear back?</summary><p class="ans">Enquiries go straight to the business's WhatsApp, so replies come during their normal working hours — usually the same day.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Your lunch, sorted all week.</h2>
+      <p>Claim the launch offer now — it takes under a minute, and the team confirms everything with you on WhatsApp.</p>
+      <a class="btn" href="#claim">Claim the launch offer</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:17px">
+      <span class="logo-mark" style="width:32px;height:32px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-1.6-7-5-7-9.5V5.2C5 4.5 5.6 4 6.3 4.1 10 4.4 12 6 12 6s2-1.6 5.7-1.9c.7-.1 1.3.4 1.3 1.1v6.3c0 4.5-2.5 7.9-7 9.5Z" fill="#b8ff2e"/></svg></span>
+      FreshBox
+    </a>
+    <p class="disc"><b>Example preview.</b> FreshBox is a sample business created to demonstrate a Campaign Page — campaign page plus matching ads. Names, reviews and numbers on this page are illustrative.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="txt"><b>Launch offer open</b><span>Sample campaign · closes soon</span></div>
+  <a class="btn" href="#claim">Claim offer</a>
+</div>
+
+<script>
+(function(){
+  // Theme toggle (light default)
+  var root=document.documentElement, toggle=document.getElementById('themeToggle'),
+      label=document.getElementById('themeLabel'), knob=document.getElementById('themeKnob');
+  toggle.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')!=='dark';
+    root.setAttribute('data-theme',dark?'dark':'light');
+    label.textContent=dark?'Dark':'Light';
+    knob.textContent=dark?'☾':'☀';
+    toggle.setAttribute('aria-pressed',dark?'true':'false');
+  });
+
+  // Sample countdown: ends ~2 days from first view of this session
+  var end=Date.now()+ (2*24*3600 + 7*3600 + 24*60) * 1000;
+  var d=document.getElementById('cdD'),h=document.getElementById('cdH'),
+      m=document.getElementById('cdM'),s=document.getElementById('cdS');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var left=Math.max(0,end-Date.now());
+    var sec=Math.floor(left/1000);
+    d.textContent=pad(Math.floor(sec/86400));
+    h.textContent=pad(Math.floor(sec%86400/3600));
+    m.textContent=pad(Math.floor(sec%3600/60));
+    s.textContent=pad(sec%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  // Goal selector
+  var goals=[
+    {title:'The Light & Full plan',
+     desc:'High-protein, high-fibre lunches that keep you full through the afternoon — without the heavy, sleepy feeling after eating.',
+     ticks:['Portions set for steady, sustainable progress','Protein in every box to protect muscle','No banned foods — balanced, not punishing'],
+     big:'Trial week, Light plan',
+     side:'Five weekday lunches, delivered fresh. Pause or switch plans anytime from WhatsApp.'},
+    {title:'The Protein+ plan',
+     desc:'Bigger portions with a protein anchor in every meal, timed to support training days and recovery.',
+     ticks:['Extra protein portion in every box','Carbs matched to your training days','Progress check-in with the team weekly'],
+     big:'Trial week, Protein+ plan',
+     side:'Five weekday lunches built around your training. Adjust portions anytime from WhatsApp.'},
+    {title:'The Everyday Balance plan',
+     desc:'Simply better lunches: colourful, varied and satisfying — for people who want to eat well without a strict plan.',
+     ticks:['A different cuisine across the week','Vegetables and fibre in every box','Family-friendly flavours, zero fuss'],
+     big:'Trial week, Balance plan',
+     side:'Five weekday lunches, delivered fresh. Pause or skip any week from WhatsApp.'}
+  ];
+  var tickSvg='<span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#10160b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var goalTabs=document.querySelectorAll('[data-goal]');
+  function setGoal(i){
+    var g=goals[i];
+    document.getElementById('goalTitle').textContent=g.title;
+    document.getElementById('goalDesc').textContent=g.desc;
+    document.getElementById('goalBig').textContent=g.big;
+    document.getElementById('goalSide').textContent=g.side;
+    document.getElementById('goalTicks').innerHTML=g.ticks.map(function(t){return '<li>'+tickSvg+t+'</li>';}).join('');
+    goalTabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');});
+    var sel=document.getElementById('goal');
+    if(sel) sel.selectedIndex=i;
+  }
+  goalTabs.forEach(function(b){b.addEventListener('click',function(){setGoal(+b.getAttribute('data-goal'));});});
+  setGoal(0);
+
+  // Ad format tabs
+  var adTabs=document.querySelectorAll('[data-ad]');
+  adTabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      var key=b.getAttribute('data-ad');
+      adTabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+      document.querySelectorAll('[data-adpanel]').forEach(function(p){
+        p.hidden=p.getAttribute('data-adpanel')!==key;
+      });
+    });
+  });
+
+  // WhatsApp sample button
+  document.getElementById('waBtn').addEventListener('click',function(){
+    document.getElementById('waNote').hidden=false;
+  });
+
+  // Lead form (prototype: validates, then shows the live behaviour)
+  var form=document.getElementById('leadForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name'), phone=document.getElementById('phone');
+    var nameOk=name.value.trim().length>=2;
+    var digits=phone.value.replace(/\D/g,'');
+    var phoneOk=digits.length>=9 && digits.length<=15;
+    document.getElementById('fName').classList.toggle('invalid',!nameOk);
+    document.getElementById('fPhone').classList.toggle('invalid',!phoneOk);
+    if(!nameOk){name.focus();return;}
+    if(!phoneOk){phone.focus();return;}
+    var first=name.value.trim().split(' ')[0];
+    document.getElementById('successTitle').textContent='Thanks, '+first+' — enquiry ready!';
+    document.getElementById('formFields').hidden=true;
+    document.getElementById('formSuccess').hidden=false;
+  });
+  ['name','phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(){
+      this.closest('.field').classList.remove('invalid');
+    });
+  });
+  document.getElementById('againBtn').addEventListener('click',function(){
+    form.reset(); setGoal(0);
+    document.getElementById('formSuccess').hidden=true;
+    document.getElementById('formFields').hidden=false;
+  });
+})();
+</script>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a></body>
+</html>

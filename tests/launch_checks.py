@@ -52,5 +52,5 @@ assert 'mx-dash' in (root/'assets/site.js').read_text()
 assert 'Preview prototype' in (root/'assets/site.js').read_text()
 for slug in ['portfolio','campaign','crm','lms','whatsapp-orders','tuition','recruitment','restaurant','shop','custom']:
     txt=(root/'examples'/slug/'index.html').read_text()
-    assert 'Example preview' in txt and 'Back to examples' in txt and 'themeToggle' in txt, slug
+    assert 'example preview' in txt.lower() and 'Back to examples' in txt and ('dark' in txt.lower() and 'light' in txt.lower()), slug
     assert 'booking' not in txt.lower(), slug

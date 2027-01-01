@@ -1,13 +1,986 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="LMS Preview example preview by AZ TechNova"><link rel="canonical" href="https://aztechnova.pages.dev/examples/lms/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/prototype.css?v=1"><title>LMS Preview — Example Preview · AZ TechNova</title></head>
-<body data-theme="light"><header class="top"><a class="back" href="/examples/">← Back to examples</a><span class="badge">Example preview</span>
-<button class="toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">🌙</button></header>
-<main class="wrap"><span class="kicker">LMS · Example preview</span><h1 style="font-size:clamp(2rem,5vw,3.4rem)">Learning dashboard</h1><p class="lede">A real working dashboard preview — search, add records and switch light / dark. Yours is built around your workflow.</p><div class="dash" id="main"><aside class="side"><h3>🎓 LMS</h3><a class="on" href="#main">Overview</a><a class="" href="#main">Courses</a><a class="" href="#main">Students</a><a class="" href="#main">Payments</a><a class="" href="#main">Results</a></aside><div style="display:grid;gap:18px"><div class="stats"><div class="stat"><b>342</b><span>Students</span></div><div class="stat"><b>18</b><span>Courses live</span></div><div class="stat"><b>92%</b><span>Attendance</span></div><div class="stat"><b>76%</b><span>Avg. progress</span></div></div><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="search" placeholder="Search records…" style="flex:1;min-width:180px"><button class="btn" id="addRow" type="button" style="margin:0">+ Add record</button></div></div><div class="card"><h3>Active students</h3><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:85%"></i><i style="height:92%"></i></div><p class="mut">Last 7 days</p></div><div class="card"><h3>Courses in progress</h3><p><b>Mathematics — Grade 10</b> · 82%</p><div class="prog"><i style="width:82%"></i></div><p><b>Science — Grade 11</b> · 64%</p><div class="prog"><i style="width:64%"></i></div><p><b>English — Spoken</b> · 47%</p><div class="prog"><i style="width:47%"></i></div></div><div class="card"><h3>Recent activity</h3><table><thead><tr><th>Record</th><th>Status</th><th>When</th></tr></thead><tbody><tr><td><b>Student 01</b><br><span class="mut">Fees paid</span></td><td><span class="pill ok">Paid</span></td><td>Today</td></tr><tr><td><b>Student 02</b><br><span class="mut">Assignment due</span></td><td><span class="pill warn">Pending</span></td><td>Today</td></tr><tr><td><b>Live class</b><br><span class="mut">Today 6 PM</span></td><td><span class="pill ">Scheduled</span></td><td>Today</td></tr><tr><td><b>Student 03</b><br><span class="mut">Quiz completed</span></td><td><span class="pill ok">Done</span></td><td>Yesterday</td></tr></tbody></table></div></div></div>
-<div class="cta"><span class="kicker">Preview first</span><h2>Want one like this?</h2><p>Yours is built around your business — see your preview before you pay.</p>
-<a class="btn" href="https://wa.me/94718978193?text=Hi%20AZ%20TechNova%2C%20I%20saw%20the%20lms%20example%20preview" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
-<a class="btn ghost" href="/examples/">← All examples</a></div></main>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LMS Prototype — Example Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f3;--panel:#ffffff;--panel2:#eef2ea;--ink:#10160f;--muted:#5d6a5c;--line:#dde5d8;
+  --lime:#65a30d;--lime-bright:#a3e635;--lime-soft:#ecfccb;--sidebar:#0d140c;--sidebar-ink:#e8f3e2;--sidebar-muted:#9db39a;
+  --amber:#b45309;--amber-soft:#fef3c7;--blue:#1d4ed8;--blue-soft:#dbeafe;--rose:#be123c;--rose-soft:#ffe4e6;
+  --violet:#6d28d9;--violet-soft:#ede9fe;--shadow:0 10px 30px rgba(20,40,15,.08);--radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#0a0f09;--panel:#121a11;--panel2:#1a2518;--ink:#f0f6ec;--muted:#a7b8a2;--line:#263524;
+  --lime:#a3e635;--lime-bright:#bef264;--lime-soft:#263a12;--sidebar:#070b06;--sidebar-ink:#e8f3e2;--sidebar-muted:#8fa58b;
+  --amber:#fbbf24;--amber-soft:#3a2c08;--blue:#93c5fd;--blue-soft:#172c4d;--rose:#fda4af;--rose-soft:#3d1420;
+  --violet:#c4b5fd;--violet-soft:#2c1e52;--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.preview-bar{background:#0d140c;color:#eaffd6;padding:10px 18px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;font-size:13.5px;font-weight:600;position:relative;z-index:30}
+.preview-bar .badge{background:var(--lime-bright);color:#0d140c;font-weight:800;letter-spacing:.08em;font-size:11px;padding:5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.preview-bar span{opacity:.92}
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 42px)}
+/* Sidebar */
+aside{background:var(--sidebar);color:var(--sidebar-ink);padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:calc(100vh - 42px);overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 6px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--lime-bright);display:grid;place-items:center;color:#0d140c;flex:none}
+.logo svg{width:25px;height:25px}
+.brand b{font-family:Sora,sans-serif;font-size:18px;display:block;line-height:1.1}
+.brand small{color:var(--sidebar-muted);font-size:12px;font-weight:600}
+.nav-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sidebar-muted);font-weight:800;padding:0 10px;margin-bottom:8px}
+nav{display:grid;gap:4px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:var(--sidebar-muted);padding:10px 12px;border-radius:12px;font-weight:700;font-size:14.5px}
+.nav-btn svg{width:19px;height:19px;flex:none}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-btn.active{background:var(--lime-bright);color:#0d140c}
+.nav-btn .count{margin-left:auto;background:rgba(163,230,53,.18);color:var(--lime-bright);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.nav-btn.active .count{background:#0d140c;color:var(--lime-bright)}
+.side-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px}
+.side-card b{font-size:14px}
+.side-card p{color:var(--sidebar-muted);font-size:12.5px;line-height:1.55;margin-top:5px}
+.side-user{margin-top:auto;display:flex;gap:11px;align-items:center;padding:8px 6px 0;border-top:1px solid rgba(255,255,255,.09)}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a3e635,#15803d);color:#071007;display:grid;place-items:center;font-weight:800;flex:none}
+.side-user b{font-size:14px;display:block}.side-user small{color:var(--sidebar-muted);font-weight:600}
+/* Main */
+main{padding:22px 26px 90px;max-width:1320px;width:100%;margin:0 auto;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;max-width:460px;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;min-height:44px;font-weight:600}
+.search input::placeholder{color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;position:relative;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:#e11d48;border:2px solid var(--panel)}
+.theme-btn{display:flex;align-items:center;gap:9px;border:2px solid #0d140c;background:var(--lime-bright);color:#0d140c;font-weight:800;border-radius:999px;padding:0 18px;min-height:46px;box-shadow:0 4px 0 #0d140c}
+html[data-theme="dark"] .theme-btn{border-color:var(--lime-bright);box-shadow:0 4px 0 rgba(163,230,53,.35)}
+.theme-btn svg{width:19px;height:19px}
+.view{display:none}.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.page-head h1{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin-top:6px}
+.page-head p{color:var(--muted);font-weight:600;margin-top:7px;max-width:620px;line-height:1.55}
+.btn{border:0;border-radius:999px;padding:0 20px;font-weight:800;background:var(--lime-bright);color:#0d140c;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn svg{width:17px;height:17px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:38px;padding:0 15px;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:18px}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px}
+.stat .ic svg{width:21px;height:21px}
+.ic.green{background:var(--lime-soft);color:var(--lime)}.ic.amber{background:var(--amber-soft);color:var(--amber)}
+.ic.blue{background:var(--blue-soft);color:var(--blue)}.ic.violet{background:var(--violet-soft);color:var(--violet)}
+.stat b{font-family:Sora,sans-serif;font-size:27px;display:block}
+.stat span{color:var(--muted);font-weight:700;font-size:13px}
+.stat em{font-style:normal;color:var(--lime);font-weight:800;font-size:12px;display:block;margin-top:5px}
+.grid-2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+.panel-pad{padding:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.panel-head h2{font-size:18px}
+.panel-head p{color:var(--muted);font-size:13px;font-weight:600;margin-top:3px}
+.link-btn{background:none;border:0;color:var(--lime);font-weight:800;padding:6px 4px;min-height:36px}
+/* Continue */
+.continue{display:grid;grid-template-columns:210px 1fr;overflow:hidden}
+.thumb{min-height:190px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.thumb svg{width:64px;height:64px;opacity:.95}
+.thumb::after{content:"";position:absolute;width:190px;height:190px;border:34px solid rgba(255,255,255,.14);border-radius:50%;right:-70px;bottom:-90px}
+.t-web{background:linear-gradient(135deg,#14532d,#65a30d)}.t-mkt{background:linear-gradient(135deg,#7c2d12,#ea580c)}
+.t-eng{background:linear-gradient(135deg,#1e3a8a,#0284c7)}.t-data{background:linear-gradient(135deg,#4c1d95,#9333ea)}
+.t-des{background:linear-gradient(135deg,#831843,#db2777)}.t-biz{background:linear-gradient(135deg,#134e4a,#0d9488)}
+.continue-body{padding:20px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--lime-soft);color:var(--lime)}
+.continue-body h3{font-size:20px;margin:10px 0 6px}
+.meta{color:var(--muted);font-size:13px;font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
+.progress{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--lime-bright));border-radius:99px;transition:width .4s}
+.progress-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted)}
+.progress-row b{color:var(--ink)}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* Chart */
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:var(--panel2);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--lime-bright),var(--lime));display:block}
+.bar-col span{font-size:11.5px;font-weight:800;color:var(--muted)}
+.bar-col b{font-size:11.5px}
+/* Lists */
+.list{display:grid}
+.list-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.list-item:last-child{border-bottom:0;padding-bottom:2px}.list-item:first-child{padding-top:2px}
+.date-box{width:48px;height:52px;border-radius:13px;background:var(--panel2);display:grid;place-content:center;text-align:center;flex:none}
+.date-box b{font-family:Sora,sans-serif;font-size:17px;line-height:1}.date-box span{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.list-item h3{font-size:14.5px;font-family:Manrope,sans-serif;font-weight:800}
+.list-item p{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:3px;line-height:1.45}
+.pill{margin-left:auto;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}.pill.rose{background:var(--rose-soft);color:var(--rose)}
+.pill.green{background:var(--lime-soft);color:var(--lime)}.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.rank{width:30px;height:30px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.rank.first{background:var(--lime-bright);color:#0d140c}
+.mini-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#0d140c;flex:none}
+/* Courses */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:0 16px;font-weight:800;min-height:40px}
+.chip.active{background:#0d140c;color:var(--lime-bright);border-color:#0d140c}
+html[data-theme="dark"] .chip.active{background:var(--lime-bright);color:#0d140c;border-color:var(--lime-bright)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course{overflow:hidden;display:flex;flex-direction:column}
+.course .thumb{min-height:150px}
+.course .thumb svg{width:52px;height:52px}
+.course-body{padding:17px;display:flex;flex-direction:column;flex:1}
+.course-body h3{font-size:17px;line-height:1.3;margin:9px 0 6px}
+.course-body .meta{font-size:12.5px}
+.course-foot{margin-top:auto;padding-top:14px}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;color:var(--muted);font-weight:700}
+/* Player */
+.player-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+.video{aspect-ratio:16/9;border-radius:var(--radius);background:radial-gradient(circle at 25% 20%,#365314,#0d140c 62%);color:#fff;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.video .lesson-title{position:absolute;top:18px;left:20px;right:20px}
+.video .lesson-title small{color:var(--lime-bright);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.video .lesson-title h2{font-size:clamp(19px,2.6vw,28px);margin-top:5px;max-width:520px}
+.play-btn{width:78px;height:78px;border-radius:50%;border:0;background:var(--lime-bright);color:#0d140c;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(163,230,53,.18)}
+.play-btn svg{width:32px;height:32px}
+.video-bar{position:absolute;left:20px;right:20px;bottom:18px}
+.video-track{height:7px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.video-track i{display:block;height:100%;width:0;background:var(--lime-bright);transition:width .3s linear}
+.video-times{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-top:8px;color:#d9f99d}
+.lesson{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;color:var(--ink);min-height:56px}
+.lesson:last-child{border-bottom:0}
+.check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}
+.check svg{width:14px;height:14px}
+.lesson.done .check{background:var(--lime-bright);border-color:var(--lime-bright);color:#0d140c}
+.lesson.current{background:var(--lime-soft);border-radius:12px;padding-left:10px;padding-right:10px}
+.lesson b{font-size:14px;display:block}.lesson small{color:var(--muted);font-weight:700}
+.lesson .dur{margin-left:auto;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:13px;resize:vertical;font-weight:600}
+.resource{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.resource:last-child{border:0}.resource small{display:block;color:var(--muted);font-weight:700}
+.resource .btn{margin-left:auto}
+/* Tables / assignments */
+.table-wrap{overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td b{display:block}td small{color:var(--muted);font-weight:700}
+.score{font-family:Sora,sans-serif;font-weight:800}
+/* Quiz */
+.quiz-q{padding:18px 0;border-bottom:1px solid var(--line)}
+.quiz-q:first-of-type{padding-top:4px}
+.quiz-q h3{font-size:16px;font-family:Manrope,sans-serif;font-weight:800;margin-bottom:12px}
+.options{display:grid;gap:9px}
+.option{display:flex;gap:11px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:11px 14px;font-weight:700;width:100%}
+.option .letter{width:28px;height:28px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.option.selected{border-color:var(--lime);background:var(--lime-soft)}
+.option.correct{border-color:#65a30d;background:var(--lime-soft)}
+.option.wrong{border-color:#e11d48;background:var(--rose-soft)}
+.result{display:none;margin-top:18px;padding:17px;border-radius:15px;background:var(--lime-soft);font-weight:800;line-height:1.55}
+.result.show{display:block}
+/* Certificates */
+.cert{padding:22px;position:relative;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--line);border-radius:13px;pointer-events:none}
+.cert .seal{width:56px;height:56px;border-radius:50%;background:var(--lime-bright);color:#0d140c;display:grid;place-items:center;margin-bottom:15px}
+.cert .seal svg{width:27px;height:27px}
+.cert h3{font-size:19px;margin:7px 0}.cert p{color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.55}
+/* Settings */
+.setting{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.setting:last-child{border:0}.setting b{display:block}.setting p{color:var(--muted);font-size:13px;font-weight:600;margin-top:3px;line-height:1.5}
+.switch{margin-left:auto;width:56px;height:32px;border-radius:999px;border:0;background:var(--panel2);position:relative;flex:none;min-height:32px}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
+.switch[aria-checked="true"]{background:var(--lime)}
+.switch[aria-checked="true"]::after{left:28px}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#0d140c;color:#eaffd6;border:1px solid rgba(163,230,53,.5);padding:14px 20px;border-radius:999px;font-weight:800;font-size:14px;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility 0s .3s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s,opacity .3s}
+.mobile-nav{display:none}
+.mobile-brand{display:none}
+.sheet,.sheet-scrim{display:none}
+.cert-grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+body{overflow-x:clip}
+img,svg{max-width:100%}
+.list-item>div,.panel-head>div,.resource>div{min-width:0}
+@media(max-width:1080px){
+  .shell{grid-template-columns:224px minmax(0,1fr)}
+  aside{padding:20px 13px}
+  main{padding:20px 20px 70px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .course-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.player-grid{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .shell{grid-template-columns:1fr;min-height:0}
+  aside{display:none}
+  main{padding:14px 14px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .preview-bar{font-size:12.5px;padding:9px 12px;gap:8px;line-height:1.45}
+  .preview-bar .badge{font-size:10px;padding:4px 8px}
+  /* Top bar: brand row, then full-width search */
+  .topbar{gap:10px;margin-bottom:18px}
+  .mobile-brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+  .mobile-brand .logo{width:40px;height:40px;border-radius:12px}
+  .mobile-brand .logo svg{width:22px;height:22px}
+  .mobile-brand b{font-family:Sora,sans-serif;font-size:16.5px;display:block;line-height:1.1;white-space:nowrap}
+  .mobile-brand small{color:var(--muted);font-size:11.5px;font-weight:700;display:block;white-space:nowrap}
+  .top-actions{margin-left:0;gap:8px}
+  .icon-btn{width:44px;height:44px}
+  .theme-btn{min-height:44px;padding:0 14px;font-size:14px}
+  .search{order:3;max-width:none;flex:1 1 100%;min-height:48px}
+  .search input{font-size:16px;min-height:46px}
+  /* Page heads stack; primary action goes full width */
+  .page-head{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}
+  .page-head h1{font-size:27px}
+  .page-head p{font-size:14.5px}
+  .page-head .btn{width:100%;min-height:48px}
+  .page-head .pill{align-self:flex-start;margin-left:0}
+  .btn{min-height:46px}
+  .btn.small{min-height:44px}
+  .link-btn{min-height:44px}
+  /* Stats: two-up */
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:15px}
+  .stat .ic{width:38px;height:38px;margin-bottom:10px}
+  .stat b{font-size:23px}
+  .stat span{font-size:12.5px}
+  .panel-pad{padding:16px}
+  .panel-head{flex-wrap:wrap}
+  .panel-head h2{font-size:16.5px}
+  .panel-head .pill{margin-left:0}
+  /* Continue / courses stack */
+  .continue{grid-template-columns:1fr}
+  .continue .thumb{min-height:128px}
+  .continue .thumb svg{width:48px;height:48px}
+  .continue-body{padding:16px}
+  .continue-body h3{font-size:18px}
+  .course-grid{grid-template-columns:1fr}
+  .course .thumb{min-height:138px}
+  .course-body{padding:16px}
+  .row-actions{gap:9px}
+  .row-actions .btn{flex:1}
+  .chips{gap:8px;margin-bottom:14px}
+  .chip{min-height:44px;padding:0 14px;font-size:13.5px}
+  /* Chart + lists */
+  .bars{height:132px;gap:5px}
+  .bar{max-width:30px}
+  .bar-col b,.bar-col span{font-size:10.5px}
+  .list-item{gap:10px}
+  .list-item h3,.list-item p{overflow-wrap:break-word}
+  .date-box{width:44px;height:48px}
+  /* Player */
+  .video .lesson-title{top:12px;left:14px;right:14px}
+  .video .lesson-title h2{font-size:18px}
+  .play-btn{width:62px;height:62px;box-shadow:0 0 0 10px rgba(163,230,53,.18)}
+  .play-btn svg{width:26px;height:26px}
+  .video-bar{left:14px;right:14px;bottom:12px}
+  .lesson{padding:12px 2px}
+  .lesson.current{padding-left:9px;padding-right:9px}
+  .lesson>span:nth-child(2){min-width:0}
+  .lesson b{overflow-wrap:break-word}
+  textarea{font-size:16px}
+  .resource{gap:10px}
+  .resource>div{flex:1}
+  .resource .btn{flex:none}
+  /* Quiz */
+  .option{min-height:52px;padding:12px 13px}
+  /* Tables become labelled cards */
+  .table-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody{display:grid;gap:12px}
+  tr{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  td{border:0;padding:7px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0!important;text-align:right}
+  td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;flex:none}
+  td:first-child{display:block;text-align:left;padding-top:2px;font-size:15.5px}
+  td:first-child::before{display:none}
+  td:last-child{padding-bottom:2px}
+  td .pill{margin-left:0}
+  td .progress{flex:1}
+  td.action{display:block;padding-top:10px}
+  td.action::before{display:none}
+  td.action .btn{width:100%;min-height:46px}
+  td.action>span{display:block;text-align:center}
+  td.empty-cell{display:block;text-align:center}
+  td.empty-cell::before{display:none}
+  /* Certificates + settings */
+  .cert{padding:20px}
+  .setting{gap:12px}
+  #view-settings .list-item{flex-wrap:wrap}
+  /* Bottom tab bar */
+  .mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0d140c;border-radius:20px;padding:8px;z-index:50;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .mobile-nav button{background:none;border:0;color:#9db39a;display:grid;place-items:center;gap:3px;font-size:10.5px;font-weight:800;border-radius:14px;padding:7px 2px;min-height:54px}
+  .mobile-nav button svg{width:20px;height:20px}
+  .mobile-nav button.active{background:var(--lime-bright);color:#0d140c}
+  /* "More" sheet: every section reachable on a phone */
+  .sheet-scrim{position:fixed;inset:0;background:rgba(5,10,5,.52);z-index:48}
+  .sheet-scrim.open{display:block}
+  .sheet{position:fixed;left:10px;right:10px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:16px;z-index:55;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .sheet.open{display:block;animation:sheetIn .25s ease}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .sheet h2{font-size:15px;margin-bottom:12px}
+  .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .sheet-grid button{display:grid;place-items:center;gap:6px;padding:13px 4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:15px;font-weight:800;font-size:12px;min-height:72px}
+  .sheet-grid button svg{width:21px;height:21px;color:var(--lime)}
+  .sheet-grid button.active{background:var(--lime-bright);color:#0d140c;border-color:var(--lime-bright)}
+  .sheet-grid button.active svg{color:#0d140c}
+  .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100vw - 28px)}
+}
+@media(max-width:430px){
+  .mobile-brand small{display:none}
+  .stat{padding:13px}
+  .stat b{font-size:21px}
+  .sheet-grid button{font-size:11.5px;min-height:68px}
+}
+@media(max-width:360px){
+  .theme-btn span{display:none}
+  .theme-btn{padding:0 13px}
+}
+</style>
+</head>
+<body>
+<div class="preview-bar"><span class="badge">Example Preview</span><span>Prototype LMS dashboard with sample data — your institute name, courses and students replace this.</span></div>
 
-<div class="toast" id="toast" role="status"></div><script src="/assets/prototype.js?v=1"></script></body></html>
+<div class="shell">
+  <aside aria-label="LMS navigation">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
+      <div><b>BrightLearn</b><small>Learning Management System</small></div>
+    </div>
+    <div>
+      <div class="nav-label">Learn</div>
+      <nav id="sideNav"></nav>
+    </div>
+    <div class="side-card">
+      <b>Weekly goal</b>
+      <p>4 of 5 study sessions done. One more session keeps your 12-day streak.</p>
+      <div class="progress" style="background:rgba(255,255,255,.14)"><i style="width:80%"></i></div>
+      <p style="color:var(--lime-bright);font-weight:800">80% complete</p>
+    </div>
+    <div class="side-user">
+      <div class="avatar">NS</div>
+      <div><b>Nimal Silva</b><small>Student · Batch 2026-A</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="mobile-brand">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
+        <div><b>BrightLearn</b><small>Nimal Silva · Batch 2026-A</small></div>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="globalSearch" type="search" placeholder="Search courses…" aria-label="Search courses">
+      </label>
+      <div class="top-actions">
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Student dashboard</div>
+          <h1>Good morning, Nimal 👋</h1>
+          <p>Pick up where you left off, check deadlines, and see how your learning is progressing this week.</p>
+        </div>
+        <button class="btn" data-goto="player">Continue lesson
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+
+      <div class="stats">
+        <div class="card stat"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><b>6</b><span>Enrolled courses</span><em>2 finishing this month</em></div>
+        <div class="card stat"><div class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></div><b id="statLessons">148</b><span>Lessons completed</span><em>+9 this week</em></div>
+        <div class="card stat"><div class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.4 1-1 1.2C7.9 18.6 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.4 1 1 1.2 1.1.4 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><b>86%</b><span>Average quiz score</span><em>+4% vs last month</em></div>
+        <div class="card stat"><div class="ic violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.9 13 5 13 2c-3 2-5 4.8-5 8-1-.5-1.8-1.3-2.3-2.5C5 9 5 10.5 5 12c0 5.5 3 10 7 10Z"/></svg></div><b>12 days</b><span>Study streak</span><em>Personal best</em></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="stack">
+          <article class="card continue">
+            <div class="thumb t-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+            <div class="continue-body">
+              <span class="tag">Continue learning</span>
+              <h3>Web Development Foundations</h3>
+              <div class="meta"><span>Lesson 24 · Building responsive layouts</span><span>18 min left</span></div>
+              <div class="progress"><i id="continueBar" style="width:68%"></i></div>
+              <div class="progress-row"><span>Course progress</span><b id="continuePct">68%</b></div>
+              <div class="row-actions">
+                <button class="btn small" data-goto="player">Resume lesson</button>
+                <button class="btn small ghost" data-goto="courses">All courses</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Study activity</h2><p>Minutes studied each day this week</p></div><span class="pill green">5h 40m total</span></div>
+            <div class="bars" id="weekBars" aria-label="Weekly study chart"></div>
+          </article>
+
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Course progress</h2><p>Your active courses at a glance</p></div><button class="link-btn" data-goto="courses">View all →</button></div>
+            <div class="list" id="progressList"></div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Upcoming deadlines</h2><p>Assignments &amp; quizzes</p></div></div>
+            <div class="list">
+              <div class="list-item"><div class="date-box"><b>04</b><span>Jan</span></div><div><h3>Responsive layout project</h3><p>Web Development · Due 11:59 PM</p></div><span class="pill rose">2 days</span></div>
+              <div class="list-item"><div class="date-box"><b>06</b><span>Jan</span></div><div><h3>Marketing funnel quiz</h3><p>Digital Marketing · 20 questions</p></div><span class="pill amber">4 days</span></div>
+              <div class="list-item"><div class="date-box"><b>09</b><span>Jan</span></div><div><h3>Speaking practice recording</h3><p>English Communication</p></div><span class="pill blue">7 days</span></div>
+            </div>
+            <div class="row-actions"><button class="btn small ghost" data-goto="assignments">Open assignments</button></div>
+          </article>
+
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Announcements</h2><p>From your instructors</p></div></div>
+            <div class="list">
+              <div class="list-item"><div class="mini-av" style="background:#d9f99d">KP</div><div><h3>Live Q&amp;A this Saturday</h3><p>Kasun Perera · Web Development — bring your project questions, 10:00 AM.</p></div></div>
+              <div class="list-item"><div class="mini-av" style="background:#fed7aa">AR</div><div><h3>New lesson added</h3><p>Amaya Fernando · “Reading campaign reports” is now in Digital Marketing.</p></div></div>
+              <div class="list-item"><div class="mini-av" style="background:#bfdbfe">IO</div><div><h3>Institute notice</h3><p>Certificates for the December batch are ready to download.</p></div></div>
+            </div>
+          </article>
+
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Class leaderboard</h2><p>Batch 2026-A · this week</p></div></div>
+            <div class="list">
+              <div class="list-item"><div class="rank first">1</div><div><h3>Sanduni Perera</h3><p>1,240 points</p></div><span class="pill green">Top</span></div>
+              <div class="list-item"><div class="rank">2</div><div><h3>Nimal Silva (you)</h3><p>1,185 points</p></div></div>
+              <div class="list-item"><div class="rank">3</div><div><h3>Ravindu Fernando</h3><p>1,090 points</p></div></div>
+              <div class="list-item"><div class="rank">4</div><div><h3>Tharushi Bandara</h3><p>1,015 points</p></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="view" id="view-courses">
+      <div class="page-head"><div><div class="eyebrow">My learning</div><h1>My courses</h1><p>Every enrolled course with progress, instructor and next lesson. Use search or a category to filter.</p></div></div>
+      <div class="chips" id="catChips"></div>
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- PLAYER -->
+    <section class="view" id="view-player">
+      <div class="page-head"><div><div class="eyebrow">Web Development Foundations</div><h1>Lesson player</h1><p>Video lessons, curriculum, notes and downloadable resources in one place.</p></div>
+      <button class="btn ghost" data-goto="courses">← Back to courses</button></div>
+      <div class="player-grid">
+        <div class="stack">
+          <div class="video">
+            <div class="lesson-title"><small>Module 5 · Lesson 24</small><h2 id="videoTitle">Building responsive layouts</h2></div>
+            <button class="play-btn" id="playBtn" aria-label="Play or pause lesson">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="video-bar">
+              <div class="video-track"><i id="videoProgress"></i></div>
+              <div class="video-times"><span id="videoTime">00:00</span><span>18:24 · HD · Subtitles on</span></div>
+            </div>
+          </div>
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>About this lesson</h2><p>Kasun Perera · Web Development Foundations</p></div><span class="pill green">Module 5</span></div>
+            <p style="color:var(--muted);font-weight:600;line-height:1.7">Learn how a layout adapts from phone to desktop: flexible grids, breakpoints, and testing at real device widths. By the end you will rebuild the sample page so it works cleanly at every size.</p>
+            <div class="row-actions">
+              <button class="btn small" id="markDoneBtn">Mark lesson complete</button>
+              <button class="btn small ghost" id="nextLessonBtn">Next lesson →</button>
+            </div>
+          </article>
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>My notes</h2><p>Saved with this lesson in the full system</p></div></div>
+            <textarea id="notes" placeholder="Write your notes for this lesson…">Breakpoints: design phone-first, then widen. Test at 360px, 768px and 1280px.</textarea>
+            <div class="row-actions"><button class="btn small ghost" id="saveNotesBtn">Save notes</button></div>
+          </article>
+        </div>
+        <div class="stack">
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Curriculum</h2><p id="curriculumMeta">Module 5 · Responsive design</p></div></div>
+            <div id="lessonList"></div>
+          </article>
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Resources</h2><p>Files for this module</p></div></div>
+            <div class="resource"><span>📄</span><div>Responsive layout cheatsheet<small>PDF · 2 pages</small></div><button class="btn small ghost dl-btn">Download</button></div>
+            <div class="resource"><span>🗂️</span><div>Starter project files<small>ZIP · practice code</small></div><button class="btn small ghost dl-btn">Download</button></div>
+            <div class="resource"><span>🔗</span><div>Further reading list<small>5 links</small></div><button class="btn small ghost dl-btn">Open</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section class="view" id="view-assignments">
+      <div class="page-head"><div><div class="eyebrow">Coursework</div><h1>Assignments</h1><p>Due dates, submission status and instructor feedback for every assignment.</p></div></div>
+      <div class="chips" id="assignChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="pending">To submit</button>
+        <button class="chip" data-filter="submitted">Submitted</button>
+        <button class="chip" data-filter="graded">Graded</button>
+      </div>
+      <div class="card table-wrap"><table>
+        <thead><tr><th>Assignment</th><th>Course</th><th>Due</th><th>Status</th><th>Score</th><th></th></tr></thead>
+        <tbody id="assignBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="view-quiz">
+      <div class="page-head"><div><div class="eyebrow">Digital Marketing · Module 3</div><h1>Quiz: Marketing funnels</h1><p>Try the sample quiz — pick an answer for each question, then check your score.</p></div>
+      <span class="pill amber" style="font-size:12.5px;padding:8px 13px">⏱ Suggested time: 5 minutes</span></div>
+      <div class="grid-2">
+        <article class="card panel-pad">
+          <div id="quizBox"></div>
+          <div class="row-actions">
+            <button class="btn" id="checkQuizBtn">Check answers</button>
+            <button class="btn ghost" id="resetQuizBtn">Try again</button>
+          </div>
+          <div class="result" id="quizResult" role="status"></div>
+        </article>
+        <div class="stack">
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>Your quiz history</h2><p>Recent attempts</p></div></div>
+            <div class="list">
+              <div class="list-item"><div><h3>Social media basics</h3><p>Digital Marketing · 28 Dec</p></div><span class="pill green">92%</span></div>
+              <div class="list-item"><div><h3>HTML &amp; CSS essentials</h3><p>Web Development · 21 Dec</p></div><span class="pill green">88%</span></div>
+              <div class="list-item"><div><h3>Excel formulas</h3><p>Data &amp; Excel · 14 Dec</p></div><span class="pill amber">74%</span></div>
+              <div class="list-item"><div><h3>Grammar check 4</h3><p>English Communication · 07 Dec</p></div><span class="pill green">90%</span></div>
+            </div>
+          </article>
+          <article class="card panel-pad">
+            <div class="panel-head"><div><h2>How quizzes work</h2></div></div>
+            <p style="color:var(--muted);font-weight:600;line-height:1.7">Timed or untimed, multiple choice, true/false and short answers. Students see instant results, instructors see every attempt and class averages.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADES -->
+    <section class="view" id="view-grades">
+      <div class="page-head"><div><div class="eyebrow">Progress</div><h1>Grades &amp; progress</h1><p>Scores across quizzes and assignments, course by course.</p></div></div>
+      <div class="stats">
+        <div class="card stat"><b>86%</b><span>Overall average</span><em>Grade A−</em></div>
+        <div class="card stat"><b>24</b><span>Quizzes taken</span><em>Best score 98%</em></div>
+        <div class="card stat"><b>17</b><span>Assignments graded</span><em>3 awaiting feedback</em></div>
+        <div class="card stat"><b>#2</b><span>Batch rank</span><em>of 48 students</em></div>
+      </div>
+      <div class="card table-wrap"><table>
+        <thead><tr><th>Course</th><th>Progress</th><th>Quiz average</th><th>Assignments</th><th>Grade</th></tr></thead>
+        <tbody id="gradesBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="view" id="view-certificates">
+      <div class="page-head"><div><div class="eyebrow">Achievements</div><h1>Certificates</h1><p>Downloadable certificates with a verification code for completed courses.</p></div></div>
+      <div class="course-grid cert-grid">
+        <article class="card cert">
+          <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div>
+          <span class="tag">Completed · Dec 2026</span>
+          <h3>Computer Fundamentals</h3>
+          <p>Awarded to Nimal Silva<br>Verify code: BL-2026-4815</p>
+          <div class="row-actions"><button class="btn small dl-btn">Download PDF</button></div>
+        </article>
+        <article class="card cert">
+          <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div>
+          <span class="tag">Completed · Nov 2026</span>
+          <h3>English for Beginners</h3>
+          <p>Awarded to Nimal Silva<br>Verify code: BL-2026-3902</p>
+          <div class="row-actions"><button class="btn small dl-btn">Download PDF</button></div>
+        </article>
+        <article class="card cert">
+          <div class="seal" style="background:var(--panel2);color:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <span class="tag" style="background:var(--amber-soft);color:var(--amber)">In progress · 68%</span>
+          <h3>Web Development Foundations</h3>
+          <p>Finish the remaining 12 lessons and the final project to earn this certificate.</p>
+          <div class="row-actions"><button class="btn small ghost" data-goto="player">Continue course</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STUDENTS / INSTRUCTOR -->
+    <section class="view" id="view-students">
+      <div class="page-head"><div><div class="eyebrow">Instructor view</div><h1>Students &amp; batches</h1><p>The same system from the instructor side: enrolments, progress and who needs attention.</p></div>
+      <button class="btn" id="addStudentBtn">+ Add student</button></div>
+      <div class="stats">
+        <div class="card stat"><b>1,284</b><span>Total students</span><em>+96 this term</em></div>
+        <div class="card stat"><b>24</b><span>Active courses</span><em>6 instructors</em></div>
+        <div class="card stat"><b>78%</b><span>Avg. completion</span><em>+5% this term</em></div>
+        <div class="card stat"><b>312</b><span>Certificates issued</span><em>All verifiable</em></div>
+      </div>
+      <div class="card table-wrap"><table>
+        <thead><tr><th>Student</th><th>Batch</th><th>Course</th><th>Progress</th><th>Last active</th><th>Status</th></tr></thead>
+        <tbody id="studentsBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="page-head"><div><div class="eyebrow">Account</div><h1>Settings</h1><p>Profile, notifications and appearance — including the light / dark theme.</p></div></div>
+      <div class="grid-2">
+        <article class="card panel-pad">
+          <div class="panel-head"><div><h2>Profile</h2><p>Shown to instructors and classmates</p></div></div>
+          <div class="list-item" style="border:0"><div class="avatar" style="width:56px;height:56px;font-size:18px">NS</div>
+            <div><h3 style="font-size:17px">Nimal Silva</h3><p>Student · Batch 2026-A<br>nimal.s@example.com</p></div>
+            <button class="btn small ghost" style="margin-left:auto" id="editProfileBtn">Edit</button></div>
+          <div class="setting"><div><b>Dark theme</b><p>Switch the whole dashboard between light and dark.</p></div>
+            <button class="switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Dark theme"></button></div>
+          <div class="setting"><div><b>Lesson reminders</b><p>A gentle nudge when you have not studied for 2 days.</p></div>
+            <button class="switch pref" role="switch" aria-checked="true" aria-label="Lesson reminders"></button></div>
+          <div class="setting"><div><b>Deadline alerts</b><p>Notify 2 days before an assignment is due.</p></div>
+            <button class="switch pref" role="switch" aria-checked="true" aria-label="Deadline alerts"></button></div>
+          <div class="setting"><div><b>Weekly progress report</b><p>Your study summary every Sunday evening.</p></div>
+            <button class="switch pref" role="switch" aria-checked="false" aria-label="Weekly progress report"></button></div>
+        </article>
+        <article class="card panel-pad">
+          <div class="panel-head"><div><h2>What this system includes</h2><p>For institutes, tuition classes &amp; training centres</p></div></div>
+          <div class="list">
+            <div class="list-item"><div><h3>🎬 Video lessons &amp; curriculum</h3><p>Modules, lessons, notes and downloadable resources.</p></div></div>
+            <div class="list-item"><div><h3>📝 Assignments &amp; quizzes</h3><p>Submissions, auto-marked quizzes, feedback and grades.</p></div></div>
+            <div class="list-item"><div><h3>👥 Students &amp; batches</h3><p>Enrolments, progress tracking and instructor dashboards.</p></div></div>
+            <div class="list-item"><div><h3>🏅 Certificates</h3><p>Automatic certificates with verification codes.</p></div></div>
+            <div class="list-item"><div><h3>📱 Works on any device</h3><p>Phone, tablet and computer — light and dark themes.</p></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="LMS sections"></nav>
+<div class="sheet-scrim" id="sheetScrim"></div>
+<div class="sheet" id="moreSheet" role="dialog" aria-label="All LMS sections">
+  <h2>All sections</h2>
+  <div class="sheet-grid" id="sheetGrid"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var ICONS={
+ dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ courses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+ player:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>',
+ assignments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>',
+ quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+ grades:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg>',
+ certificates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>',
+ students:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+ settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1Z"/></svg>'
+};
+var NAV=[
+ {id:'dashboard',label:'Dashboard'},
+ {id:'courses',label:'My Courses',count:'6'},
+ {id:'player',label:'Lesson Player'},
+ {id:'assignments',label:'Assignments',count:'3'},
+ {id:'quiz',label:'Quizzes'},
+ {id:'grades',label:'Grades'},
+ {id:'certificates',label:'Certificates'},
+ {id:'students',label:'Students'},
+ {id:'settings',label:'Settings'}
+];
+var COURSES=[
+ {title:'Web Development Foundations',cat:'Technology',inst:'Kasun Perera',lessons:38,done:26,cls:'t-web',icon:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',next:'Building responsive layouts',quiz:88,assign:'5/6',grade:'A−'},
+ {title:'Digital Marketing Essentials',cat:'Marketing',inst:'Amaya Fernando',lessons:30,done:17,cls:'t-mkt',icon:'<path d="m3 11 18-7-4 16-5-6-4 3v-4L3 11Z"/>',next:'Reading campaign reports',quiz:91,assign:'4/5',grade:'A'},
+ {title:'English Communication',cat:'Language',inst:'Sarah Mitchell',lessons:42,done:33,cls:'t-eng',icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',next:'Speaking with confidence',quiz:90,assign:'8/8',grade:'A'},
+ {title:'Data & Excel for Work',cat:'Technology',inst:'Ruwan Dias',lessons:26,done:9,cls:'t-data',icon:'<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/>',next:'Pivot tables step by step',quiz:74,assign:'2/4',grade:'B'},
+ {title:'Graphic Design Basics',cat:'Design',inst:'Nethmi Karunaratne',lessons:28,done:21,cls:'t-des',icon:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-6.5 0-2-1.6-3-3.5-3H12a3 3 0 0 1-3-3c0-.8.3-1.5.8-2"/>',next:'Colour theory in practice',quiz:85,assign:'6/7',grade:'A−'},
+ {title:'Business Management Intro',cat:'Business',inst:'Dinesh Rajapaksa',lessons:24,done:5,cls:'t-biz',icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',next:'Planning and goal setting',quiz:81,assign:'1/3',grade:'B+'}
+];
+var LESSONS=[
+ {t:'Why responsive design matters',d:'09:12',done:true},
+ {t:'Flexible grids and units',d:'14:05',done:true},
+ {t:'Breakpoints that make sense',d:'12:48',done:true},
+ {t:'Building responsive layouts',d:'18:24',done:false,current:true},
+ {t:'Images that adapt',d:'11:30',done:false},
+ {t:'Testing on real devices',d:'10:16',done:false},
+ {t:'Module project: rebuild a page',d:'Assignment',done:false}
+];
+var ASSIGNMENTS=[
+ {t:'Responsive layout project',c:'Web Development',due:'04 Jan 2027',status:'pending',score:'—'},
+ {t:'Speaking practice recording',c:'English Communication',due:'09 Jan 2027',status:'pending',score:'—'},
+ {t:'Brand poster design',c:'Graphic Design',due:'12 Jan 2027',status:'pending',score:'—'},
+ {t:'Social media content plan',c:'Digital Marketing',due:'28 Dec 2026',status:'submitted',score:'Awaiting'},
+ {t:'Sales report with pivot tables',c:'Data & Excel',due:'20 Dec 2026',status:'graded',score:'82%'},
+ {t:'Personal portfolio page',c:'Web Development',due:'15 Dec 2026',status:'graded',score:'94%'},
+ {t:'Business plan outline',c:'Business Management',due:'10 Dec 2026',status:'graded',score:'88%'}
+];
+var QUIZ=[
+ {q:'1. What is the first stage of a marketing funnel?',opts:['Purchase','Awareness','Loyalty','Referral'],a:1},
+ {q:'2. A campaign page mainly exists to…',opts:['List every product','Convert visitors into leads','Replace social media','Show company history'],a:1},
+ {q:'3. Which metric shows how many visitors took action?',opts:['Impressions','Reach','Conversion rate','Followers'],a:2}
+];
+var STUDENTS=[
+ {n:'Sanduni Perera',b:'2026-A',c:'Web Development',p:92,last:'Today',s:'On track',col:'#d9f99d'},
+ {n:'Nimal Silva',b:'2026-A',c:'Web Development',p:68,last:'Today',s:'On track',col:'#a3e635'},
+ {n:'Ravindu Fernando',b:'2026-A',c:'Digital Marketing',p:74,last:'Yesterday',s:'On track',col:'#fed7aa'},
+ {n:'Tharushi Bandara',b:'2026-B',c:'English Communication',p:81,last:'2 days ago',s:'On track',col:'#bfdbfe'},
+ {n:'Mohamed Rizwan',b:'2026-B',c:'Data & Excel',p:34,last:'9 days ago',s:'Needs attention',col:'#fecdd3'},
+ {n:'Chamari Wickrama',b:'2026-C',c:'Graphic Design',p:57,last:'3 days ago',s:'On track',col:'#e9d5ff'}
+];
+function $(s){return document.querySelector(s)}
+function pct(c){return Math.round(c.done/c.lessons*100)}
+var toastTimer;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2800)}
+
+/* Navigation */
+var MORE_IDS=['quiz','grades','certificates','students','settings'];
+var MORE_ICON='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg>';
+function buildNav(){
+  $('#sideNav').innerHTML=NAV.map(function(n){
+    return '<button class="nav-btn'+(n.id==='dashboard'?' active':'')+'" data-goto="'+n.id+'">'+ICONS[n.id]+n.label+(n.count?'<span class="count">'+n.count+'</span>':'')+'</button>';
+  }).join('');
+  var mobile=['dashboard','courses','player','assignments'];
+  $('#mobileNav').innerHTML=mobile.map(function(id){
+    var n=NAV.filter(function(x){return x.id===id})[0];
+    return '<button data-goto="'+id+'" class="'+(id==='dashboard'?'active':'')+'">'+ICONS[id]+'<span>'+n.label.replace('My ','').replace('Lesson ','')+'</span></button>';
+  }).join('')+'<button id="moreBtn" aria-expanded="false" aria-controls="moreSheet">'+MORE_ICON+'<span>More</span></button>';
+  $('#sheetGrid').innerHTML=NAV.map(function(n){
+    return '<button data-goto="'+n.id+'" class="'+(n.id==='dashboard'?'active':'')+'">'+ICONS[n.id]+'<span>'+n.label+'</span></button>';
+  }).join('');
+}
+function closeSheet(){
+  $('#moreSheet').classList.remove('open');
+  $('#sheetScrim').classList.remove('open');
+  var m=$('#moreBtn');if(m)m.setAttribute('aria-expanded','false');
+}
+function goto(id){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+id)});
+  document.querySelectorAll('#sideNav .nav-btn,#sheetGrid button,#mobileNav button[data-goto]').forEach(function(b){
+    b.classList.toggle('active',b.dataset.goto===id);
+  });
+  var m=$('#moreBtn');if(m)m.classList.toggle('active',MORE_IDS.indexOf(id)>-1);
+  closeSheet();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#moreBtn')){
+    var open=$('#moreSheet').classList.toggle('open');
+    $('#sheetScrim').classList.toggle('open',open);
+    $('#moreBtn').setAttribute('aria-expanded',open?'true':'false');
+    return;
+  }
+  if(e.target.id==='sheetScrim'){closeSheet();return}
+  var b=e.target.closest('[data-goto]');if(b)goto(b.dataset.goto);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+/* Theme */
+var MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>';
+var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function setTheme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#themeLabel').textContent=dark?'Light mode':'Dark mode';
+  $('#themeIcon').innerHTML=dark?SUN:MOON;
+  $('#themeSwitch').setAttribute('aria-checked',dark?'true':'false');
+}
+$('#themeBtn').addEventListener('click',function(){
+  var dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);
+  toast(dark?'🌙 Dark theme on':'☀️ Light theme on');
+});
+$('#themeSwitch').addEventListener('click',function(){
+  setTheme(document.documentElement.dataset.theme!=='dark');
+});
+if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)setTheme(true);
+
+/* Dashboard chart + progress */
+(function(){
+  var days=[['Mon',35],['Tue',50],['Wed',25],['Thu',65],['Fri',45],['Sat',80],['Sun',40]];
+  var max=80;
+  $('#weekBars').innerHTML=days.map(function(d){
+    return '<div class="bar-col"><b>'+d[1]+'m</b><div class="bar" style="height:105px"><i style="height:'+Math.round(d[1]/max*100)+'%"></i></div><span>'+d[0]+'</span></div>';
+  }).join('');
+  $('#progressList').innerHTML=COURSES.slice(0,4).map(function(c){
+    return '<div class="list-item"><div style="flex:1;min-width:0"><h3>'+c.title+'</h3><p>Next: '+c.next+'</p>'+
+    '<div class="progress" style="margin:9px 0 0"><i style="width:'+pct(c)+'%"></i></div></div><span class="pill green">'+pct(c)+'%</span></div>';
+  }).join('');
+})();
+
+/* Courses */
+var activeCat='All',searchTerm='';
+function renderChips(){
+  var cats=['All'].concat(COURSES.map(function(c){return c.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+  $('#catChips').innerHTML=cats.map(function(c){
+    return '<button class="chip'+(c===activeCat?' active':'')+'" data-cat="'+c+'">'+c+'</button>';
+  }).join('');
+}
+function renderCourses(){
+  var list=COURSES.filter(function(c){
+    return (activeCat==='All'||c.cat===activeCat)&&
+      (c.title+' '+c.inst+' '+c.cat).toLowerCase().indexOf(searchTerm.toLowerCase())>-1;
+  });
+  $('#courseGrid').innerHTML=list.length?list.map(function(c){
+    return '<article class="card course"><div class="thumb '+c.cls+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+c.icon+'</svg></div>'+
+    '<div class="course-body"><span class="tag">'+c.cat+'</span><h3>'+c.title+'</h3>'+
+    '<div class="meta"><span>👤 '+c.inst+'</span><span>'+c.done+'/'+c.lessons+' lessons</span></div>'+
+    '<div class="course-foot"><div class="progress"><i style="width:'+pct(c)+'%"></i></div>'+
+    '<div class="progress-row"><span>Next: '+c.next+'</span><b>'+pct(c)+'%</b></div>'+
+    '<div class="row-actions"><button class="btn small" data-goto="player">Continue</button>'+
+    '<button class="btn small ghost" data-goto="grades">Grades</button></div></div></div></article>';
+  }).join(''):'<div class="card empty">No courses match “'+searchTerm+'”. Try another search.</div>';
+}
+$('#catChips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-cat]');if(!b)return;activeCat=b.dataset.cat;renderChips();renderCourses();
+});
+$('#globalSearch').addEventListener('input',function(e){
+  searchTerm=e.target.value.trim();renderCourses();
+  if(searchTerm&&!$('#view-courses').classList.contains('active'))goto('courses');
+});
+
+/* Player */
+var playing=false,elapsed=0,playTimer=null,currentLesson=3;
+function renderLessons(){
+  $('#lessonList').innerHTML=LESSONS.map(function(l,i){
+    return '<button class="lesson'+(l.done?' done':'')+(i===currentLesson?' current':'')+'" data-lesson="'+i+'">'+
+    '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>'+
+    '<span><b>'+(i+1)+'. '+l.t+'</b><small>'+(l.done?'Completed':i===currentLesson?'Now playing':'Not started')+'</small></span>'+
+    '<span class="dur">'+l.d+'</span></button>';
+  }).join('');
+  var done=LESSONS.filter(function(l){return l.done}).length;
+  $('#curriculumMeta').textContent='Module 5 · '+done+' of '+LESSONS.length+' lessons complete';
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setPlaying(on){
+  playing=on;
+  $('#playIcon').innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+  clearInterval(playTimer);
+  if(on){playTimer=setInterval(function(){
+    elapsed=Math.min(elapsed+4,18*60+24);
+    $('#videoProgress').style.width=(elapsed/(18*60+24)*100)+'%';
+    $('#videoTime').textContent=fmt(elapsed);
+    if(elapsed>=18*60+24){setPlaying(false);toast('Lesson finished — mark it complete ✓')}
+  },300)}
+}
+$('#playBtn').addEventListener('click',function(){setPlaying(!playing)});
+$('#lessonList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lesson]');if(!b)return;
+  currentLesson=+b.dataset.lesson;elapsed=0;
+  $('#videoProgress').style.width='0';$('#videoTime').textContent='00:00';
+  $('#videoTitle').textContent=LESSONS[currentLesson].t;
+  renderLessons();setPlaying(true);
+});
+$('#markDoneBtn').addEventListener('click',function(){
+  if(!LESSONS[currentLesson].done){
+    LESSONS[currentLesson].done=true;
+    var c=COURSES[0];if(c.done<c.lessons)c.done++;
+    $('#continueBar').style.width=pct(c)+'%';$('#continuePct').textContent=pct(c)+'%';
+    $('#statLessons').textContent=+$('#statLessons').textContent+1;
+    renderLessons();renderCourses();
+    toast('✓ Lesson complete — course progress '+pct(c)+'%');
+  }else toast('Already marked complete ✓');
+});
+$('#nextLessonBtn').addEventListener('click',function(){
+  if(currentLesson<LESSONS.length-1){
+    currentLesson++;elapsed=0;$('#videoProgress').style.width='0';$('#videoTime').textContent='00:00';
+    $('#videoTitle').textContent=LESSONS[currentLesson].t;renderLessons();setPlaying(true);
+  }else toast('That was the last lesson in this module 🎉');
+});
+$('#saveNotesBtn').addEventListener('click',function(){toast('Notes saved with this lesson ✓')});
+
+/* Assignments */
+var assignFilter='all';
+function renderAssignments(){
+  var labels={pending:['To submit','amber'],submitted:['Submitted','blue'],graded:['Graded','green']};
+  var list=ASSIGNMENTS.filter(function(a){return assignFilter==='all'||a.status===assignFilter});
+  $('#assignBody').innerHTML=list.length?list.map(function(a){
+    var i=ASSIGNMENTS.indexOf(a);
+    return '<tr><td><b>'+a.t+'</b></td><td data-label="Course">'+a.c+'</td><td data-label="Due">'+a.due+'</td>'+
+    '<td data-label="Status"><span class="pill '+labels[a.status][1]+'">'+labels[a.status][0]+'</span></td>'+
+    '<td class="score" data-label="Score">'+a.score+'</td>'+
+    '<td class="action">'+(a.status==='pending'?'<button class="btn small" data-submit="'+i+'">Submit</button>':
+      a.status==='graded'?'<button class="btn small ghost" data-feedback="'+i+'">Feedback</button>':'<span style="color:var(--muted);font-weight:700">In review</span>')+'</td></tr>';
+  }).join(''):'<tr><td colspan="6" class="empty-cell" style="color:var(--muted);font-weight:700;padding:32px">Nothing here right now.</td></tr>';
+}
+$('#assignChips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-filter]');if(!b)return;
+  assignFilter=b.dataset.filter;
+  document.querySelectorAll('#assignChips .chip').forEach(function(c){c.classList.toggle('active',c===b)});
+  renderAssignments();
+});
+$('#assignBody').addEventListener('click',function(e){
+  var s=e.target.closest('[data-submit]'),f=e.target.closest('[data-feedback]');
+  if(s){ASSIGNMENTS[+s.dataset.submit].status='submitted';ASSIGNMENTS[+s.dataset.submit].score='Awaiting';renderAssignments();toast('Assignment submitted ✓ Instructor notified')}
+  if(f)toast('Instructor feedback: “Strong work — small fixes noted.”');
+});
+
+/* Quiz */
+var answers=[-1,-1,-1],checked=false;
+function renderQuiz(){
+  $('#quizBox').innerHTML=QUIZ.map(function(q,qi){
+    return '<div class="quiz-q"><h3>'+q.q+'</h3><div class="options">'+q.opts.map(function(o,oi){
+      var cls='option';
+      if(checked&&oi===q.a)cls+=' correct';
+      else if(checked&&answers[qi]===oi)cls+=' wrong';
+      else if(answers[qi]===oi)cls+=' selected';
+      return '<button class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'"><span class="letter">'+'ABCD'[oi]+'</span>'+o+'</button>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+$('#quizBox').addEventListener('click',function(e){
+  var b=e.target.closest('[data-q]');if(!b||checked)return;
+  answers[+b.dataset.q]=+b.dataset.o;renderQuiz();
+});
+$('#checkQuizBtn').addEventListener('click',function(){
+  if(answers.indexOf(-1)>-1){toast('Answer all 3 questions first');return}
+  checked=true;renderQuiz();
+  var score=QUIZ.filter(function(q,i){return answers[i]===q.a}).length;
+  var r=$('#quizResult');r.classList.add('show');
+  r.innerHTML='You scored '+score+' / '+QUIZ.length+' ('+Math.round(score/QUIZ.length*100)+'%). '+
+    (score===QUIZ.length?'Perfect — module complete! 🎉':'Review the highlighted answers and try again.');
+});
+$('#resetQuizBtn').addEventListener('click',function(){
+  answers=[-1,-1,-1];checked=false;$('#quizResult').classList.remove('show');renderQuiz();
+});
+
+/* Grades + students */
+$('#gradesBody').innerHTML=COURSES.map(function(c){
+  return '<tr><td><b>'+c.title+'</b><small>'+c.inst+'</small></td>'+
+  '<td data-label="Progress" style="min-width:150px"><div class="progress" style="margin:0 0 5px"><i style="width:'+pct(c)+'%"></i></div><small>'+pct(c)+'% complete</small></td>'+
+  '<td class="score" data-label="Quiz average">'+c.quiz+'%</td><td data-label="Assignments">'+c.assign+' graded</td><td data-label="Grade"><span class="pill green">'+c.grade+'</span></td></tr>';
+}).join('');
+$('#studentsBody').innerHTML=STUDENTS.map(function(s){
+  var initials=s.n.split(' ').map(function(w){return w[0]}).join('');
+  return '<tr><td><div style="display:flex;gap:11px;align-items:center"><span class="mini-av" style="background:'+s.col+'">'+initials+'</span><b>'+s.n+'</b></div></td>'+
+  '<td data-label="Batch">'+s.b+'</td><td data-label="Course">'+s.c+'</td>'+
+  '<td data-label="Progress" style="min-width:140px"><div class="progress" style="margin:0 0 5px"><i style="width:'+s.p+'%"></i></div><small>'+s.p+'%</small></td>'+
+  '<td data-label="Last active">'+s.last+'</td><td data-label="Status"><span class="pill '+(s.s==='On track'?'green':'rose')+'">'+s.s+'</span></td></tr>';
+}).join('');
+
+/* Misc actions */
+$('#bellBtn').addEventListener('click',function(){toast('🔔 3 updates: live Q&A Saturday · new marketing lesson · certificates ready')});
+$('#addStudentBtn').addEventListener('click',function(){toast('In the full system this opens the add-student form')});
+$('#editProfileBtn').addEventListener('click',function(){toast('In the full system this opens profile editing')});
+document.querySelectorAll('.dl-btn').forEach(function(b){
+  b.addEventListener('click',function(){toast('In the full system this file downloads here')});
+});
+document.querySelectorAll('.switch.pref').forEach(function(sw){
+  sw.addEventListener('click',function(){
+    var on=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',on?'true':'false');
+    toast(sw.getAttribute('aria-label')+(on?' on ✓':' off'));
+  });
+});
+
+buildNav();renderChips();renderCourses();renderLessons();renderAssignments();renderQuiz();
+</script>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a></body>
+</html>
