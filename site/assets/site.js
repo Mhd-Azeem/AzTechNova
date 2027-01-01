@@ -50,6 +50,7 @@ function hero(tag, title, sub, selected, withLead, ny) {
     '<h1>' + title + '</h1>' +
     '<p class="sub">' + sub + '</p>' +
     (withLead === false ? '' : leadBox(selected)) +
+    (ny ? '<p class="hero-examples"><a class="examples-btn" href="/examples/">See example previews →</a></p>' : '') +
   '</section>';
 }
 
@@ -153,6 +154,45 @@ function legalPage(title, updated, sections) {
     '</div></section>';
 }
 
+
+function examplePreviews() {
+  var items = [
+    { tab:'Restaurant', url:'your-restaurant.example', name:'Restaurant', head:'Fresh. Hot.<br>Book a table.', sub:'Menu, photos &amp; WhatsApp booking.', cta:'Book on WhatsApp', cls:'ex-rest', rows:['Today’s specials','Family packs','Open till late'] },
+    { tab:'Shop / Store', url:'your-shop.example', name:'Shop / Store', head:'New stock.<br>Order today.', sub:'Products, offers &amp; easy ordering.', cta:'Order on WhatsApp', cls:'ex-shop', rows:['New arrivals','Best sellers','Island delivery'] },
+    { tab:'Portfolio', url:'your-name.example', name:'Portfolio', head:'My work.<br>My story.', sub:'Projects, skills &amp; contact — one link.', cta:'Hire me', cls:'ex-port', rows:['Selected work','Services','About me'] },
+    { tab:'Booking', url:'your-booking.example', name:'Booking', head:'Pick a time.<br>We confirm.', sub:'Services, slots &amp; reminders.', cta:'Book a slot', cls:'ex-book', rows:['Morning slots','Evening slots','Instant confirm'] },
+    { tab:'CRM Dashboard', url:'your-crm.example', name:'CRM Dashboard', head:'Customers.<br>Never lost.', sub:'Leads, follow-ups &amp; reports.', cta:'See dashboard', cls:'ex-crm', rows:['New enquiries','Follow-ups due','This week'] }
+  ];
+  var tabs = items.map(function(it,i){
+    return '<button type="button" class="ex-tab' + (i===0?' active':'') + '" data-ex-tab="' + i + '" aria-pressed="' + (i===0) + '">' + it.tab + '</button>';
+  }).join('');
+  var slides = items.map(function(it,i){
+    var rows = it.rows.map(function(r){ return '<li><i>✓</i>' + r + '</li>'; }).join('');
+    return '<article class="ex-slide ' + it.cls + (i===0?' active':'') + '" data-ex-slide aria-hidden="' + (i!==0) + '">' +
+      '<span class="ex-badge">Example preview</span>' +
+      '<div class="ex-copy"><span class="ex-name">' + it.name + '</span><h3>' + it.head + '</h3><p>' + it.sub + '</p>' +
+      '<span class="ex-cta">' + it.cta + ' ↗</span></div>' +
+      '<ul class="ex-rows">' + rows + '</ul></article>';
+  }).join('');
+  var dots = items.map(function(it,i){
+    return '<button type="button" class="ex-dot' + (i===0?' active':'') + '" data-ex-tab="' + i + '" aria-label="Show ' + it.tab + ' example"></button>';
+  }).join('');
+  return '<section class="block" style="padding-top:1vh"><div class="ex-wrap reveal" id="exWrap">' +
+    '<div class="ex-tabs" role="group" aria-label="Example types">' + tabs + '</div>' +
+    '<div class="ex-browser"><div class="ex-bar"><i></i><i></i><i></i><span class="ex-url" id="exUrl">' + items[0].url + '</span></div>' +
+    '<div class="ex-stage">' + slides + '</div></div>' +
+    '<div class="ex-dots">' + dots + '</div>' +
+    '<p class="ex-hint">Tap a type to see it. These are examples — yours is built around your business.</p>' +
+    '</div></section>' +
+    '<section class="block center"><span class="kicker">Preview first</span>' +
+    '<h2 class="big">See your preview<br><span class="hl">before you pay.</span></h2>' +
+    '<div class="steps ex-steps">' +
+      '<div class="step reveal"><span class="num">1</span><h3>Tell us</h3><p>Your business, one message.</p></div>' +
+      '<div class="step reveal"><span class="num">2</span><h3>See preview</h3><p>Your website, shown first.</p></div>' +
+      '<div class="step reveal"><span class="num">3</span><h3>Launch</h3><p>Happy? Then we go live.</p></div>' +
+    '</div></section>';
+}
+
 var PAGES = {
   'home': function() {
     return hero('<span>✦ Happy New Year</span><span class="ny-tag-rest"> · Portfolio · Campaign · Systems</span>',
@@ -184,6 +224,11 @@ var PAGES = {
         '<div class="stat reveal"><b>0</b><span>surprises</span></div>' +
       '</div></section>' +
       ctaBlock();
+  },
+
+  'examples': function() {
+    return hero('Example previews', 'See it<br><span class="hl">before you pay.</span>', 'Restaurant, shop, portfolio, booking &amp; CRM — example previews.', null, false) +
+      examplePreviews() + ctaBlock();
   },
 
   'work': function() {
@@ -377,6 +422,7 @@ var PAGES = {
 var TITLES = {
   'home':'AZ TechNova — Websites that get enquiries',
   'work':'Work — AZ TechNova',
+  'examples':'Example Previews — AZ TechNova',
   'work-portfolio':'Portfolio — AZ TechNova',
   'work-campaign':'Campaign Page — AZ TechNova',
   'work-business':'Business Website — AZ TechNova',
@@ -579,6 +625,40 @@ function bindPage() {
       if (cf.elements.msg.value.trim()) lines.push(cf.elements.msg.value.trim());
       window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
     });
+  }
+
+
+  // Example previews: auto-rotate until tapped, then stay on tapped
+  clearInterval(window.__exTimer);
+  var exWrap = document.getElementById('exWrap');
+  if (exWrap) {
+    var exSlides = Array.prototype.slice.call(exWrap.querySelectorAll('[data-ex-slide]'));
+    var exBtns = Array.prototype.slice.call(exWrap.querySelectorAll('[data-ex-tab]'));
+    var exUrls = ['your-restaurant.example','your-shop.example','your-name.example','your-booking.example','your-crm.example'];
+    var exUrl = document.getElementById('exUrl');
+    var exActive = 0, exStopped = false;
+    var exReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function exShow(i) {
+      exActive = (i + exSlides.length) % exSlides.length;
+      exSlides.forEach(function(s,k){ s.classList.toggle('active', k===exActive); s.setAttribute('aria-hidden', String(k!==exActive)); });
+      exBtns.forEach(function(b){
+        var on = Number(b.getAttribute('data-ex-tab')) === exActive;
+        b.classList.toggle('active', on);
+        if (b.classList.contains('ex-tab')) b.setAttribute('aria-pressed', String(on));
+      });
+      if (exUrl) exUrl.textContent = exUrls[exActive];
+    }
+    exBtns.forEach(function(b){
+      b.addEventListener('click', function(){ exStopped = true; clearInterval(window.__exTimer); exShow(Number(b.getAttribute('data-ex-tab'))); });
+    });
+    if (!exReduce) {
+      window.__exTimer = setInterval(function(){
+        if (exStopped || document.hidden) return;
+        var r = exWrap.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        exShow(exActive + 1);
+      }, 3800);
+    }
   }
 
   bindNewYear();

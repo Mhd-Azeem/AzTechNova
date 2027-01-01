@@ -9,7 +9,7 @@ pages=['index.html','work/index.html','work/portfolio/index.html','work/campaign
  'work/booking-website/index.html','systems/index.html','systems/crm/index.html','systems/lms/index.html',
  'systems/whatsapp-orders-booking/index.html','systems/tuition/index.html','systems/recruitment/index.html',
  'systems/custom/index.html','team/index.html','careers/index.html','contact/index.html',
- 'privacy/index.html','terms/index.html','cookies/index.html']
+ 'examples/index.html','privacy/index.html','terms/index.html','cookies/index.html']
 for name in pages+['404.html','az-analytics.js','az-analytics-config.js','robots.txt','_redirects','sitemap.xml','assets/site.css','assets/site.js']:
     assert (root/name).stat().st_size, name
 assert 'application/ld+json' in html
@@ -40,3 +40,8 @@ assert 'Copy email' not in html and 'Copy phone' not in html
 for label in ['Portfolio','Campaign Page','Business Website','Website Redesign','Online Store','Booking Website','All work']:
     assert label in html, label
 print('Static launch checks passed')
+
+assert 'See example previews' in (root/'assets/site.js').read_text()
+assert 'Example preview' in (root/'assets/site.js').read_text()
+assert 'countdown' not in (root/'assets/site.js').read_text().lower()
+assert '/examples/' in (root/'sitemap.xml').read_text()
