@@ -182,39 +182,39 @@ function exSide(active, items) {
 
 function examplePreviews() {
   var slides = [
-    { tab:'Restaurant', url:'your-restaurant.example', html:
+    { tab:'Restaurant', slug:'restaurant', url:'your-restaurant.example', html:
       exNav('🍽 Your Restaurant', ['Menu','Gallery','Reviews','Contact'], 'Order on WhatsApp') +
       '<div class="mx-hero mx-rest-hero"><div><small>★ 4.9 · Open today till late</small><h3>Fresh. Hot.<br>Straight to you.</h3><p>Family packs, daily specials &amp; easy WhatsApp ordering.</p><span class="mx-btn big">See today’s menu</span></div><div class="mx-plate">🍛</div></div>' +
       '<h4 class="mx-h">Today’s specials</h4>' +
       exCards([['Chicken Biryani','Served hot · Family size','t1','🍗','Add +'],['Seafood Fried Rice','Chef’s special · Spicy','t2','🦐','Add +'],['Family Pack','Feeds the whole family','t3','🍱','Add +']]) +
       '<div class="mx-strip"><span>🛵 Fast delivery</span><span>💬 Order by chat</span><span>⭐ Loved by customers</span></div>' },
-    { tab:'Shop / Store', url:'your-shop.example', html:
+    { tab:'Shop / Store', slug:'shop', url:'your-shop.example', html:
       exNav('🛍 Your Shop', ['New','Best sellers','Offers','Contact'], '🛒 Cart · 2') +
       '<div class="mx-hero mx-shop-hero"><div><small>New stock just arrived</small><h3>Shop online.<br>Delivered home.</h3><p>Browse, tap, order — confirmation on WhatsApp.</p><span class="mx-btn big">Shop best sellers</span></div><div class="mx-plate">👟</div></div>' +
       '<h4 class="mx-h">Best sellers</h4>' +
       exCards([['Running Shoes','Sizes available · New','t4','👟','Add to cart'],['Smart Watch','Fitness · Calls · Music','t5','⌚','Add to cart'],['Travel Backpack','Waterproof · Laptop sleeve','t6','🎒','Add to cart']]) +
       '<div class="mx-strip"><span>🚚 Island-wide delivery</span><span>↩ Easy returns</span><span>💳 Pay on delivery</span></div>' },
-    { tab:'Portfolio', url:'your-name.example', html:
+    { tab:'Portfolio', slug:'portfolio', url:'your-name.example', html:
       exNav('Your Name', ['Work','Services','About','Contact'], 'Hire me') +
       '<div class="mx-hero mx-port-hero"><div class="mx-avatar">YN</div><div><small>Designer · Developer · Creator</small><h3>Hi, I build<br>things people love.</h3><p>Selected work, skills &amp; results — all in one link.</p><span class="mx-btn big">View my work</span> <span class="mx-btn ghost">Download CV</span></div></div>' +
       '<h4 class="mx-h">Selected projects</h4>' +
       exCards([['Brand Website','Design + build','t7','🌐','View case'],['Mobile App UI','Product design','t8','📱','View case'],['Social Campaign','Content + growth','t9','📣','View case']]) +
       exStats([['40+','Projects done'],['5★','Client rating'],['3 yrs','Experience']]) },
-    { tab:'Campaign Page', url:'your-offer.example', html:
+    { tab:'Campaign Page', slug:'campaign', url:'your-offer.example', html:
       exNav('Your Offer', ['Benefits','Reviews','FAQ'], 'Claim offer') +
       '<div class="mx-hero mx-camp-hero"><div><small>⏳ Limited-time offer</small><h3>One page.<br>More enquiries.</h3><p>Your ad brings them here. This page turns clicks into WhatsApp messages.</p><span class="mx-btn big">Message on WhatsApp</span></div><div class="mx-plate">🎯</div></div>' +
       '<div class="mx-strip"><span>✓ Fast loading</span><span>✓ One clear offer</span><span>✓ WhatsApp button</span></div>' +
       '<h4 class="mx-h">What customers see</h4>' +
       exRows([['⭐⭐⭐⭐⭐ “Messaged in one tap”','Review','ok'],['Name + phone form','Lead form',''],['Offer ends soon — timer','Urgency','warn']]) +
       exStats([['3×','More enquiries'],['1 tap','To WhatsApp'],['24/7','Always open']]) },
-    { tab:'CRM', url:'your-crm.example', html:
+    { tab:'CRM', slug:'crm', url:'your-crm.example', html:
       '<div class="mx-dash">' + exSide('Leads', ['Overview','Leads','Customers','Follow-ups','Reports']) +
       '<div class="mx-main"><div class="mx-top"><b>Leads overview</b><span class="mx-search">Search customers…</span><span class="mx-btn">+ New lead</span></div>' +
       exStats([['128','Total leads'],['24','New this week'],['9','Follow-ups due'],['61%','Converted']]) +
       exBars([35,50,42,68,58,82,95], 'New leads — last 7 days') +
       exRows([['Lead 01 · Website enquiry','New','ok'],['Lead 02 · WhatsApp message','Follow up today','warn'],['Lead 03 · Quotation sent','Waiting',''],['Lead 04 · Advance received','Won','ok']]) +
       '</div></div>' },
-    { tab:'LMS', url:'your-lms.example', html:
+    { tab:'LMS', slug:'lms', url:'your-lms.example', html:
       '<div class="mx-dash">' + exSide('Courses', ['Overview','Courses','Students','Payments','Results']) +
       '<div class="mx-main"><div class="mx-top"><b>Learning dashboard</b><span class="mx-search">Search students…</span><span class="mx-btn">+ Add course</span></div>' +
       exStats([['342','Students'],['18','Courses live'],['92%','Attendance'],['76%','Avg. progress']]) +
@@ -222,14 +222,14 @@ function examplePreviews() {
       '<div class="mx-prog"><div><span>Mathematics — Grade 10</span><i><b style="width:82%"></b></i><small>82%</small></div><div><span>Science — Grade 11</span><i><b style="width:64%"></b></i><small>64%</small></div><div><span>English — Spoken</span><i><b style="width:47%"></b></i><small>47%</small></div></div>' +
       exRows([['Student 01 · Fees paid','Paid','ok'],['Student 02 · Assignment due','Pending','warn'],['Live class · Today 6 PM','Scheduled','']]) +
       '</div></div>' },
-    { tab:'WhatsApp Orders', url:'your-orders.example', html:
+    { tab:'WhatsApp Orders', slug:'whatsapp-orders', url:'your-orders.example', html:
       '<div class="mx-dash">' + exSide('Orders', ['Overview','Orders','Products','Customers','Reports']) +
       '<div class="mx-main"><div class="mx-top"><b>WhatsApp orders</b><span class="mx-search">Search orders…</span><span class="mx-btn">● Live</span></div>' +
       exStats([['46','Orders today'],['12','Preparing'],['5','Out for delivery'],['98%','Delivered']]) +
       '<div class="mx-chat"><p class="in">Hi, I want 2 family packs please 🙏</p><p class="out">Done ✓ Your order is confirmed. Delivery in 40 mins.</p><p class="in">Thank you!</p></div>' +
       exRows([['Order #1046 · 2 items','Preparing','warn'],['Order #1045 · 1 item','On the way',''],['Order #1044 · 3 items','Delivered','ok']]) +
       '</div></div>' },
-    { tab:'Tuition', url:'your-tuition.example', html:
+    { tab:'Tuition', slug:'tuition', url:'your-tuition.example', html:
       '<div class="mx-dash">' + exSide('Classes', ['Overview','Classes','Students','Fees','Attendance']) +
       '<div class="mx-main"><div class="mx-top"><b>Tuition manager</b><span class="mx-search">Search students…</span><span class="mx-btn">+ New class</span></div>' +
       exStats([['210','Students'],['14','Classes / week'],['94%','Attendance'],['8','Fees pending']]) +
@@ -237,14 +237,14 @@ function examplePreviews() {
       exRows([['Maths · Grade 10 · 4:00 PM','32 students',''],['Science · Grade 11 · 6:00 PM','28 students',''],['English · Grade 9 · 7:30 PM','Live now','ok']]) +
       exBars([60,72,65,88,79,94,90], 'Attendance — this week') +
       '</div></div>' },
-    { tab:'Recruitment', url:'your-recruitment.example', html:
+    { tab:'Recruitment', slug:'recruitment', url:'your-recruitment.example', html:
       '<div class="mx-dash">' + exSide('Candidates', ['Overview','Vacancies','Candidates','Interviews','Reports']) +
       '<div class="mx-main"><div class="mx-top"><b>Recruitment pipeline</b><span class="mx-search">Search candidates…</span><span class="mx-btn">+ Post vacancy</span></div>' +
       exStats([['6','Open vacancies'],['184','Applications'],['23','Shortlisted'],['7','Interviews']]) +
       '<div class="mx-pipe"><div><small>Applied</small><b>184</b></div><span>→</span><div><small>Screened</small><b>96</b></div><span>→</span><div><small>Interview</small><b>23</b></div><span>→</span><div><small>Selected</small><b>7</b></div></div>' +
       exRows([['Candidate 01 · Sales role','Interview','warn'],['Candidate 02 · Designer role','Shortlisted',''],['Candidate 03 · Support role','Selected','ok']]) +
       '</div></div>' },
-    { tab:'Custom System', url:'your-system.example', html:
+    { tab:'Custom System', slug:'custom', url:'your-system.example', html:
       '<div class="mx-dash">' + exSide('Overview', ['Overview','Records','Team','Reports','Settings']) +
       '<div class="mx-main"><div class="mx-top"><b>Your custom system</b><span class="mx-search">Search anything…</span><span class="mx-btn">+ Add record</span></div>' +
       exStats([['1,240','Records'],['18','Team members'],['36','Tasks today'],['99%','On time']]) +
@@ -258,7 +258,7 @@ function examplePreviews() {
   }).join('');
   var body = slides.map(function(it,i){
     return '<article class="ex-slide mx-slide' + (i===0?' active':'') + '" data-ex-slide aria-hidden="' + (i!==0) + '">' +
-      '<span class="ex-badge">Example preview</span>' + it.html + '</article>';
+      '<span class="ex-badge">Example preview</span>' + it.html + '<p class="ex-proto"><a class="examples-btn" href="/examples/' + it.slug + '/">Preview prototype →</a></p></article>';
   }).join('');
   var dots = slides.map(function(it,i){
     return '<button type="button" class="ex-dot' + (i===0?' active':'') + '" data-ex-tab="' + i + '" aria-label="Show ' + it.tab + ' example"></button>';
@@ -268,8 +268,10 @@ function examplePreviews() {
     '<div class="ex-browser"><div class="ex-bar"><i></i><i></i><i></i><span class="ex-url" id="exUrl">' + slides[0].url + '</span></div>' +
     '<div class="ex-stage">' + body + '</div></div>' +
     '<div class="ex-dots">' + dots + '</div>' +
-    '<p class="ex-hint">Tap a type to see it. These are examples — yours is built around your business.</p>' +
-    '</div></section>' +
+    '<p class="ex-hint">Tap a type to see it, or open the full prototype. These are examples — yours is built around your business.</p>' +
+    '</div><div class="grid g3 ex-grid">' + slides.map(function(it){
+      return '<article class="card reveal"><h3>' + it.tab + '</h3><p>Full working prototype — light / dark theme, real layout.</p><p><a class="examples-btn" href="/examples/' + it.slug + '/">Preview prototype →</a></p></article>';
+    }).join('') + '</div></section>' +
     '<section class="block center"><span class="kicker">Preview first</span>' +
     '<h2 class="big">See your preview<br><span class="hl">before you pay.</span></h2>' +
     '<div class="steps ex-steps">' +

@@ -9,7 +9,7 @@ pages=['index.html','work/index.html','work/portfolio/index.html','work/campaign
  'systems/index.html','systems/crm/index.html','systems/lms/index.html',
  'systems/whatsapp-orders/index.html','systems/tuition/index.html','systems/recruitment/index.html',
  'systems/custom/index.html','team/index.html','careers/index.html','contact/index.html',
- 'examples/index.html','privacy/index.html','terms/index.html','cookies/index.html']
+ 'examples/index.html','examples/portfolio/index.html','examples/campaign/index.html','examples/crm/index.html','examples/lms/index.html','examples/whatsapp-orders/index.html','examples/tuition/index.html','examples/recruitment/index.html','examples/restaurant/index.html','examples/shop/index.html','examples/custom/index.html','privacy/index.html','terms/index.html','cookies/index.html']
 for name in pages+['404.html','az-analytics.js','az-analytics-config.js','robots.txt','_redirects','sitemap.xml','assets/site.css','assets/site.js']:
     assert (root/name).stat().st_size, name
 assert 'application/ld+json' in html
@@ -48,3 +48,9 @@ assert '/examples/' in (root/'sitemap.xml').read_text()
 
 assert 'booking' not in (root/'assets/site.js').read_text().lower()
 assert 'mx-dash' in (root/'assets/site.js').read_text()
+
+assert 'Preview prototype' in (root/'assets/site.js').read_text()
+for slug in ['portfolio','campaign','crm','lms','whatsapp-orders','tuition','recruitment','restaurant','shop','custom']:
+    txt=(root/'examples'/slug/'index.html').read_text()
+    assert 'Example preview' in txt and 'Back to examples' in txt and 'themeToggle' in txt, slug
+    assert 'booking' not in txt.lower(), slug

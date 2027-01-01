@@ -527,3 +527,5 @@ footer{border-top:1px solid var(--line);padding:48px 0 130px;margin-top:4vh}
 .ex-badge{top:auto;bottom:14px;right:14px}
 .mx-add{display:block;width:fit-content}
 @media(max-width:640px){.mx-nav .mx-btn{font-size:.76rem;padding:7px 11px}}
+
+.ex-proto{margin:16px 0 4px;text-align:center}.ex-grid{margin-top:34px;text-align:left}.ex-grid .card p{color:var(--mut)}
