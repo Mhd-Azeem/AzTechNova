@@ -614,7 +614,6 @@ function render() {
   bindPage();
 }
 
-render();
 
 
 /* New Year fireworks & falling sparkles (brand colours, reduced-motion safe) */
@@ -689,7 +688,7 @@ function bindHeroFireworks() {
   if (!canvas) return;
   var heroEl = canvas.parentElement;
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, particles = [], rockets = [], stars = [], lastLaunch = 0, nextGap = 1600, heroVisible = true, lastFrame = 0;
+  var W = 0, H = 0, particles = [], rockets = [], stars = [], lastLaunch = -9999, nextGap = 900, heroVisible = true, lastFrame = 0;
   if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; }).observe(heroEl);
 
   function resize() {
@@ -700,9 +699,9 @@ function bindHeroFireworks() {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = [];
-    for (var i = 0; i < 18; i++) {
+    for (var i = 0; i < 30; i++) {
       stars.push({ x: Math.random() * W, y: Math.random() * H * .75,
-        r: .6 + Math.random() * 1.3, p: Math.random() * Math.PI * 2 });
+        r: .9 + Math.random() * 1.7, p: Math.random() * Math.PI * 2 });
     }
   }
   nyHeroResize = resize;
@@ -710,17 +709,17 @@ function bindHeroFireworks() {
   resize();
 
   function explode(x, y, big) {
-    var count = big ? 24 : 16;
+    var count = big ? 46 : 32;
     var base = GOLD_FW[Math.floor(Math.random() * 3)];
     for (var i = 0; i < count; i++) {
       var a = (i / count) * Math.PI * 2 + Math.random() * .12;
-      var sp = (1.4 + Math.random() * 3.6) * (big ? 1.25 : 1);
+      var sp = (2.0 + Math.random() * 4.2) * (big ? 1.3 : 1);
       particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-        life: 1, decay: .007 + Math.random() * .01,
+        life: 1, decay: .005 + Math.random() * .007,
         color: Math.random() < .55 ? base : GOLD_FW[Math.floor(Math.random() * GOLD_FW.length)],
-        w: 1.4 + Math.random() * 1.6 });
+        w: 2.1 + Math.random() * 1.7 });
     }
-    if (particles.length > 120) particles.splice(0, particles.length - 120);
+    if (particles.length > 240) particles.splice(0, particles.length - 240);
   }
   function launch(x) {
     rockets.push({ x: x != null ? x : W * (.12 + Math.random() * .76), y: H + 6,
@@ -739,7 +738,7 @@ function bindHeroFireworks() {
         var a = (i / 44) * Math.PI * 2;
         var len = 34 + (i % 5) * 13;
         ctx.globalAlpha = .9; ctx.strokeStyle = GOLD_FW[(i + k) % GOLD_FW.length];
-        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.lineWidth = 3; ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(a) * len * .45, cy + Math.sin(a) * len * .45);
         ctx.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len);
@@ -765,19 +764,19 @@ function bindHeroFireworks() {
     if (document.hidden || !heroVisible || now - lastFrame < 33) return;
     lastFrame = now;
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,.17)';
+    ctx.fillStyle = 'rgba(0,0,0,.11)';
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     ctx.lineCap = 'round';
     stars.forEach(function(st) {
-      ctx.globalAlpha = .35 + .45 * (0.5 + 0.5 * Math.sin(now / 900 + st.p));
+      ctx.globalAlpha = .55 + .45 * (0.5 + 0.5 * Math.sin(now / 900 + st.p));
       ctx.fillStyle = '#FFF3C4';
       ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
     });
     if (now - lastLaunch > nextGap) {
       launch();
       lastLaunch = now;
-      nextGap = 2800 + Math.random() * 1800;
+      nextGap = 1500 + Math.random() * 1100;
     }
     rockets = rockets.filter(function(rk) {
       rk.y += rk.vy;
@@ -794,7 +793,7 @@ function bindHeroFireworks() {
       ctx.globalAlpha = Math.max(pt.life, 0);
       ctx.strokeStyle = pt.color; ctx.lineWidth = pt.w;
       ctx.beginPath();
-      ctx.moveTo(pt.x - pt.vx * 2.4, pt.y - pt.vy * 2.4);
+      ctx.moveTo(pt.x - pt.vx * 3.4, pt.y - pt.vy * 3.4);
       ctx.lineTo(pt.x, pt.y);
       ctx.stroke();
       return true;
