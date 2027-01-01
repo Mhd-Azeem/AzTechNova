@@ -367,6 +367,52 @@ tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
+<!-- az-view-tabs-v1 : Desktop / Mobile tabs, only inside this prototype preview -->
+<style>
+.az-view-tabs{position:sticky;top:0;z-index:100000;display:flex;justify-content:center;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-top,0px));background:#0a0a0a;border-bottom:2px solid #b7f34c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.az-view-tabs .az-view-label{color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.az-view-tabs .az-view-seg{display:inline-flex;background:#1c1c1c;border:2px solid #b7f34c;border-radius:999px;padding:4px;gap:4px}
+.az-view-tabs button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;line-height:1;padding:12px 26px;border-radius:999px;cursor:pointer;min-height:48px;touch-action:manipulation}
+.az-view-tabs button[aria-selected="true"]{background:#b7f34c;color:#0a0a0a}
+.az-view-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.az-desktop-view .az-view-tabs{gap:28px;padding:30px 36px}
+html.az-desktop-view .az-view-tabs .az-view-label{font-size:38px}
+html.az-desktop-view .az-view-tabs .az-view-seg{padding:10px;gap:10px;border-width:5px}
+html.az-desktop-view .az-view-tabs button{font-size:44px;padding:30px 72px;min-height:120px}
+html.az-desktop-view a[aria-label="Back to examples"]{font-size:42px!important;min-height:120px!important;padding:32px 52px!important;left:36px!important;bottom:36px!important;border-radius:28px!important}
+@media (max-width:420px){.az-view-tabs .az-view-label{display:none}.az-view-tabs button{padding:12px 30px}}
+</style>
+<div class="az-view-tabs" role="tablist" aria-label="Preview layout">
+<span class="az-view-label">View</span>
+<span class="az-view-seg">
+<button type="button" role="tab" data-az-view="mobile" aria-selected="true">&#128241; Mobile</button>
+<button type="button" role="tab" data-az-view="desktop" aria-selected="false">&#128187; Desktop</button>
+</span>
+</div>
+<script>
+(function(){
+var meta=document.querySelector('meta[name="viewport"]');
+if(!meta){meta=document.createElement('meta');meta.name='viewport';document.head.appendChild(meta);}
+var mobileViewport=meta.getAttribute('content')||'width=device-width, initial-scale=1, viewport-fit=cover';
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.az-view-tabs [data-az-view]'));
+function setView(view){
+  var desktop=view==='desktop';
+  tabs.forEach(function(tab){tab.setAttribute('aria-selected',String(tab.getAttribute('data-az-view')===view));});
+  document.documentElement.classList.toggle('az-desktop-view',desktop);
+  if(desktop){
+    var screenW=(window.screen&&window.screen.width)||window.innerWidth||390;
+    var scale=Math.min(1,screenW/1280);
+    meta.setAttribute('content','width=1280, initial-scale='+scale.toFixed(4)+', minimum-scale='+(scale/2).toFixed(4)+', maximum-scale=5, user-scalable=yes, viewport-fit=cover');
+  }else{
+    meta.setAttribute('content',mobileViewport);
+  }
+  window.scrollTo(0,0);
+  [60,350].forEach(function(ms){setTimeout(function(){window.dispatchEvent(new Event('resize'));},ms);});
+}
+tabs.forEach(function(tab){tab.addEventListener('click',function(){setView(tab.getAttribute('data-az-view'));});});
+})();
+</script>
+
 <div class="app">
 
   <!-- ============ SIDEBAR ============ -->
@@ -1085,5 +1131,42 @@ $("#sendNotice").addEventListener("click",function(){
 });
 })();
 </script>
-<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a></body>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a><style id="az-view-toggle-style">
+#azViewToggle{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100000;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:13px 20px;border-radius:999px;background:#B7F34C;color:#0A0A0A;border:2.5px solid #0A0A0A;font:900 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+#azViewToggle:focus-visible{outline:3px solid #0A0A0A;outline-offset:2px}
+html.az-desktop-view #azViewToggle{transform:scale(var(--az-view-scale,3));transform-origin:bottom right;right:calc(14px * var(--az-view-scale,3));bottom:calc((14px + env(safe-area-inset-bottom)) * var(--az-view-scale,3))}
+html.az-desktop-view a[href="/examples/"]{transform:scale(var(--az-view-scale,3));transform-origin:bottom left;left:calc(14px * var(--az-view-scale,3)) !important;bottom:calc((14px + env(safe-area-inset-bottom)) * var(--az-view-scale,3)) !important}
+</style>
+<button type="button" id="azViewToggle" aria-pressed="false" aria-label="Switch to desktop view">\U0001F5A5\uFE0F Desktop view</button>
+<script id="az-view-toggle-script">
+(function(){
+  var btn=document.getElementById('azViewToggle');
+  var meta=document.querySelector('meta[name="viewport"]');
+  if(!btn||!meta)return;
+  var mobileContent=meta.getAttribute('content')||'width=device-width, initial-scale=1, viewport-fit=cover';
+  var desktop=false;
+  btn.addEventListener('click',function(){
+    desktop=!desktop;
+    if(desktop){
+      var w=window.innerWidth||390;
+      var fit=Math.min(1,w/1280);
+      document.documentElement.style.setProperty('--az-view-scale',String(Math.max(1,1280/w)));
+      meta.setAttribute('content','width=1280, initial-scale='+fit+', minimum-scale=0.15, maximum-scale=5, user-scalable=yes, viewport-fit=cover');
+      document.documentElement.classList.add('az-desktop-view');
+      btn.innerHTML='\U0001F4F1 Mobile view';
+      btn.setAttribute('aria-pressed','true');
+      btn.setAttribute('aria-label','Switch to mobile view');
+    }else{
+      meta.setAttribute('content',mobileContent);
+      document.documentElement.classList.remove('az-desktop-view');
+      btn.innerHTML='\U0001F5A5\uFE0F Desktop view';
+      btn.setAttribute('aria-pressed','false');
+      btn.setAttribute('aria-label','Switch to desktop view');
+    }
+    window.scrollTo(0,0);
+    setTimeout(function(){window.dispatchEvent(new Event('resize'));},80);
+  });
+})();
+</script>
+</body>
 </html>

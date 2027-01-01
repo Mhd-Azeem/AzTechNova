@@ -54,3 +54,5 @@ for slug in ['portfolio','campaign','crm','lms','whatsapp-orders','tuition','rec
     txt=(root/'examples'/slug/'index.html').read_text()
     assert 'example preview' in txt.lower() and 'Back to examples' in txt and ('dark' in txt.lower() and 'light' in txt.lower()), slug
     assert 'booking' not in txt.lower(), slug
+    assert 'az-view-tabs-v1' in txt and 'data-az-view="desktop"' in txt and 'data-az-view="mobile"' in txt and 'width=1280' in txt, slug
+assert 'az-view-tabs' not in (root/'examples/index.html').read_text()
