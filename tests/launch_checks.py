@@ -1,7 +1,7 @@
 import pathlib, re, xml.etree.ElementTree as ET
 root=pathlib.Path('site')
 html=(root/'index.html').read_text()
-# Text assets kept in this snapshot. Binary assets (az-favicon-2026.png,
+# Text assets kept in this snapshot. Binary assets (favicon.svg,
 # social-preview.jpg) live in the repo and are preserved across snapshot
 # pushes, which are UTF-8 only; their references are checked below.
 pages=['index.html','work/index.html','work/portfolio/index.html','work/campaign/index.html',
@@ -15,7 +15,7 @@ for name in pages+['404.html','az-analytics.js','az-analytics-config.js','robots
 assert 'application/ld+json' in html
 assert 'name="google-site-verification"' in html
 assert 'rel="canonical" href="https://aztechnova.pages.dev/"' in html
-assert 'az-favicon-2026.png' in html and 'social-preview.jpg' in html
+assert 'favicon.svg' in html and 'social-preview.jpg' in html
 assert 'noindex' in (root/'404.html').read_text()
 assert 'https://aztechnova.pages.dev/sitemap.xml' in (root/'robots.txt').read_text()
 assert '/privacy-policy/ /privacy/ 301' in (root/'_redirects').read_text()
