@@ -1492,42 +1492,6 @@ fillDeptFilter();
 renderFunnel(); renderBars();
 renderAll();
 </script>
-<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a><style id="az-view-toggle-style">
-#azViewToggle{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:100000;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:13px 20px;border-radius:999px;background:#B7F34C;color:#0A0A0A;border:2.5px solid #0A0A0A;font:900 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
-#azViewToggle:focus-visible{outline:3px solid #0A0A0A;outline-offset:2px}
-html.az-desktop-view #azViewToggle{transform:scale(var(--az-view-scale,3));transform-origin:bottom right;right:calc(14px * var(--az-view-scale,3));bottom:calc((14px + env(safe-area-inset-bottom)) * var(--az-view-scale,3))}
-html.az-desktop-view a[href="/examples/"]{transform:scale(var(--az-view-scale,3));transform-origin:bottom left;left:calc(14px * var(--az-view-scale,3)) !important;bottom:calc((14px + env(safe-area-inset-bottom)) * var(--az-view-scale,3)) !important}
-</style>
-<button type="button" id="azViewToggle" aria-pressed="false" aria-label="Switch to desktop view">\U0001F5A5\uFE0F Desktop view</button>
-<script id="az-view-toggle-script">
-(function(){
-  var btn=document.getElementById('azViewToggle');
-  var meta=document.querySelector('meta[name="viewport"]');
-  if(!btn||!meta)return;
-  var mobileContent=meta.getAttribute('content')||'width=device-width, initial-scale=1, viewport-fit=cover';
-  var desktop=false;
-  btn.addEventListener('click',function(){
-    desktop=!desktop;
-    if(desktop){
-      var w=window.innerWidth||390;
-      var fit=Math.min(1,w/1280);
-      document.documentElement.style.setProperty('--az-view-scale',String(Math.max(1,1280/w)));
-      meta.setAttribute('content','width=1280, initial-scale='+fit+', minimum-scale=0.15, maximum-scale=5, user-scalable=yes, viewport-fit=cover');
-      document.documentElement.classList.add('az-desktop-view');
-      btn.innerHTML='\U0001F4F1 Mobile view';
-      btn.setAttribute('aria-pressed','true');
-      btn.setAttribute('aria-label','Switch to mobile view');
-    }else{
-      meta.setAttribute('content',mobileContent);
-      document.documentElement.classList.remove('az-desktop-view');
-      btn.innerHTML='\U0001F5A5\uFE0F Desktop view';
-      btn.setAttribute('aria-pressed','false');
-      btn.setAttribute('aria-label','Switch to desktop view');
-    }
-    window.scrollTo(0,0);
-    setTimeout(function(){window.dispatchEvent(new Event('resize'));},80);
-  });
-})();
-</script>
+<a href="/examples/" aria-label="Back to examples" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:inline-flex;align-items:center;min-height:52px;padding:13px 20px;border-radius:999px;background:#0A0A0A;color:#fff;border:2.5px solid #B7F34C;font:900 16px system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)">← Back to examples</a>
 </body>
 </html>
